@@ -1,10 +1,9 @@
 "use client";
 
-import { Inter, Syne } from "next/font/google";
-import { useEffect, useState } from "react";
-
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
-const syne = Syne({ subsets: ["latin"], variable: "--font-syne", weight: ["700", "800"] });
+import { useEffect } from "react";
+import SiteHeader from "@/components/SiteHeader";
+import SiteFooter from "@/components/SiteFooter";
+import { inter, syne } from "@/lib/fonts";
 
 const trustedTechnologies = ["Next.js", "Supabase", "Gemini", "Wazuh", "Cloudflare", "Tailwind CSS"];
 
@@ -18,12 +17,7 @@ const phishSlayerTags = [
 ];
 
 export default function Home() {
-  const [scrolled, setScrolled] = useState(false);
-
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 30);
-    window.addEventListener("scroll", handleScroll, { passive: true });
-
     const revealElements = document.querySelectorAll<HTMLElement>(".reveal");
     const observer = new IntersectionObserver(
       (entries) => {
@@ -38,7 +32,6 @@ export default function Home() {
     revealElements.forEach((el) => observer.observe(el));
 
     return () => {
-      window.removeEventListener("scroll", handleScroll);
       observer.disconnect();
     };
   }, []);
@@ -49,44 +42,7 @@ export default function Home() {
         Skip to main content
       </a>
 
-      {/* Navbar */}
-      <header
-        className={`sticky top-0 z-50 border-b transition-all duration-300 ${
-          scrolled 
-            ? "bg-brand-bg/95 border-brand-border/60 shadow-[0_1px_3px_0_rgba(32,24,39,0.02)] backdrop-blur-md" 
-            : "bg-brand-bg/85 border-transparent backdrop-blur-sm"
-        }`}
-      >
-        <nav className="mx-auto flex w-full max-w-6xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
-          <a href="#hero" className="flex items-center gap-3 group">
-            <img 
-              src="/Cygnus_Ventures_Logo-2.png" 
-              alt="Cygnus Ventures Logo" 
-              width={32} 
-              height={32} 
-              className="object-contain transition-transform duration-300 group-hover:scale-105" 
-            />
-            <span className="font-[var(--font-syne)] font-bold text-sm tracking-[0.15em] text-brand-text">
-              CYGNUS VENTURES
-            </span>
-          </a>
-
-          <div className="hidden items-center gap-8 md:flex text-xs font-semibold tracking-wider text-brand-muted uppercase">
-            <a href="#studio" className="transition-colors duration-200 hover:text-brand-purple">Studio</a>
-            <a href="#products" className="transition-colors duration-200 hover:text-brand-purple">Products</a>
-            <a href="#company" className="transition-colors duration-200 hover:text-brand-purple">Company</a>
-            <a href="#founder" className="transition-colors duration-200 hover:text-brand-purple">Founder</a>
-            <a href="#contact" className="transition-colors duration-200 hover:text-brand-purple">Contact</a>
-          </div>
-
-          <a
-            href="#contact"
-            className="rounded-full bg-brand-dark-cta text-white px-5 py-2 text-xs font-semibold hover:bg-brand-purple hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 tracking-wide shadow-sm"
-          >
-            Book Intro
-          </a>
-        </nav>
-      </header>
+      <SiteHeader />
 
       <main id="main-content" className="flex-grow">
         {/* Hero Section */}
@@ -468,57 +424,7 @@ export default function Home() {
         </section>
       </main>
 
-      {/* Footer */}
-      <footer className="border-t border-brand-border bg-white py-12">
-        <div className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
-            <div>
-              <div className="flex items-center gap-3">
-                <img 
-                  src="/Cygnus_Ventures_Logo-2.png" 
-                  alt="Cygnus Ventures" 
-                  width={24} 
-                  height={24} 
-                  className="object-contain" 
-                />
-                <span className="font-[var(--font-syne)] font-bold text-xs tracking-[0.12em] text-brand-text uppercase">
-                  CYGNUS VENTURES
-                </span>
-              </div>
-              <p className="text-xs text-brand-muted mt-2 font-medium">
-                Cygnus Ventures SMC Pvt Ltd — Cybersecurity product company
-              </p>
-              <p className="text-[11px] text-brand-muted mt-0.5">
-                Founder-led from Pakistan
-              </p>
-            </div>
-
-            <div className="flex items-center gap-4">
-              <a
-                href="https://www.linkedin.com/company/cygnus-ventures-smc-pvt-ltd"
-                target="_blank"
-                rel="noreferrer"
-                aria-label="Cygnus Ventures on LinkedIn"
-                className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-brand-border bg-white text-brand-muted hover:text-brand-purple hover:border-brand-purple hover:scale-105 active:scale-95 transition-all duration-200"
-              >
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
-                  <rect x="2" y="9" width="4" height="12" />
-                  <circle cx="4" cy="4" r="2" />
-                </svg>
-              </a>
-            </div>
-          </div>
-          
-          <div className="border-t border-brand-border/60 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-brand-muted">
-            <p>© 2026 Cygnus Ventures SMC Pvt Ltd. All rights reserved.</p>
-            <div className="flex gap-4">
-              <span className="hover:text-brand-purple cursor-pointer transition-colors">Privacy Policy</span>
-              <span className="hover:text-brand-purple cursor-pointer transition-colors">Terms of Service</span>
-            </div>
-          </div>
-        </div>
-      </footer>
+      <SiteFooter />
 
       <style jsx global>{`
         .cursor-blink {

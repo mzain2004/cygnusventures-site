@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
+import { BLOG_TITLE, SITE_URL } from "@/lib/site";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -14,7 +15,11 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Cygnus Ventures",
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: "Cygnus Ventures",
+    template: "%s | Cygnus Ventures",
+  },
   description: "Cygnus Ventures SMC Pvt Ltd is a cybersecurity product company building PhishSlayer, an autonomous SOC intelligence platform for MSSPs and enterprise security teams.",
   keywords: [
     "Cygnus Ventures",
@@ -32,6 +37,9 @@ export const metadata: Metadata = {
     description: "Cygnus Ventures SMC Pvt Ltd is a cybersecurity product company building PhishSlayer, an autonomous SOC intelligence platform for MSSPs and enterprise security teams.",
     siteName: "Cygnus Ventures",
     type: "website",
+  },
+  alternates: {
+    types: { "application/rss+xml": [{ url: "/blog/rss.xml", title: BLOG_TITLE }] },
   },
   icons: {
     icon: "/favicon.ico",
