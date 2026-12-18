@@ -39,10 +39,10 @@ export default function SiteHeader() {
         </Link>
 
         <div className="hidden items-center gap-8 md:flex text-xs font-semibold tracking-wider text-brand-muted uppercase">
-          <Link href="/#studio" className="transition-colors duration-200 hover:text-brand-purple">Studio</Link>
-          <Link href="/#products" className="transition-colors duration-200 hover:text-brand-purple">Products</Link>
-          <Link href="/#company" className="transition-colors duration-200 hover:text-brand-purple">Company</Link>
-          <Link href="/#founder" className="transition-colors duration-200 hover:text-brand-purple">Founder</Link>
+          <Link href="/#services" className="transition-colors duration-200 hover:text-brand-purple">Services</Link>
+          <Link href="/#mini-audit" className="transition-colors duration-200 hover:text-brand-purple">Mini-audit</Link>
+          <Link href="/#how-it-works" className="transition-colors duration-200 hover:text-brand-purple">How it works</Link>
+          <Link href="/#about" className="transition-colors duration-200 hover:text-brand-purple">About</Link>
           <Link href="/blog" className={`transition-colors duration-200 hover:text-brand-purple ${onBlog ? "text-brand-purple" : ""}`}>Blog</Link>
           <Link href="/#contact" className="transition-colors duration-200 hover:text-brand-purple">Contact</Link>
         </div>
@@ -53,7 +53,7 @@ export default function SiteHeader() {
             href="/#contact"
             className="rounded-full bg-brand-dark-cta text-white px-5 py-2 text-xs font-semibold hover:bg-brand-purple hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 tracking-wide shadow-sm"
           >
-            Book Intro
+            Free mini-audit
           </Link>
         </div>
       </nav>

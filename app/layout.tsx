@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
-import { BLOG_TITLE, SITE_URL } from "@/lib/site";
+import { BLOG_TITLE, BOOKING_URL, CONTACT_EMAIL, LINKEDIN_URL, SITE_DESCRIPTION, SITE_TAGLINE, SITE_URL } from "@/lib/site";
+import { faqs } from "@/lib/faqs";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -20,23 +21,24 @@ export const metadata: Metadata = {
     default: "Cygnus Ventures",
     template: "%s | Cygnus Ventures",
   },
-  description: "Cygnus Ventures SMC Pvt Ltd is a cybersecurity product company building PhishSlayer, an autonomous SOC intelligence platform for MSSPs and enterprise security teams.",
+  description: SITE_DESCRIPTION,
   keywords: [
     "Cygnus Ventures",
-    "PhishSlayer",
-    "cybersecurity company",
-    "autonomous SOC",
-    "SOC intelligence",
-    "MSSP platform",
-    "cloud security",
-    "DevSecOps",
-    "Pakistan cybersecurity startup"
+    "SaaS security readiness",
+    "security questionnaire help",
+    "enterprise security review",
+    "SOC 2 readiness",
+    "security page for SaaS",
+    "external security audit",
+    "SPF DKIM DMARC setup",
+    "security consulting for startups",
   ],
   openGraph: {
-    title: "Cygnus Ventures — Autonomous Security Products",
-    description: "Cygnus Ventures SMC Pvt Ltd is a cybersecurity product company building PhishSlayer, an autonomous SOC intelligence platform for MSSPs and enterprise security teams.",
+    title: `Cygnus Ventures | ${SITE_TAGLINE}`,
+    description: SITE_DESCRIPTION,
     siteName: "Cygnus Ventures",
     type: "website",
+    url: SITE_URL,
   },
   alternates: {
     types: { "application/rss+xml": [{ url: "/blog/rss.xml", title: BLOG_TITLE }] },
@@ -51,6 +53,48 @@ export const metadata: Metadata = {
   },
 };
 
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "ProfessionalService",
+      "@id": `${SITE_URL}/#organization`,
+      name: "Cygnus Ventures",
+      legalName: "Cygnus Ventures SMC Pvt Ltd",
+      url: SITE_URL,
+      logo: `${SITE_URL}/logo.png`,
+      slogan: SITE_TAGLINE,
+      description: SITE_DESCRIPTION,
+      email: CONTACT_EMAIL,
+      areaServed: ["United States", "European Union", "United Kingdom"],
+      address: { "@type": "PostalAddress", addressCountry: "PK" },
+      founder: { "@type": "Person", name: "Muhammad Zain", jobTitle: "CEO & Director" },
+      sameAs: [LINKEDIN_URL],
+      knowsAbout: [
+        "SaaS security readiness",
+        "Security questionnaires",
+        "Web security headers",
+        "Email authentication (SPF, DKIM, DMARC)",
+        "External attack surface",
+      ],
+      potentialAction: { "@type": "ReserveAction", target: BOOKING_URL, name: "Book a 30-minute call" },
+      hasOfferCatalog: {
+        "@type": "OfferCatalog",
+        name: "Security readiness services",
+        itemListElement: [
+          { "@type": "Offer", price: "0", priceCurrency: "USD", itemOffered: { "@type": "Service", name: "Free mini-audit", description: "Passive, outside-in check of your domain with 3 findings in writing." } },
+          { "@type": "Offer", itemOffered: { "@type": "Service", name: "Security Readiness Sprint", description: "Fixed-price 2-week engagement: fix external issues, write a security page and short policy pack, pre-fill a standard security questionnaire." } },
+          { "@type": "Offer", itemOffered: { "@type": "Service", name: "Ongoing security support", description: "Monthly external check, questionnaire help and a quarterly report." } },
+        ],
+      },
+    },
+    {
+      "@type": "FAQPage",
+      mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+    },
+  ],
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -62,6 +106,10 @@ export default function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full bg-[#FBFAF7] text-[#201827] flex flex-col">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }}
+        />
         {children}
         <Analytics />
       </body>
