@@ -45,7 +45,10 @@ export const metadata: Metadata = {
     icon: "/favicon.ico",
     shortcut: "/favicon.ico",
     apple: "/apple-icon.png",
-  }
+  },
+  verification: {
+    other: { "business-profile-verification": "aN8Vh6ExnzR1njQuOLzCQCI08oaVP6LZ40-Q9h9ehuY" },
+  },
 };
 
 export default function RootLayout({
