@@ -19,10 +19,10 @@ export default function SiteFooter() {
               </span>
             </div>
             <p className="text-xs text-brand-muted mt-2 font-medium">
-              Cygnus Ventures SMC Pvt Ltd — Cybersecurity product company
+              Security readiness for B2B SaaS teams
             </p>
             <p className="text-[11px] text-brand-muted mt-0.5">
-              Founder-led from Pakistan
+              Cygnus Ventures SMC Pvt Ltd · contact@cygnusventures.dev
             </p>
           </div>
 

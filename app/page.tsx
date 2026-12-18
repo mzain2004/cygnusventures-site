@@ -4,16 +4,79 @@ import { useEffect } from "react";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import { inter, syne } from "@/lib/fonts";
+import { BOOKING_URL, CONTACT_EMAIL, MINI_AUDIT_MAILTO } from "@/lib/site";
+import { faqs } from "@/lib/faqs";
 
-const trustedTechnologies = ["Next.js", "Supabase", "Gemini", "Wazuh", "Cloudflare", "Tailwind CSS"];
+const reviewChecks = [
+  {
+    title: "They look at you from the outside",
+    body: "Before anyone reads your answers, their security team scans your domain. Missing headers, weak email settings and forgotten subdomains show up in minutes.",
+  },
+  {
+    title: "They send a questionnaire",
+    body: "Dozens to hundreds of questions about access, data, backups and incidents. Without written answers ready, it sits in someone's inbox for weeks.",
+  },
+  {
+    title: "They want it written down",
+    body: "A public security page and a short set of policies tell a buyer you take this seriously. Most early-stage teams have neither yet.",
+  },
+];
 
-const phishSlayerTags = [
-  "L1/L2/L3 investigation workflow",
-  "LangGraph multi-agent architecture",
-  "Wazuh, Microsoft Graph, Entra ID, VirusTotal, Shodan, AbuseIPDB integrations",
-  "Tenant-aware MSSP design",
-  "Evidence-backed security verdicts",
-  "Approval-based response actions",
+const services = [
+  {
+    step: "01",
+    name: "Free mini-audit",
+    price: "Free",
+    summary: "A passive, outside-in look at your domain. We send back 3 findings in writing, with how long each one takes to fix.",
+    points: ["No call needed", "No access to your systems", "Back within a few working days"],
+    cta: { label: "Request a mini-audit", href: MINI_AUDIT_MAILTO, external: false },
+    featured: false,
+  },
+  {
+    step: "02",
+    name: "Security Readiness Sprint",
+    price: "Fixed price, 2 weeks",
+    summary: "We fix what a buyer's security team would flag, then give you what they ask to see.",
+    points: [
+      "Fix the external issues we find",
+      "Write your public security page",
+      "A short, plain-English policy pack",
+      "Pre-fill a standard security questionnaire with you",
+    ],
+    cta: { label: "Book a 30-minute call", href: BOOKING_URL, external: true },
+    featured: true,
+  },
+  {
+    step: "03",
+    name: "Ongoing support",
+    price: "Monthly",
+    summary: "Stay ready as new deals and new questionnaires come in.",
+    points: ["Monthly external check", "Help with each new questionnaire", "A short quarterly report you can share with buyers"],
+    cta: { label: "Ask about support", href: BOOKING_URL, external: true },
+    featured: false,
+  },
+];
+
+const auditChecks = [
+  { title: "HTTPS and HSTS", body: "Every page loads securely and browsers are told to keep it that way." },
+  { title: "Security headers", body: "The headers a scanner checks first, like Content-Security-Policy and X-Frame-Options." },
+  { title: "Email authentication", body: "SPF, DKIM and DMARC, so nobody can easily send email as your domain." },
+  { title: "Forgotten subdomains", body: "Old staging and test hosts that show up in public certificate logs." },
+  { title: "Outdated libraries", body: "JavaScript libraries on your site with known, published issues." },
+  { title: "Trust signals", body: "A security.txt file and a security page, so researchers and buyers know where to go." },
+];
+
+const steps = [
+  { title: "Send us your domain", body: "Email it to us. That's all we need for the mini-audit." },
+  { title: "Get 3 findings in writing", body: "Plain English, what a buyer would flag, and how long each fix takes." },
+  { title: "Decide what to do next", body: "Fix them yourself, or have us fix them in a 2-week sprint. Either is fine." },
+];
+
+const fitList = [
+  "B2B SaaS with 5 to 50 people, seed to Series A",
+  "Starting to sell to bigger companies, with an enterprise tier or a \"Book a demo\" button",
+  "No security page or SOC 2 report yet",
+  "A founder, CTO or head of engineering who wants this handled without hiring a full-time security lead",
 ];
 
 export default function Home() {
@@ -45,9 +108,8 @@ export default function Home() {
       <SiteHeader />
 
       <main id="main-content" className="flex-grow">
-        {/* Hero Section */}
+        {/* Hero */}
         <section id="hero" className="relative isolate overflow-hidden bg-brand-bg-warm">
-          {/* Subtle light background grid */}
           <div
             className="pointer-events-none absolute inset-0 opacity-[0.25]"
             style={{
@@ -56,303 +118,242 @@ export default function Home() {
               backgroundSize: "80px 80px",
             }}
           />
-          {/* Warm gradients */}
           <div className="pointer-events-none absolute left-1/2 top-10 h-[500px] w-[500px] -translate-x-1/2 rounded-full bg-[radial-gradient(circle,rgba(243,232,255,0.7),rgba(255,255,255,0)_70%)] blur-3xl" />
           <div className="pointer-events-none absolute right-12 top-6 h-[280px] w-[280px] rounded-full bg-brand-purple-surface/40 blur-3xl" />
 
           <div className="mx-auto w-full max-w-6xl px-4 pb-20 pt-24 sm:px-6 lg:px-8 lg:pt-32 text-center relative z-10">
             <p className="hero-1 text-xs font-extrabold uppercase tracking-[0.26em] text-brand-purple">
-              Cygnus Ventures SMC Pvt Ltd
+              Security readiness for B2B SaaS
             </p>
 
             <h1 className="hero-2 mt-6 max-w-4xl mx-auto font-[var(--font-syne)] text-4xl font-extrabold leading-[1.15] text-brand-text sm:text-5xl lg:text-6xl tracking-tight">
-              Building autonomous security <br className="hidden sm:inline" />
-              <span className="text-brand-purple">
-                products for modern teams
-                <span
-                  aria-hidden="true"
-                  className="cursor-blink ml-2 inline-block h-[0.9em] w-0.5 bg-brand-purple align-[-0.05em]"
-                />
-              </span>
+              We fix what your buyer&apos;s security review will find,{" "}
+              <span className="text-brand-purple">before it stalls the deal.</span>
             </h1>
 
             <p className="hero-3 mx-auto mt-8 max-w-2xl text-base leading-relaxed text-brand-muted sm:text-lg">
-              Cygnus Ventures is a cybersecurity product company building PhishSlayer, an autonomous SOC intelligence platform for MSSPs and enterprise security teams.
+              For SaaS teams of 5 to 50 who are starting to sell to bigger companies. We check what their security team will check, fix it with you, and help you answer the questionnaire.
             </p>
 
             <div className="hero-4 mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
               <a
-                href="#products"
+                href={MINI_AUDIT_MAILTO}
                 className="inline-flex items-center justify-center rounded-full bg-brand-dark-cta text-white px-8 py-3.5 text-sm font-semibold tracking-wide hover:bg-brand-purple hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 shadow-md w-full sm:w-auto"
               >
-                Explore PhishSlayer
+                Get a free mini-audit
               </a>
               <a
-                href="#contact"
+                href="#services"
                 className="inline-flex items-center justify-center rounded-full border border-brand-border bg-white text-brand-text px-8 py-3.5 text-sm font-semibold tracking-wide hover:border-brand-purple hover:text-brand-purple hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 w-full sm:w-auto"
               >
-                Book an Intro
+                See the services
               </a>
             </div>
+            <p className="hero-4 mt-5 text-xs text-brand-muted">
+              Send us your domain. You get 3 findings in writing. No call, no access needed.
+            </p>
           </div>
         </section>
 
-        {/* Credibility Strip */}
+        {/* Credibility strip */}
         <section className="reveal border-y border-brand-border bg-white py-6 shadow-[0_1px_2px_0_rgba(32,24,39,0.01)]">
           <div className="mx-auto flex w-full max-w-6xl flex-col items-center justify-between gap-4 px-4 sm:flex-row sm:px-6 lg:px-8">
             <span className="text-[10px] font-extrabold uppercase tracking-[0.3em] text-brand-muted/70">
-              Corporate Registry
+              Registered company
             </span>
             <div className="flex flex-wrap justify-center gap-x-8 gap-y-3 text-xs font-semibold text-brand-text">
-              <div className="flex items-center gap-2">
-                <svg className="w-4 h-4 text-brand-purple shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5">
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                </svg>
-                <span>SECP Incorporated</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <svg className="w-4 h-4 text-brand-purple shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5">
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                </svg>
-                <span>FBR Registered Taxpayer</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <svg className="w-4 h-4 text-brand-purple shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5">
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                </svg>
-                <span>PSEB Registered</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <svg className="w-4 h-4 text-brand-purple shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5">
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                </svg>
-                <span>Building from Pakistan</span>
-              </div>
+              {["SECP Incorporated", "FBR Registered Taxpayer", "PSEB Registered", "Working US and EU hours"].map((item) => (
+                <div key={item} className="flex items-center gap-2">
+                  <svg className="w-4 h-4 text-brand-purple shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5" aria-hidden="true">
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
+                  <span>{item}</span>
+                </div>
+              ))}
             </div>
           </div>
         </section>
 
-        {/* Studio / What we build section */}
-        <section id="studio" className="mx-auto w-full max-w-6xl px-4 py-24 sm:px-6 lg:px-8">
+        {/* Problem */}
+        <section id="problem" className="mx-auto w-full max-w-6xl px-4 py-24 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-16">
-            <p className="reveal text-xs font-bold uppercase tracking-[0.2em] text-brand-purple mb-3">Core Expertise</p>
+            <p className="reveal text-xs font-bold uppercase tracking-[0.2em] text-brand-purple mb-3">Why deals stall</p>
             <h2 className="reveal font-[var(--font-syne)] text-3xl font-extrabold text-brand-text sm:text-4xl">
-              What We Build
+              Bigger customer, longer review
             </h2>
             <p className="reveal mt-4 text-brand-muted text-sm sm:text-base leading-relaxed">
-              We design and engineer security tools optimized for scalability, multi-tenant architectures, and automated responder workflows.
+              When a larger company gets serious about buying, their security team gets involved. None of what they find is hard to fix. Finding it in the middle of the review is what costs you weeks.
             </p>
           </div>
 
           <div className="grid gap-8 md:grid-cols-3">
-            {[
-              {
-                num: "01",
-                title: "Autonomous SOC Systems",
-                body: "Agent-assisted workflows for alert triage, investigation, response approval, and evidence-backed verdicts.",
-                icon: (
-                  <svg className="w-6 h-6 text-brand-purple" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.5">
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.57-.598-3.751h-.152c-3.196 0-6.1-1.249-8.25-3.286zm0 13.036h.008v.008H12v-.008z" />
-                  </svg>
-                ),
-              },
-              {
-                num: "02",
-                title: "Cloud-Native Security Products",
-                body: "Secure, scalable infrastructure using modern deployment, observability, CI/CD, and product engineering practices.",
-                icon: (
-                  <svg className="w-6 h-6 text-brand-purple" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.5">
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M2.25 15a4.5 4.5 0 004.5 4.5H18a3.75 3.75 0 001.332-7.257 3 3 0 00-3.758-3.848 5.25 5.25 0 00-10.233 2.33A4.502 4.502 0 002.25 15z" />
-                  </svg>
-                ),
-              },
-              {
-                num: "03",
-                title: "MSSP-Focused Architecture",
-                body: "Tenant-aware workflows, RBAC, credential isolation, and operational design for multi-client security teams.",
-                icon: (
-                  <svg className="w-6 h-6 text-brand-purple" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.5">
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M15 19.128a9.38 9.38 0 002.625.372 9.337 9.337 0 004.121-.952 4.125 4.125 0 00-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.109A11.386 11.386 0 0110.089 21m-2.13-2.13a9.38 9.38 0 002.13.111 9.38 9.38 0 002.13-.111m-4.26 0a4.125 4.125 0 00-7.534 2.493 9.337 9.337 0 004.121.952m4.26-3.447v-.004c0-1.113.285-2.16.786-3.07M8.217 19.128v.109A11.386 11.386 0 0013.91 21M13.25 7.75a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0zm5.25 3a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0zm-10.5 0a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0z" />
-                  </svg>
-                ),
-              },
-            ].map((card) => (
+            {reviewChecks.map((card, i) => (
               <article
                 key={card.title}
-                className="reveal group bg-white border border-brand-border p-8 rounded-2xl hover:border-brand-purple/40 hover:shadow-[0_10px_30px_0_rgba(124,58,237,0.03)] transition-all duration-300 flex flex-col justify-between"
+                className="reveal group bg-white border border-brand-border p-8 rounded-2xl hover:border-brand-purple/40 hover:shadow-[0_10px_30px_0_rgba(124,58,237,0.03)] transition-all duration-300"
               >
-                <div>
-                  <div className="flex items-center justify-between mb-6">
-                    <div className="w-12 h-12 rounded-xl bg-brand-purple-surface flex items-center justify-center group-hover:scale-105 transition-transform duration-300">
-                      {card.icon}
-                    </div>
-                    <span className="text-3xl font-extrabold text-brand-purple/15 font-[var(--font-syne)] select-none">
-                      {card.num}
-                    </span>
-                  </div>
-                  <h3 className="text-lg font-bold text-brand-text mb-3 tracking-tight">{card.title}</h3>
-                  <p className="text-sm text-brand-muted leading-relaxed">{card.body}</p>
-                </div>
+                <span className="block text-3xl font-extrabold text-brand-purple/15 font-[var(--font-syne)] select-none mb-4">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <h3 className="text-lg font-bold text-brand-text mb-3 tracking-tight">{card.title}</h3>
+                <p className="text-sm text-brand-muted leading-relaxed">{card.body}</p>
               </article>
             ))}
           </div>
         </section>
 
-        {/* Products section */}
-        <section id="products" className="mx-auto w-full max-w-6xl px-4 py-24 sm:px-6 lg:px-8 border-t border-brand-border/60">
+        {/* Services */}
+        <section id="services" className="mx-auto w-full max-w-6xl px-4 py-24 sm:px-6 lg:px-8 border-t border-brand-border/60">
           <div className="text-center max-w-3xl mx-auto mb-16">
-            <p className="reveal text-xs font-bold uppercase tracking-[0.2em] text-brand-purple mb-3">Product Portfolio</p>
+            <p className="reveal text-xs font-bold uppercase tracking-[0.2em] text-brand-purple mb-3">Services</p>
             <h2 className="reveal font-[var(--font-syne)] text-3xl font-extrabold text-brand-text sm:text-4xl">
-              Flagship Product
-            </h2>
-          </div>
-
-          <div className="grid gap-8 lg:grid-cols-[1.6fr_1fr]">
-            {/* PhishSlayer */}
-            <div className="reveal bg-white border border-brand-border p-8 sm:p-10 rounded-3xl hover:border-brand-purple/40 hover:shadow-[0_20px_40px_0_rgba(124,58,237,0.03)] transition-all duration-300 flex flex-col justify-between">
-              <div>
-                <div className="flex items-center justify-between flex-wrap gap-3 mb-6">
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 border border-emerald-200 px-3 py-1 text-xs font-bold text-emerald-700">
-                    <span className="relative flex h-2 w-2" aria-hidden="true">
-                      <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-                      <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
-                    </span>
-                    Active Product
-                  </span>
-                  <span className="text-[10px] font-extrabold text-brand-purple bg-brand-purple-surface px-2.5 py-1 rounded-md tracking-wider uppercase">
-                    Flagship
-                  </span>
-                </div>
-
-                <h3 className="font-[var(--font-syne)] text-3xl font-extrabold text-brand-text mb-4">
-                  PhishSlayer
-                </h3>
-                
-                <p className="text-brand-muted text-sm sm:text-base leading-relaxed mb-8">
-                  An autonomous SOC intelligence platform for MSSPs and enterprise security teams, designed to reduce manual analyst workload across L1 triage, L2 identity investigation, and L3 forensic reconstruction workflows.
-                </p>
-
-                <div className="space-y-4 mb-8">
-                  <h4 className="text-xs font-bold text-brand-text uppercase tracking-wider">Key Highlights</h4>
-                  <div className="grid gap-3 sm:grid-cols-2">
-                    {phishSlayerTags.map((tag) => (
-                      <div key={tag} className="flex items-start gap-2.5 text-xs text-brand-muted leading-relaxed">
-                        <span className="w-5 h-5 rounded-full bg-brand-purple-surface text-brand-purple flex items-center justify-center shrink-0 mt-0.5">
-                          <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5">
-                            <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12.75l6 6 9-13.5" />
-                          </svg>
-                        </span>
-                        <span>{tag}</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              </div>
-
-              <div>
-                <a
-                  href="https://phishslayer.tech"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full bg-brand-dark-cta text-white px-7 py-3 text-sm font-semibold hover:bg-brand-purple hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 shadow-sm"
-                >
-                  View PhishSlayer
-                  <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
-                  </svg>
-                </a>
-              </div>
-            </div>
-
-            {/* Port Patrol */}
-            <div className="reveal bg-brand-cream/20 border border-dashed border-brand-border p-8 rounded-3xl flex flex-col justify-between min-h-[350px]">
-              <div>
-                <div className="mb-6">
-                  <span className="inline-flex items-center rounded-full bg-brand-purple-surface/60 border border-brand-purple/10 px-3 py-1 text-xs font-bold text-brand-purple">
-                    Research Track
-                  </span>
-                </div>
-
-                <h3 className="font-[var(--font-syne)] text-2xl font-extrabold text-brand-text mb-4">
-                  Port Patrol
-                </h3>
-
-                <p className="text-brand-muted text-sm leading-relaxed mb-6">
-                  Lightweight internet-exposure scanner for lean security teams that need fast perimeter visibility. Designed as a self-hosted scanning agent for continuous perimeter mapping.
-                </p>
-              </div>
-
-              <div>
-                <span className="inline-flex items-center gap-2 text-xs font-bold text-brand-muted uppercase tracking-wider">
-                  <svg className="w-4 h-4 text-brand-muted animate-pulse shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" />
-                  </svg>
-                  Coming Soon
-                </span>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* Company milestones section */}
-        <section id="company" className="mx-auto w-full max-w-6xl px-4 py-24 sm:px-6 lg:px-8 border-t border-brand-border/60">
-          <div className="text-center max-w-3xl mx-auto mb-16">
-            <p className="reveal text-xs font-bold uppercase tracking-[0.2em] text-brand-purple mb-3">Corporate Milestones</p>
-            <h2 className="reveal font-[var(--font-syne)] text-3xl font-extrabold text-brand-text sm:text-4xl">
-              Company Foundation
+              Three ways to work with us
             </h2>
             <p className="reveal mt-4 text-brand-muted text-sm sm:text-base leading-relaxed">
-              Cygnus Ventures SMC Pvt Ltd is a registered private limited corporate entity built to support enterprise-grade software and security automation.
+              Start with the free check. Most teams know after reading it whether they need more.
             </p>
           </div>
 
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {[
-              {
-                title: "SECP Incorporation",
-                date: "Apr 2026",
-                description: "Incorporated through SECP (Securities and Exchange Commission of Pakistan) as a Single Member Private Limited Company.",
-              },
-              {
-                title: "FBR Taxpayer Registration",
-                date: "Apr 2026",
-                description: "Completed Federal Board of Revenue taxpayer registration, established as an active corporate tax filing entity.",
-              },
-              {
-                title: "PSEB Registration",
-                date: "Apr 2026 – Mar 2027",
-                description: "Software export registry valid through Pakistan Software Export Board, supporting compliant cloud-native services.",
-              },
-              {
-                title: "Flagship Active",
-                date: "Active",
-                description: "PhishSlayer platform deployment active, scaling operational security workflows for MSSP integrations.",
-              },
-            ].map((milestone) => (
+          <div className="grid gap-8 lg:grid-cols-3">
+            {services.map((service) => (
               <article
-                key={milestone.title}
-                className="reveal bg-white border border-brand-border p-6 rounded-2xl hover:border-brand-purple/30 hover:shadow-[0_8px_20px_0_rgba(124,58,237,0.02)] transition-all duration-300"
+                key={service.name}
+                className={`reveal flex flex-col justify-between rounded-3xl p-8 transition-all duration-300 ${
+                  service.featured
+                    ? "bg-brand-dark-cta text-white shadow-[0_20px_40px_0_rgba(32,24,39,0.12)]"
+                    : "bg-white border border-brand-border hover:border-brand-purple/40"
+                }`}
               >
-                <span className="text-[10px] font-extrabold text-brand-purple bg-brand-purple-surface px-2.5 py-1 rounded-md mb-4 inline-block uppercase tracking-wider">
-                  {milestone.date}
-                </span>
-                <h3 className="text-base font-bold text-brand-text mb-2 tracking-tight">{milestone.title}</h3>
-                <p className="text-xs text-brand-muted leading-relaxed">{milestone.description}</p>
+                <div>
+                  <div className="flex items-center justify-between mb-6">
+                    <span className={`text-[10px] font-extrabold px-2.5 py-1 rounded-md tracking-wider uppercase ${service.featured ? "bg-white/10 text-white" : "bg-brand-purple-surface text-brand-purple"}`}>
+                      {service.price}
+                    </span>
+                    <span className={`text-3xl font-extrabold font-[var(--font-syne)] select-none ${service.featured ? "text-white/20" : "text-brand-purple/15"}`}>
+                      {service.step}
+                    </span>
+                  </div>
+                  <h3 className="font-[var(--font-syne)] text-2xl font-extrabold mb-3">{service.name}</h3>
+                  <p className={`text-sm leading-relaxed mb-6 ${service.featured ? "text-white/75" : "text-brand-muted"}`}>{service.summary}</p>
+                  <ul className="space-y-3 mb-8">
+                    {service.points.map((point) => (
+                      <li key={point} className={`flex items-start gap-2.5 text-sm leading-relaxed ${service.featured ? "text-white/90" : "text-brand-text"}`}>
+                        <svg className={`w-4 h-4 mt-1 shrink-0 ${service.featured ? "text-[#C4B5FD]" : "text-brand-purple"}`} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5" aria-hidden="true">
+                          <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+                        </svg>
+                        <span>{point}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+                <a
+                  href={service.cta.href}
+                  {...(service.cta.external ? { target: "_blank", rel: "noreferrer" } : {})}
+                  className={`inline-flex items-center justify-center rounded-full px-6 py-3 text-sm font-semibold transition-all duration-200 hover:scale-[1.02] active:scale-[0.98] ${
+                    service.featured
+                      ? "bg-white text-brand-text hover:bg-brand-purple-surface"
+                      : "border border-brand-border bg-white text-brand-text hover:border-brand-purple hover:text-brand-purple"
+                  }`}
+                >
+                  {service.cta.label}
+                </a>
               </article>
             ))}
           </div>
+          <p className="reveal mt-8 text-center text-xs text-brand-muted">
+            Prices are fixed and shared on a short call once we know your setup.
+          </p>
         </section>
 
-        {/* Founder section */}
-        <section id="founder" className="mx-auto w-full max-w-6xl px-4 py-24 sm:px-6 lg:px-8 border-t border-brand-border/60 bg-brand-bg-warm/50">
+        {/* Mini-audit */}
+        <section id="mini-audit" className="border-t border-brand-border/60 bg-brand-bg-warm/50">
+          <div className="mx-auto w-full max-w-6xl px-4 py-24 sm:px-6 lg:px-8">
+            <div className="grid gap-12 lg:grid-cols-[1fr_1.4fr] items-start">
+              <div className="reveal">
+                <p className="text-xs font-bold uppercase tracking-[0.2em] text-brand-purple mb-3">The free mini-audit</p>
+                <h2 className="font-[var(--font-syne)] text-3xl font-extrabold text-brand-text sm:text-4xl">
+                  What we check
+                </h2>
+                <p className="mt-6 text-brand-muted text-sm sm:text-base leading-relaxed">
+                  We only look at what anyone on the internet can already see. We don&apos;t log in, scan aggressively or test anything without a signed scope. You get the 3 findings that matter most, not a 40-page PDF.
+                </p>
+                <a
+                  href={MINI_AUDIT_MAILTO}
+                  className="mt-8 inline-flex items-center justify-center rounded-full bg-brand-dark-cta text-white px-7 py-3 text-sm font-semibold hover:bg-brand-purple hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 shadow-sm"
+                >
+                  Send us your domain
+                </a>
+              </div>
+              <div className="grid gap-4 sm:grid-cols-2">
+                {auditChecks.map((check) => (
+                  <article key={check.title} className="reveal bg-white border border-brand-border p-6 rounded-2xl">
+                    <h3 className="text-base font-bold text-brand-text mb-2 tracking-tight">{check.title}</h3>
+                    <p className="text-xs text-brand-muted leading-relaxed">{check.body}</p>
+                  </article>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* How it works */}
+        <section id="how-it-works" className="mx-auto w-full max-w-6xl px-4 py-24 sm:px-6 lg:px-8 border-t border-brand-border/60">
+          <div className="text-center max-w-3xl mx-auto mb-16">
+            <p className="reveal text-xs font-bold uppercase tracking-[0.2em] text-brand-purple mb-3">How it works</p>
+            <h2 className="reveal font-[var(--font-syne)] text-3xl font-extrabold text-brand-text sm:text-4xl">
+              Three steps, no pressure
+            </h2>
+          </div>
+          <ol className="grid gap-6 md:grid-cols-3">
+            {steps.map((step, i) => (
+              <li key={step.title} className="reveal bg-white border border-brand-border p-8 rounded-2xl">
+                <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-brand-purple-surface text-sm font-extrabold text-brand-purple mb-5">
+                  {i + 1}
+                </span>
+                <h3 className="text-lg font-bold text-brand-text mb-2 tracking-tight">{step.title}</h3>
+                <p className="text-sm text-brand-muted leading-relaxed">{step.body}</p>
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        {/* Who it's for + what we don't do */}
+        <section id="fit" className="mx-auto w-full max-w-6xl px-4 py-24 sm:px-6 lg:px-8 border-t border-brand-border/60">
+          <div className="grid gap-8 lg:grid-cols-2">
+            <div className="reveal bg-white border border-brand-border p-8 sm:p-10 rounded-3xl">
+              <p className="text-xs font-bold uppercase tracking-[0.2em] text-brand-purple mb-3">Who it&apos;s for</p>
+              <h2 className="font-[var(--font-syne)] text-2xl font-extrabold text-brand-text mb-6">A good fit if you are</h2>
+              <ul className="space-y-3">
+                {fitList.map((item) => (
+                  <li key={item} className="flex items-start gap-2.5 text-sm text-brand-text leading-relaxed">
+                    <span className="w-1.5 h-1.5 rounded-full bg-brand-purple shrink-0 mt-2" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div className="reveal bg-brand-cream/30 border border-brand-border p-8 sm:p-10 rounded-3xl">
+              <p className="text-xs font-bold uppercase tracking-[0.2em] text-brand-purple mb-3">Straight answers</p>
+              <h2 className="font-[var(--font-syne)] text-2xl font-extrabold text-brand-text mb-6">What we don&apos;t do</h2>
+              <ul className="space-y-3 text-sm text-brand-text leading-relaxed">
+                <li><strong>We don&apos;t issue SOC 2 reports.</strong> Only licensed auditors can. We get you ready for the questions, and for an audit if you choose one.</li>
+                <li><strong>We don&apos;t test without permission.</strong> Anything beyond public, passive checks needs a signed scope first.</li>
+                <li><strong>We don&apos;t sell fear.</strong> You get a short list of what matters, how long it takes, and what can wait.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        {/* Founder */}
+        <section id="about" className="mx-auto w-full max-w-6xl px-4 py-24 sm:px-6 lg:px-8 border-t border-brand-border/60 bg-brand-bg-warm/50">
           <div className="grid gap-12 lg:grid-cols-[1.2fr_1fr] items-center">
             <div className="reveal">
-              <p className="text-xs font-bold uppercase tracking-[0.2em] text-brand-purple mb-3">Leadership</p>
+              <p className="text-xs font-bold uppercase tracking-[0.2em] text-brand-purple mb-3">About</p>
               <h2 className="font-[var(--font-syne)] text-3xl font-extrabold text-brand-text sm:text-4xl">
-                Founder-Led Security Product Engineering
+                You work with the engineer, not a sales team
               </h2>
               <p className="mt-6 text-brand-muted text-sm sm:text-base leading-relaxed">
-                Cygnus Ventures is led by Muhammad Zain, CEO & Director and founder of PhishSlayer. The company is focused on building practical cybersecurity products across autonomous SOC workflows, cloud infrastructure, DevSecOps, and MSSP operations.
+                Cygnus Ventures SMC Pvt Ltd is a registered security services company led by Muhammad Zain, a security engineer with hands-on SOC and OSINT experience. We are based in Pakistan and work US and EU hours, so your questions get answered the same day.
               </p>
             </div>
 
@@ -368,24 +369,22 @@ export default function Home() {
                   <div>
                     <h3 className="text-lg font-extrabold text-brand-text">Muhammad Zain</h3>
                     <p className="text-xs text-brand-purple font-semibold mt-0.5">CEO & Director, Cygnus Ventures</p>
-                    <p className="text-xs text-brand-muted mt-0.5">Founder & Lead Engineer, PhishSlayer</p>
+                    <p className="text-xs text-brand-muted mt-0.5">Security engineer</p>
                   </div>
                 </div>
                 <div className="border-t border-brand-border pt-6">
-                  <h4 className="text-xs font-bold text-brand-text uppercase tracking-wider mb-3">Core Directives</h4>
+                  <h4 className="text-xs font-bold text-brand-text uppercase tracking-wider mb-3">Focus areas</h4>
                   <ul className="space-y-2.5 text-xs text-brand-muted">
-                    <li className="flex items-center gap-2.5">
-                      <span className="w-1.5 h-1.5 rounded-full bg-brand-purple shrink-0" />
-                      <span>Autonomous SOC workflows & Agentic Triage</span>
-                    </li>
-                    <li className="flex items-center gap-2.5">
-                      <span className="w-1.5 h-1.5 rounded-full bg-brand-purple shrink-0" />
-                      <span>Cloud-native product engineering & compliance</span>
-                    </li>
-                    <li className="flex items-center gap-2.5">
-                      <span className="w-1.5 h-1.5 rounded-full bg-brand-purple shrink-0" />
-                      <span>Multi-tenant security orchestration for MSSPs</span>
-                    </li>
+                    {[
+                      "External attack surface and web security",
+                      "Email authentication and domain hygiene",
+                      "Security pages, policies and questionnaires",
+                    ].map((item) => (
+                      <li key={item} className="flex items-center gap-2.5">
+                        <span className="w-1.5 h-1.5 rounded-full bg-brand-purple shrink-0" />
+                        <span>{item}</span>
+                      </li>
+                    ))}
                   </ul>
                 </div>
               </div>
@@ -393,49 +392,65 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Contact section */}
+        {/* FAQ */}
+        <section id="faq" className="mx-auto w-full max-w-4xl px-4 py-24 sm:px-6 lg:px-8 border-t border-brand-border/60">
+          <div className="text-center mb-12">
+            <p className="reveal text-xs font-bold uppercase tracking-[0.2em] text-brand-purple mb-3">FAQ</p>
+            <h2 className="reveal font-[var(--font-syne)] text-3xl font-extrabold text-brand-text sm:text-4xl">Common questions</h2>
+          </div>
+          <div className="space-y-4">
+            {faqs.map((faq) => (
+              <details key={faq.q} className="reveal group bg-white border border-brand-border rounded-2xl p-6 open:border-brand-purple/40">
+                <summary className="cursor-pointer list-none flex items-center justify-between gap-4 text-base font-bold text-brand-text">
+                  {faq.q}
+                  <span className="text-brand-purple text-xl leading-none transition-transform duration-200 group-open:rotate-45" aria-hidden="true">+</span>
+                </summary>
+                <p className="mt-4 text-sm text-brand-muted leading-relaxed">{faq.a}</p>
+              </details>
+            ))}
+          </div>
+        </section>
+
+        {/* Contact */}
         <section id="contact" className="relative border-t border-brand-border bg-brand-cream/20">
           <div className="mx-auto w-full max-w-4xl px-4 py-24 text-center sm:px-6 lg:px-8">
             <div className="reveal">
-              <p className="text-xs font-bold uppercase tracking-[0.2em] text-brand-purple mb-3">Collaboration</p>
+              <p className="text-xs font-bold uppercase tracking-[0.2em] text-brand-purple mb-3">Get started</p>
               <h2 className="font-[var(--font-syne)] text-4xl font-extrabold text-brand-text sm:text-5xl tracking-tight mb-6">
-                Build with Cygnus Ventures
+                Have a bigger customer on the way?
               </h2>
               <p className="mx-auto max-w-xl text-brand-muted text-sm sm:text-base leading-relaxed mb-10">
-                For security practitioners, MSSPs, advisors, and partners interested in autonomous SOC intelligence and security product development.
+                Send us your domain and we&apos;ll send back 3 things their security team would likely flag, plus how long each takes to fix. It&apos;s free and you don&apos;t need to get on a call.
               </p>
             </div>
 
             <div className="reveal flex flex-col justify-center items-center sm:flex-row gap-4">
               <a
-                href="mailto:zain@cygnusventures.dev?subject=Intro%20Request%20-%20Cygnus%20Ventures"
+                href={MINI_AUDIT_MAILTO}
                 className="inline-flex items-center justify-center rounded-full bg-brand-dark-cta text-white px-8 py-3.5 text-sm font-semibold tracking-wide hover:bg-brand-purple hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 shadow-md w-full sm:w-auto"
               >
-                Book an Intro
+                Get a free mini-audit
               </a>
               <a
-                href="mailto:zain@cygnusventures.dev"
+                href={BOOKING_URL}
+                target="_blank"
+                rel="noreferrer"
                 className="inline-flex items-center justify-center rounded-full border border-brand-border bg-white text-brand-text px-8 py-3.5 text-sm font-semibold tracking-wide hover:border-brand-purple hover:text-brand-purple hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 w-full sm:w-auto"
               >
-                Email Us (zain@cygnusventures.dev)
+                Book a 30-minute call
               </a>
             </div>
+            <p className="reveal mt-6 text-xs text-brand-muted">
+              Or email{" "}
+              <a href={`mailto:${CONTACT_EMAIL}`} className="font-semibold text-brand-text hover:text-brand-purple">
+                {CONTACT_EMAIL}
+              </a>
+            </p>
           </div>
         </section>
       </main>
 
       <SiteFooter />
-
-      <style jsx global>{`
-        .cursor-blink {
-          animation: cursor-blink 1.1s steps(1, end) infinite;
-        }
-
-        @keyframes cursor-blink {
-          0%, 49% { opacity: 1; }
-          50%, 100% { opacity: 0; }
-        }
-      `}</style>
     </div>
   );
 }
