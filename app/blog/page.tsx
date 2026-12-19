@@ -29,7 +29,7 @@ export default function BlogIndex() {
         <div className="pointer-events-none absolute left-1/2 top-0 h-[360px] w-[360px] -translate-x-1/2 rounded-full bg-[radial-gradient(circle,rgba(243,232,255,0.7),rgba(255,255,255,0)_70%)] blur-3xl" />
         <div className="mx-auto w-full max-w-3xl px-4 pb-14 pt-20 sm:px-6 text-center relative z-10">
           <p className="text-xs font-extrabold uppercase tracking-[0.26em] text-brand-purple">Blog</p>
-          <h1 className="mt-5 font-[var(--font-syne)] text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl">
+          <h1 className="mt-5 font-display text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl">
             Security, explained plainly
           </h1>
           <p className="mx-auto mt-5 max-w-xl text-base leading-relaxed text-brand-muted">{BLOG_DESCRIPTION}</p>
@@ -45,7 +45,7 @@ export default function BlogIndex() {
               <li key={post.slug}>
                 <Link
                   href={`/blog/${post.slug}`}
-                  className="group block bg-white border border-brand-border rounded-2xl p-7 hover:border-brand-purple/40 hover:shadow-[0_10px_30px_0_rgba(124,58,237,0.04)] transition-all duration-300"
+                  className="group block bg-white border border-brand-border rounded-2xl p-7 hover:border-brand-purple/40 hover:shadow-[0_10px_30px_0_rgba(124,58,237,0.04)] transition duration-300"
                 >
                   <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-brand-muted">
                     <time dateTime={post.date}>{formatDate(post.date)}</time>

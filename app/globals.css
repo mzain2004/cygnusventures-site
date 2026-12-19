@@ -1,130 +1,326 @@
+/* Hallmark · redesign: full · direction B "obsidian, champagne gold and ivory" from the Cygnus Ventures letterhead · brand: kept (logo, letterhead palette, constellation) · DESIGN.md is the locked system
+   critique: one obsidian field per screen at most; gold is for actions and the brand motif, never body text on ivory
+   waive 54/67: tracked uppercase gold labels in the footer only, a letterhead brand element approved with direction B
+   waive 58: the hero headline is the owner's one-liner, kept verbatim */
 @import "tailwindcss";
 
-@theme {
-  --color-brand-bg: #FBFAF7;
-  --color-brand-bg-warm: #FFFEFB;
-  --color-brand-cream: #F7F1EA;
-  --color-brand-card: #FFFFFF;
-  --color-brand-text: #201827;
-  --color-brand-muted: #6F6878;
-  --color-brand-purple: #7C3AED;
-  --color-brand-purple-hover: #8B5CF6;
-  --color-brand-purple-surface: #F3E8FF;
-  --color-brand-border: #E8E1D8;
-  --color-brand-dark-cta: #201827;
+@theme static {
+  /* Palette, sampled from the letterhead (agency/uploads/Cygnus-Ventures-Letterhead.pdf) */
+  --color-obsidian: #0B0B0B;
+  --color-obsidian-raised: #141414;
+  --color-ivory: #F7F3EA;
+  --color-paper: #FFFDF8;
+  --color-ink: #0B0B0B;
+  --color-slate: #3F434E;        /* body on ivory, 8.9:1 */
+  --color-mist: #B6B0A6;         /* body on obsidian, 8.6:1 */
+  --color-gold: #B29255;         /* actions and rules on obsidian, 6.7:1 */
+  --color-gold-light: #C9AE78;   /* hover on obsidian */
+  --color-gold-pale: #D9C39A;    /* focus ring on obsidian */
+  --color-gold-ink: #7A5F32;     /* gold text on ivory, 5.4:1 */
+  --color-gold-deep: #5E4824;    /* tag text, hover of gold-ink */
+  --color-tag: #EFE6D3;
+  --color-sand: #EFE9DC;         /* quiet alternate band */
+  --color-line: #E4DCCB;
+  --color-line-strong: #CFC2A6;
+  --color-line-dark: #2E2A22;
+  --color-line-dark-strong: #5A4E36;
+  --color-dimline: #383223;
+
+  /* Legacy names, still used by the blog pages until Stage 4 restyles them */
+  --color-brand-bg: #F7F3EA;
+  --color-brand-bg-warm: #FFFDF8;
+  --color-brand-cream: #EFE9DC;
+  --color-brand-card: #FFFDF8;
+  --color-brand-text: #0B0B0B;
+  --color-brand-muted: #3F434E;
+  --color-brand-purple: #7A5F32;
+  --color-brand-purple-hover: #5E4824;
+  --color-brand-purple-surface: #EFE6D3;
+  --color-brand-border: #E4DCCB;
+  --color-brand-dark-cta: #0B0B0B;
+  --color-brand-focus: #7A5F32;
+
+  /* Radius scale (approved 19 Dec 2026) */
+  --radius-ui-sm: 8px;    /* tags, small interface elements */
+  --radius-control: 12px; /* buttons, inputs */
+  --radius-menu: 16px;    /* icon containers, menus */
+  --radius-card: 24px;    /* service, blog and info cards */
+  --radius-panel: 32px;   /* featured content and CTA panels */
+
+  /* Header height in rem so it grows with the visitor's text size */
+  --spacing-header: 4rem;
+  /* Section rhythm: 56px on phones up to 104px on desktop */
+  --spacing-section: clamp(3.5rem, 2.5rem + 4vw, 6.5rem);
+  /* Side padding: 20px at 360px wide up to 32px */
+  --spacing-gutter: clamp(1.25rem, 0.9rem + 1.6vw, 2rem);
+  --container-site: 72rem;
+
+  --shadow-card: 0 1px 2px rgb(11 11 11 / 0.04);
+  --shadow-card-hover: 0 14px 30px -18px rgb(11 11 11 / 0.25);
+  --shadow-menu: 0 18px 40px -16px rgb(0 0 0 / 0.45);
+
+  --ease-out-soft: cubic-bezier(0.2, 0, 0, 1);
+}
+
+/* next/font sets these variables on <html>; inline them so utilities use the real families */
+@theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-cormorant), Georgia, serif;
+  --font-wordmark: var(--font-montserrat), var(--font-inter), sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 }
 
 :root {
-  --background: #FBFAF7;
-  --foreground: #201827;
+  --background: #F7F3EA;
+  --foreground: #0B0B0B;
+  --focus: #7A5F32;
+}
+
+html,
+body {
+  overflow-x: clip;
+}
+
+html {
+  scroll-behavior: smooth;
+  /* Keep anchor targets clear of the sticky header, at any text size */
+  scroll-padding-top: calc(var(--spacing-header) + 1.5rem);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+  font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
 }
 
-html {
-  scroll-behavior: smooth;
+/* One visible focus ring for every interactive element; lighter on obsidian */
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+  border-radius: var(--radius-ui-sm);
+}
+.on-dark {
+  --focus: #D9C39A;
 }
 
-/* Hero fade-up animations */
-@keyframes fadeUp {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
+@layer components {
+  .container-site {
+    width: 100%;
+    max-width: var(--container-site);
+    margin-inline: auto;
+    padding-inline: var(--spacing-gutter);
   }
-  to {
-    opacity: 1;
-    transform: translateY(0);
+
+  /* Type */
+  .type-display {
+    font-family: var(--font-cormorant), Georgia, serif;
+    font-weight: 500;
+    font-size: clamp(2.375rem, 1.6rem + 3.6vw, 4.5rem);
+    line-height: 1.04;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+    overflow-wrap: break-word;
+    min-width: 0;
   }
+  .type-h2 {
+    font-family: var(--font-cormorant), Georgia, serif;
+    font-weight: 500;
+    font-size: clamp(1.875rem, 1.4rem + 2vw, 3rem);
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+    overflow-wrap: break-word;
+  }
+  .type-h3 {
+    font-weight: 600;
+    font-size: 1.1875rem;
+    line-height: 1.3;
+  }
+  .type-lede {
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    max-width: 38rem;
+  }
+  .wordmark {
+    font-family: var(--font-montserrat), var(--font-inter), sans-serif;
+    font-weight: 600;
+    font-size: 0.8125rem;
+    letter-spacing: 0.2em;
+    white-space: nowrap;
+  }
+  .label-gold {
+    font-family: var(--font-montserrat), var(--font-inter), sans-serif;
+    font-weight: 600;
+    font-size: 0.75rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--color-gold);
+  }
+
+  /* Buttons: 44px tall, 12px radius, colour change only on hover */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.75rem;
+    padding-inline: 1.25rem;
+    border-radius: var(--radius-control);
+    border: 1px solid transparent;
+    font-weight: 600;
+    font-size: 0.9375rem;
+    line-height: 1.2;
+    text-align: center;
+    white-space: nowrap;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 160ms var(--ease-out-soft), border-color 160ms var(--ease-out-soft), color 160ms var(--ease-out-soft);
+  }
+  .btn-gold { background: var(--color-gold); color: var(--color-obsidian); }
+  .btn-gold:hover { background: var(--color-gold-light); }
+  .btn-gold:active { background: var(--color-gold-pale); }
+  .btn-dark { background: var(--color-obsidian); color: var(--color-ivory); }
+  .btn-dark:hover { background: #2A2620; }
+  .btn-dark:active { background: #000; }
+  .btn-outline { background: var(--color-paper); color: var(--color-ink); border-color: var(--color-line-strong); }
+  .btn-outline:hover { border-color: var(--color-gold); color: var(--color-gold-ink); }
+  .btn-outline-dark { background: transparent; color: var(--color-ivory); border-color: var(--color-line-dark-strong); }
+  .btn-outline-dark:hover { border-color: var(--color-gold-light); color: var(--color-gold-pale); }
+  .btn-compact { padding-inline: 1rem; font-size: 0.875rem; }
+  .btn[aria-disabled="true"] { background: #E7E0D2; color: #7D776C; border-color: transparent; cursor: not-allowed; }
+
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    min-height: 1.75rem;
+    padding-inline: 0.75rem;
+    border-radius: var(--radius-ui-sm);
+    background: var(--color-tag);
+    color: var(--color-gold-deep);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+  .tag-dark { background: #2A251B; color: var(--color-gold-pale); }
+
+  .card {
+    border-radius: var(--radius-card);
+    background: var(--color-paper);
+    border: 1px solid var(--color-line);
+    box-shadow: var(--shadow-card);
+    transition: border-color 160ms var(--ease-out-soft), box-shadow 160ms var(--ease-out-soft);
+  }
+  .card-interactive:hover { border-color: var(--color-gold); box-shadow: var(--shadow-card-hover); }
+  .card-dark { background: var(--color-obsidian); color: var(--color-ivory); border-color: var(--color-line-dark); }
+  .panel {
+    border-radius: var(--radius-panel);
+    background: var(--color-obsidian);
+    color: var(--color-ivory);
+    border: 1px solid var(--color-line-dark);
+  }
+
+  /* Tick list */
+  .ticks { display: grid; gap: 0.5rem; }
+  .ticks li { position: relative; padding-left: 1.5rem; }
+  .ticks li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.6em;
+    width: 0.7rem;
+    height: 0.4rem;
+    border-left: 2px solid var(--tick, var(--color-gold-ink));
+    border-bottom: 2px solid var(--tick, var(--color-gold-ink));
+    transform: rotate(-45deg);
+  }
+
+  /* The letterhead's gold rule with a diamond */
+  .diamond {
+    display: inline-block;
+    width: 0.625rem;
+    height: 0.625rem;
+    background: var(--color-gold);
+    transform: rotate(45deg);
+    flex-shrink: 0;
+  }
+
+  /* The letterhead motif: an obsidian disc ringed in gold, holding the Cygnus constellation */
+  .orbit { position: relative; aspect-ratio: 1; }
+  .orbit-rings, .orbit-rings::before { position: absolute; inset: 0; border-radius: 9999px; border: 1px solid var(--color-gold); }
+  .orbit-rings::before { content: ""; inset: -0.75rem; border-color: rgb(178 146 85 / 0.45); }
+  .orbit-disc { position: absolute; inset: 0.6rem; border-radius: 9999px; background: var(--color-obsidian-raised); display: grid; place-items: center; overflow: hidden; }
+  .orbit-disc::before { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(-60deg, transparent 0 38px, var(--color-dimline) 38px 39px); opacity: 0.55; }
+  .constellation { position: relative; width: 66%; height: auto; }
+  .constellation line { stroke: var(--color-gold); stroke-width: 2.5; opacity: 0.8; }
+  .constellation path { fill: var(--color-gold); }
+  .constellation circle { fill: #8C7445; }
 }
 
-.hero-1 {
-  animation: fadeUp 0.6s ease forwards 0.1s;
-  opacity: 0;
-}
-
-.hero-2 {
-  animation: fadeUp 0.6s ease forwards 0.3s;
-  opacity: 0;
-}
-
-.hero-3 {
-  animation: fadeUp 0.6s ease forwards 0.5s;
-  opacity: 0;
-}
-
-.hero-4 {
-  animation: fadeUp 0.6s ease forwards 0.7s;
-  opacity: 0;
-}
-
-/* Scroll reveal */
-.reveal {
-  opacity: 0;
-  transform: translateY(24px);
-  transition: opacity 0.6s ease, transform 0.6s ease;
-}
-
-.reveal.visible {
-  opacity: 1;
-  transform: translateY(0);
+/* Motion: nothing moves when the visitor asks for less */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
 /* Blog post body */
 .post-content {
-  color: #3a3242;
+  color: var(--color-slate);
   font-size: 1.0625rem;
   line-height: 1.8;
 }
 .post-content > * + * { margin-top: 1.25em; }
 .post-content h2 {
-  font-family: var(--font-syne), var(--font-sans), sans-serif;
-  font-weight: 800;
-  font-size: 1.6rem;
+  font-family: var(--font-cormorant), Georgia, serif;
+  font-weight: 600;
+  font-size: 1.875rem;
   line-height: 1.25;
-  color: #201827;
+  color: var(--color-ink);
   margin-top: 2.2em;
   letter-spacing: -0.01em;
 }
 .post-content h3 {
   font-weight: 700;
   font-size: 1.2rem;
-  color: #201827;
+  color: var(--color-ink);
   margin-top: 1.8em;
 }
 .post-content a {
-  color: #7C3AED;
+  color: var(--color-gold-ink);
   text-decoration: underline;
   text-underline-offset: 3px;
 }
-.post-content a:hover { color: #8B5CF6; }
-.post-content strong { color: #201827; font-weight: 700; }
+.post-content a:hover { color: var(--color-gold-deep); }
+.post-content strong { color: var(--color-ink); font-weight: 700; }
 .post-content ul, .post-content ol { padding-left: 1.4em; }
 .post-content ul { list-style: disc; }
 .post-content ol { list-style: decimal; }
 .post-content li + li { margin-top: 0.5em; }
-.post-content li::marker { color: #7C3AED; }
+.post-content li::marker { color: var(--color-gold-ink); }
 .post-content blockquote {
-  border-left: 3px solid #7C3AED;
-  background: #F3E8FF66;
+  border-left: 3px solid var(--color-gold-ink);
+  background: var(--color-tag);
   padding: 0.9em 1.2em;
   border-radius: 0 12px 12px 0;
-  color: #201827;
+  color: var(--color-ink);
 }
 .post-content code {
-  font-family: var(--font-geist-mono), monospace;
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
   font-size: 0.9em;
-  background: #F7F1EA;
-  border: 1px solid #E8E1D8;
+  background: var(--color-sand);
+  border: 1px solid var(--color-line);
   border-radius: 6px;
   padding: 0.1em 0.35em;
 }
 .post-content pre {
-  background: #201827;
-  color: #F7F1EA;
+  background: var(--color-ink);
+  color: var(--color-sand);
   padding: 1.1em 1.3em;
   border-radius: 14px;
   overflow-x: auto;
@@ -132,8 +328,8 @@ html {
   line-height: 1.6;
 }
 .post-content pre code { background: transparent; border: 0; padding: 0; color: inherit; }
-.post-content img { border-radius: 14px; border: 1px solid #E8E1D8; }
-.post-content hr { border: 0; border-top: 1px solid #E8E1D8; margin: 2.5em 0; }
+.post-content img { border-radius: 14px; border: 1px solid var(--color-line); }
+.post-content hr { border: 0; border-top: 1px solid var(--color-line); margin: 2.5em 0; }
 .post-content table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
-.post-content th, .post-content td { border: 1px solid #E8E1D8; padding: 0.6em 0.8em; text-align: left; }
-.post-content th { background: #F7F1EA; color: #201827; }
+.post-content th, .post-content td { border: 1px solid var(--color-line); padding: 0.6em 0.8em; text-align: left; }
+.post-content th { background: var(--color-sand); color: var(--color-ink); }
