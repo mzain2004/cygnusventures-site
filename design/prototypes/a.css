@@ -1,0 +1,76 @@
+/* Direction A: refined purple and ivory.
+   Keeps the current palette, fixes the type (Syne actually loads, at 600) and drops the grid. */
+@font-face { font-family: "Syne"; src: url(fonts/syne-latin-600-normal.woff2) format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Inter"; src: url(fonts/inter-latin-400-normal.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Inter"; src: url(fonts/inter-latin-500-normal.woff2) format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Inter"; src: url(fonts/inter-latin-600-normal.woff2) format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Geist Mono"; src: url(fonts/geist-mono-latin-500-normal.woff2) format("woff2"); font-weight: 500; font-display: swap; }
+
+:root {
+  --font-display: "Syne", "Inter", system-ui, sans-serif;
+  --font-text: "Inter", system-ui, sans-serif;
+  --font-tech: "Geist Mono", ui-monospace, monospace;
+  --font-wordmark: "Syne", "Inter", sans-serif;
+  --font-label: "Inter", sans-serif;
+  --display-weight: 600;
+  --display-leading: 1.08;
+  --display-tracking: -0.02em;
+  --label-size: 0.875rem; --label-weight: 600; --label-tracking: 0; --label-case: none;
+
+  --bg: #FBFAF7;
+  --surface: #FFFFFF;
+  --ink: #201827;
+  --muted: #5E5866;
+  --line: #E8E1D8;
+  --line-strong: #D6CCC0;
+  --accent-ink: #6D28D9;
+  --accent-line: #B79CF0;
+  --focus: #6D28D9;
+  --tag-bg: #F3EEFC;
+  --tag-ink: #5B21B6;
+  --label-ink: #5E5866;
+  --tick: #6D28D9;
+
+  --btn-bg: #201827; --btn-ink: #FFFFFF; --btn-hover: #6D28D9; --btn-active: #5B21B6;
+  --disabled-bg: #ECE7E0; --disabled-ink: #8C8592;
+
+  --header-bg: rgb(251 250 247 / 0.94);
+  --header-line: #E8E1D8; --header-line-strong: #D6CCC0;
+  --header-ink: #201827; --header-muted: #5E5866;
+  --header-btn-bg: #201827; --header-btn-ink: #FFFFFF; --header-btn-hover: #6D28D9;
+
+  --hero-bg: #FBFAF7; --hero-ink: #201827; --hero-muted: #5E5866;
+  --cred-bg: #FFFFFF; --cred-rule: #6D28D9;
+
+  --featured-bg: #1B1424; --featured-ink: #FBFAF7; --featured-muted: #C9C1D3; --featured-label: #D9CCF5;
+  --featured-line: #3A2F48; --featured-tag-bg: #2E2340; --featured-tag-ink: #E4D9FB; --featured-tick: #C4B5FD;
+  --featured-btn-bg: #FFFFFF; --featured-btn-ink: #201827; --featured-btn-hover: #EDE6FB;
+
+  --panel-bg: #F3EEFC; --panel-ink: #201827; --panel-muted: #4F4858; --panel-line: #DDD0F5; --panel-line-strong: #C7B3EE;
+  --panel-accent: #5B21B6; --panel-btn-bg: #201827; --panel-btn-ink: #FFFFFF; --panel-btn-hover: #6D28D9;
+
+  --footer-bg: #1B1424; --footer-ink: #F4F0FA; --footer-muted: #B9B0C6; --footer-label: #D9CCF5; --footer-hover: #FFFFFF; --footer-line: #3A2F48;
+
+  --spec-bg: #F4F1EC;
+  --shadow-card: 0 1px 2px rgb(32 24 39 / 0.04);
+  --shadow-card-hover: 0 12px 28px -16px rgb(32 24 39 / 0.18);
+  --shadow-menu: 0 16px 40px -16px rgb(32 24 39 / 0.22);
+}
+
+/* Hero signature: the mini-audit's real check list, set as a technical spec sheet */
+.checks {
+  padding: var(--s-6); border-radius: var(--r-card);
+  background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow-card);
+}
+@media (min-width: 48rem) { .checks { padding: var(--s-8); } }
+.checks-title { font-size: var(--t-small); font-weight: 600; color: var(--muted); }
+.check-list { display: grid; margin-top: var(--s-4); counter-reset: check; }
+.check-list li { display: grid; gap: var(--s-1); padding-block: var(--s-3); border-top: 1px solid var(--line); }
+.check-list li:first-child { border-top: 0; padding-top: 0; }
+.check-list code { font-size: 0.875rem; font-weight: 500; color: var(--accent-ink); }
+.check-list span { font-size: var(--t-small); color: var(--muted); line-height: 1.45; }
+.checks-foot { margin-top: var(--s-4); padding-top: var(--s-4); border-top: 1px solid var(--line); font-size: var(--t-small); color: var(--ink); }
+@media (min-width: 30rem) and (max-width: 63.99rem) {
+  .check-list { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--s-6); }
+  .check-list li:nth-child(2) { border-top: 0; padding-top: 0; }
+}

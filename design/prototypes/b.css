@@ -1,0 +1,93 @@
+/* Direction B: obsidian, champagne gold and ivory, taken from the Cygnus Ventures letterhead.
+   Colours sampled from the letterhead image: obsidian #0B0B0B, gold #B29255, label gold #886D3F,
+   dim line #383223, slate #3F434E. Gold text on ivory is darkened to #7A5F32 to pass AA. */
+@font-face { font-family: "Cormorant Garamond"; src: url(fonts/cormorant-garamond-latin-500-normal.woff2) format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Cormorant Garamond"; src: url(fonts/cormorant-garamond-latin-600-normal.woff2) format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Cormorant Garamond"; src: url(fonts/cormorant-garamond-latin-500-italic.woff2) format("woff2"); font-weight: 500; font-style: italic; font-display: swap; }
+@font-face { font-family: "Inter"; src: url(fonts/inter-latin-400-normal.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Inter"; src: url(fonts/inter-latin-500-normal.woff2) format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Inter"; src: url(fonts/inter-latin-600-normal.woff2) format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Montserrat"; src: url(fonts/montserrat-latin-600-normal.woff2) format("woff2"); font-weight: 600; font-display: swap; }
+
+:root {
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-text: "Inter", system-ui, sans-serif;
+  --font-tech: ui-monospace, monospace;
+  --font-wordmark: "Montserrat", "Inter", sans-serif;
+  --font-label: "Montserrat", "Inter", sans-serif;
+  --display-weight: 500;
+  --display-leading: 1.04;
+  --display-tracking: -0.01em;
+  --t-display: clamp(2.375rem, 1.6rem + 3.6vw, 4.5rem);
+  --t-h2: clamp(1.875rem, 1.4rem + 2vw, 3rem);
+  /* Letterhead-style gold labels, footer only (brand element, waived from the no-tracked-caps rule) */
+  --label-size: 0.75rem; --label-weight: 600; --label-tracking: 0.18em; --label-case: uppercase;
+
+  --bg: #F7F3EA;
+  --surface: #FFFDF8;
+  --ink: #0B0B0B;
+  --muted: #3F434E;
+  --line: #E4DCCB;
+  --line-strong: #CFC2A6;
+  --accent-ink: #7A5F32;
+  --accent-line: #B29255;
+  --focus: #7A5F32;
+  --tag-bg: #EFE6D3;
+  --tag-ink: #5E4824;
+  --label-ink: #7A5F32;
+  --tick: #7A5F32;
+
+  --btn-bg: #0B0B0B; --btn-ink: #F7F3EA; --btn-hover: #2A2620; --btn-active: #000000;
+  --disabled-bg: #E7E0D2; --disabled-ink: #7D776C;
+
+  --header-bg: rgb(11 11 11 / 0.96);
+  --header-line: #2A261E; --header-line-strong: #4A4232;
+  --header-ink: #F7F3EA; --header-muted: #B6B0A6;
+  --header-btn-bg: #B29255; --header-btn-ink: #0B0B0B; --header-btn-hover: #C9AE78;
+
+  --hero-bg: #0B0B0B; --hero-ink: #F7F3EA; --hero-muted: #B6B0A6;
+  --cred-bg: #FFFDF8; --cred-rule: #B29255;
+
+  --featured-bg: #0B0B0B; --featured-ink: #F7F3EA; --featured-muted: #B6B0A6; --featured-label: #C9AE78;
+  --featured-line: #2E2A22; --featured-tag-bg: #2A251B; --featured-tag-ink: #D9C39A; --featured-tick: #B29255;
+  --featured-btn-bg: #B29255; --featured-btn-ink: #0B0B0B; --featured-btn-hover: #C9AE78;
+
+  --panel-bg: #0B0B0B; --panel-ink: #F7F3EA; --panel-muted: #B6B0A6; --panel-line: #2E2A22; --panel-line-strong: #5A4E36;
+  --panel-accent: #C9AE78; --panel-btn-bg: #B29255; --panel-btn-ink: #0B0B0B; --panel-btn-hover: #C9AE78;
+
+  --footer-bg: #0B0B0B; --footer-ink: #F7F3EA; --footer-muted: #B6B0A6; --footer-label: #B29255; --footer-hover: #D9C39A; --footer-line: #2A261E;
+
+  --spec-bg: #EFE9DC;
+  --shadow-card: 0 1px 2px rgb(11 11 11 / 0.04);
+  --shadow-card-hover: 0 14px 30px -18px rgb(11 11 11 / 0.25);
+  --shadow-menu: 0 18px 40px -16px rgb(0 0 0 / 0.45);
+}
+
+/* Header sits on obsidian: secondary hero button and menu read as light-on-dark */
+.hero .btn-secondary { background: transparent; color: #F7F3EA; border-color: #5A4E36; }
+.hero .btn-secondary:hover { border-color: #C9AE78; color: #D9C39A; }
+.hero .btn-primary { background: #B29255; color: #0B0B0B; }
+.hero .btn-primary:hover { background: #C9AE78; }
+.hero :focus-visible, .site-header :focus-visible, .card-featured :focus-visible, .panel :focus-visible, .site-footer :focus-visible { outline-color: #D9C39A; }
+.hero { position: relative; overflow: hidden; }
+.hero .display { font-weight: 500; }
+
+/* The letterhead motif: an obsidian disc ringed in gold, holding the traced Cygnus constellation */
+.orbit { position: relative; justify-self: end; width: min(100%, 15rem); aspect-ratio: 1; }
+.orbit-rings, .orbit-rings::before { position: absolute; inset: 0; border-radius: 50%; border: 1px solid #B29255; }
+.orbit-rings::before { content: ""; inset: -0.75rem; border-color: rgb(178 146 85 / 0.45); }
+.orbit-disc { position: absolute; inset: 0.6rem; border-radius: 50%; background: #141414; display: grid; place-items: center; overflow: hidden; }
+.orbit-disc::before { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(-60deg, transparent 0 38px, #383223 38px 39px); opacity: 0.55; }
+.constellation { position: relative; width: 66%; height: auto; }
+.c-lines line { stroke: #B29255; stroke-width: 2.5; opacity: 0.8; }
+.c-stars path { fill: #B29255; }
+.c-dots circle { fill: #8C7445; }
+@media (min-width: 64rem) { .orbit { width: min(100%, 26rem); } }
+@media (max-width: 63.99rem) { .orbit { order: 2; justify-self: start; width: 11rem; margin-left: 0.75rem; } }
+
+/* Gold rule with a diamond, from the letterhead, closes the credentials band */
+.credentials { position: relative; }
+.cred-title { font-family: var(--font-display); font-weight: 600; font-size: 1.375rem; line-height: 1.2; }
+
+.feature-post .post-title { font-weight: 600; }
+.read-more { color: #7A5F32; }

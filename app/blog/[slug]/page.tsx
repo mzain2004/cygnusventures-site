@@ -84,7 +84,7 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
             ))}
           </div>
         )}
-        <h1 className="mt-5 font-[var(--font-syne)] text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl">
+        <h1 className="mt-5 font-display text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl">
           {post.title}
         </h1>
         <p className="mt-4 text-lg leading-relaxed text-brand-muted">{post.description}</p>
@@ -101,13 +101,13 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
 
       <aside className="mt-16 rounded-3xl border border-brand-border bg-white p-8 text-center shadow-[0_15px_30px_0_rgba(32,24,39,0.02)]">
         <p className="text-xs font-bold uppercase tracking-[0.2em] text-brand-purple">Need a hand?</p>
-        <h2 className="mt-3 font-[var(--font-syne)] text-2xl font-extrabold tracking-tight">Want us to check your setup?</h2>
+        <h2 className="mt-3 font-display text-2xl font-extrabold tracking-tight">Want us to check your setup?</h2>
         <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-brand-muted">
           Cygnus Ventures builds and secures websites and tools for teams that handle sensitive data.
         </p>
         <Link
           href="/#contact"
-          className="mt-6 inline-flex items-center justify-center rounded-full bg-brand-dark-cta text-white px-7 py-3 text-sm font-semibold tracking-wide hover:bg-brand-purple transition-all duration-200 shadow-md"
+          className="mt-6 inline-flex items-center justify-center rounded-full bg-brand-dark-cta text-white px-7 py-3 text-sm font-semibold tracking-wide hover:bg-brand-purple transition duration-200 shadow-md"
         >
           Book an Intro
         </Link>

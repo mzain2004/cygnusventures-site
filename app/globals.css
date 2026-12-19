@@ -12,6 +12,24 @@
   --color-brand-purple-surface: #F3E8FF;
   --color-brand-border: #E8E1D8;
   --color-brand-dark-cta: #201827;
+  --color-brand-focus: #6D28D9;
+
+  /* Radius scale (provisional, approved 19 Dec 2026). */
+  --radius-ui-sm: 8px;    /* tags, small interface elements */
+  --radius-control: 12px; /* buttons, inputs */
+  --radius-menu: 16px;    /* icon containers, menus */
+  --radius-card: 24px;    /* service and blog cards */
+  --radius-panel: 32px;   /* featured content, CTA panels */
+
+  /* Header height in rem so it grows with the visitor's text size. */
+  --spacing-header: 4rem;
+}
+
+/* next/font sets these variables on <html>; inline them so utilities use the real families. */
+@theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-syne), var(--font-inter), ui-sans-serif, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 }
 
 :root {
@@ -19,17 +37,31 @@
   --foreground: #201827;
 }
 
+html,
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+  overflow-x: clip;
 }
 
 html {
   scroll-behavior: smooth;
+  /* Keep anchor targets clear of the sticky header, at any text size. */
+  scroll-padding-top: calc(var(--spacing-header) + 1.5rem);
 }
 
-/* Hero fade-up animations */
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+}
+
+/* One visible focus ring for every interactive element. */
+:focus-visible {
+  outline: 2px solid var(--color-brand-focus);
+  outline-offset: 3px;
+  border-radius: var(--radius-ui-sm);
+}
+
+/* Hero fade-up: content is visible by default; only animates when motion is allowed. */
 @keyframes fadeUp {
   from {
     opacity: 0;
@@ -41,36 +73,40 @@ html {
   }
 }
 
-.hero-1 {
-  animation: fadeUp 0.6s ease forwards 0.1s;
-  opacity: 0;
+@media (prefers-reduced-motion: no-preference) {
+  .hero-1 { animation: fadeUp 0.6s ease both 0.1s; }
+  .hero-2 { animation: fadeUp 0.6s ease both 0.3s; }
+  .hero-3 { animation: fadeUp 0.6s ease both 0.5s; }
+  .hero-4 { animation: fadeUp 0.6s ease both 0.7s; }
+
+  /* Scroll reveal: only hidden when scripts run (html.js) and can reveal it. */
+  .js .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .js .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
-.hero-2 {
-  animation: fadeUp 0.6s ease forwards 0.3s;
-  opacity: 0;
-}
-
-.hero-3 {
-  animation: fadeUp 0.6s ease forwards 0.5s;
-  opacity: 0;
-}
-
-.hero-4 {
-  animation: fadeUp 0.6s ease forwards 0.7s;
-  opacity: 0;
-}
-
-/* Scroll reveal */
-.reveal {
-  opacity: 0;
-  transform: translateY(24px);
-  transition: opacity 0.6s ease, transform 0.6s ease;
-}
-
-.reveal.visible {
-  opacity: 1;
-  transform: translateY(0);
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  /* No hover growth when motion is reduced. */
+  [class*="hover:scale"]:hover,
+  [class*="active:scale"]:active {
+    transform: none !important;
+  }
 }
 
 /* Blog post body */
@@ -81,7 +117,7 @@ html {
 }
 .post-content > * + * { margin-top: 1.25em; }
 .post-content h2 {
-  font-family: var(--font-syne), var(--font-sans), sans-serif;
+  font-family: var(--font-syne), var(--font-inter), sans-serif;
   font-weight: 800;
   font-size: 1.6rem;
   line-height: 1.25;
@@ -115,7 +151,7 @@ html {
   color: #201827;
 }
 .post-content code {
-  font-family: var(--font-geist-mono), monospace;
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
   font-size: 0.9em;
   background: #F7F1EA;
   border: 1px solid #E8E1D8;
