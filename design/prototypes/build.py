@@ -52,14 +52,15 @@ def nav_links(cls):
     return "".join(f'<li><a class="{cls}" href="{h}">{t}</a></li>' for h, t in NAV)
 
 
-def page(theme, title, mark_header, mark_footer, hero_art, specimen):
+def page(theme, title, mark_header, mark_footer, hero_art, specimen, search=""):
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>{title} · Cygnus Ventures prototype</title>
+<title>{title}: Cygnus Ventures prototype</title>
+<meta name="claude:search" content="A homepage design prototype for a security readiness consultancy, shown as a full responsive page with navigation, hero, registration details, service cards, a blog preview, a contact panel and a design system specimen. {search}">
 <link rel="stylesheet" href="shared.css">
 <link rel="stylesheet" href="{theme}.css">
 <script>document.documentElement.classList.add('js')</script>
@@ -258,7 +259,7 @@ def specimen(name, faces, palette):
         <h3 class="spec-label">Controls</h3>
         <div class="spec-row"><a class="btn btn-primary" href="#system">Primary</a><a class="btn btn-secondary" href="#system">Secondary</a></div>
         <div class="spec-row"><span class="btn btn-primary is-hover">Hover</span><span class="btn btn-primary is-focus">Focus</span><span class="btn btn-primary is-disabled" aria-disabled="true">Disabled</span></div>
-        <label class="field"><span>Your domain</span><input type="text" placeholder="example.com" autocomplete="off"></label>
+        <label class="field"><span>Your domain</span><input id="spec-domain" type="text" placeholder="example.com" autocomplete="off"></label>
         <div class="spec-row"><span class="tag">Tag, 8px</span><span class="icon-box" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M3 6h14M3 10h14M3 14h14"/></svg></span></div>
       </div>
       <div class="spec-block">
@@ -318,10 +319,10 @@ PAL_B = [
 if __name__ == "__main__":
     (HERE / "a-purple-ivory.html").write_text(
         page("a", "A. Purple and ivory", "cygnus-mark-ink.png", "cygnus-mark-white.png", CHECKS_PANEL,
-             specimen("A. Purple and ivory", "Syne 600 for display. Inter 400, 500 and 600 for text. Geist Mono 500 for technical terms.", PAL_A))
+             specimen("A. Purple and ivory", "Syne 600 for display. Inter 400, 500 and 600 for text. Geist Mono 500 for technical terms.", PAL_A), "Ivory ground, deep plum ink, violet accents and a monospace list of technical checks.")
     )
     (HERE / "b-obsidian-gold.html").write_text(
         page("b", "B. Obsidian and champagne gold", "cygnus-mark-white.png", "cygnus-mark-white.png", ORBIT_ART,
-             specimen("B. Obsidian and champagne gold", "Cormorant Garamond 500 and 600 for display. Inter 400, 500 and 600 for text. Montserrat 600 for the wordmark and footer labels only.", PAL_B))
+             specimen("B. Obsidian and champagne gold", "Cormorant Garamond 500 and 600 for display. Inter 400, 500 and 600 for text. Montserrat 600 for the wordmark and footer labels only.", PAL_B), "Obsidian black hero with champagne gold buttons and a gold line constellation in a ringed dark disc, ivory sections below, serif headlines.")
     )
     print("built")

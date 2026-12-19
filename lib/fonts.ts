@@ -1,8 +1,16 @@
-import { Geist_Mono, Inter, Syne } from "next/font/google";
+import { Cormorant_Garamond, Geist_Mono, Inter, Montserrat } from "next/font/google";
 
-// Body face. Exposed as --font-inter and mapped to Tailwind's font-sans in globals.css.
+// Direction B type system (approved 19 Dec 2026). See DESIGN.md.
+// Display: the letterhead's serif family, used at 22px and up only.
+export const cormorant = Cormorant_Garamond({
+  subsets: ["latin"],
+  weight: ["500", "600"],
+  variable: "--font-cormorant",
+  display: "swap",
+});
+// Text: everything else.
 export const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
-// Display face for headings. Mapped to Tailwind's font-display in globals.css.
-export const syne = Syne({ subsets: ["latin"], variable: "--font-syne", weight: ["700", "800"], display: "swap" });
-// Code samples in blog posts only.
-export const geistMono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono", display: "swap" });
+// Wordmark and footer labels only, matching the letterhead lettering.
+export const montserrat = Montserrat({ subsets: ["latin"], weight: ["600"], variable: "--font-montserrat", display: "swap" });
+// Technical terms (check names) and blog code samples.
+export const geistMono = Geist_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-geist-mono", display: "swap" });
