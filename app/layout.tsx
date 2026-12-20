@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
-import { BLOG_TITLE, BOOKING_URL, CONTACT_EMAIL, LINKEDIN_URL, SITE_DESCRIPTION, SITE_TAGLINE, SITE_URL } from "@/lib/site";
+import { BLOG_TITLE, BOOKING_URL, CONTACT_EMAIL, IS_PREVIEW, LINKEDIN_URL, SITE_DESCRIPTION, SITE_TAGLINE, SITE_URL } from "@/lib/site";
 import { faqs } from "@/lib/faqs";
 import { cormorant, geistMono, inter, montserrat } from "@/lib/fonts";
 
@@ -68,14 +68,14 @@ const structuredData = {
         "Email authentication (SPF, DKIM, DMARC)",
         "External attack surface",
       ],
-      potentialAction: { "@type": "ReserveAction", target: BOOKING_URL, name: "Book a 30-minute call" },
+      potentialAction: { "@type": "ReserveAction", target: BOOKING_URL, name: "Book a consultation" },
       hasOfferCatalog: {
         "@type": "OfferCatalog",
         name: "Security readiness services",
         itemListElement: [
-          { "@type": "Offer", price: "0", priceCurrency: "USD", itemOffered: { "@type": "Service", name: "Free mini-audit", description: "Passive, outside-in check of your domain with 3 findings in writing." } },
-          { "@type": "Offer", itemOffered: { "@type": "Service", name: "Security Readiness Sprint", description: "Fixed-price 2-week engagement: fix external issues, write a security page and short policy pack, pre-fill a standard security questionnaire." } },
-          { "@type": "Offer", itemOffered: { "@type": "Service", name: "Ongoing security support", description: "Monthly external check, questionnaire help and a quarterly report." } },
+          { "@type": "Offer", price: "0", priceCurrency: "USD", itemOffered: { "@type": "Service", name: "Complimentary External Security Review", description: "Passive, outside-in review of public information about your domain, with three prioritised findings in writing." } },
+          { "@type": "Offer", ...(IS_PREVIEW ? { price: "2500", priceCurrency: "USD" } : {}), itemOffered: { "@type": "Service", name: "Security Readiness Sprint", description: "Fixed-fee two-week engagement: remediate external issues, write a public security page and policy pack, and complete a standard security questionnaire." } },
+          { "@type": "Offer", ...(IS_PREVIEW ? { price: "600", priceCurrency: "USD", unitText: "MONTH" } : {}), itemOffered: { "@type": "Service", name: "Continuous Security Advisory", description: "Monthly external check, help with each new security questionnaire and a quarterly report." } },
         ],
       },
     },

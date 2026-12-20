@@ -1,8 +1,10 @@
+import Image from "next/image";
 import Link from "next/link";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
-import { Orbit } from "@/components/Constellation";
-import { BOOKING_URL, CONTACT_EMAIL, MINI_AUDIT_MAILTO } from "@/lib/site";
+import Hero from "@/components/Hero";
+import { BOOKING_URL, CONTACT_EMAIL, IS_PREVIEW, REVIEW_MAILTO } from "@/lib/site";
+import { advisory, displayPrice, review, sprint, type Service } from "@/lib/services";
 import { faqs } from "@/lib/faqs";
 import { formatDate, getAllPosts } from "@/lib/blog";
 
@@ -10,88 +12,79 @@ const credentials = [
   { term: "SECP incorporated", detail: "Cygnus Ventures SMC Pvt Ltd" },
   { term: "FBR registered", detail: "Registered taxpayer" },
   { term: "PSEB registered", detail: "Pakistan Software Export Board" },
-  { term: "US and EU hours", detail: "Questions answered the same day" },
+  { term: "US and EU hours", detail: "Questions answered the same business day" },
 ];
 
 const reviewChecks = [
   {
-    title: "They look at you from the outside",
-    body: "Before anyone reads your answers, their security team scans your domain. Missing headers, weak email settings and forgotten subdomains show up in minutes.",
+    title: "An outside-in assessment",
+    body: "Before anyone reads your answers, the buyer's security team checks your domain. Missing headers, weak email authentication and forgotten subdomains are visible within minutes.",
   },
   {
-    title: "They send a questionnaire",
-    body: "Dozens to hundreds of questions about access, data, backups and incidents. Without written answers ready, it sits in someone's inbox for weeks.",
+    title: "A security questionnaire",
+    body: "Dozens to hundreds of questions about access, data handling, backups and incident response. Without prepared answers, the deal waits.",
   },
   {
-    title: "They want it written down",
-    body: "A public security page and a short set of policies tell a buyer you take this seriously. Most early-stage teams have neither yet.",
-  },
-];
-
-const services = [
-  {
-    id: "service-mini-audit",
-    name: "Free mini-audit",
-    price: "Free",
-    problem: "You don't know what their security team will see when they scan your domain.",
-    points: ["3 findings in writing, in plain English", "How long each one takes to fix", "No call and no access to your systems", "Back within a few working days"],
-    outcome: "Know what a buyer would flag before they do.",
-    cta: { label: "Request a mini-audit", href: MINI_AUDIT_MAILTO, external: false },
-    featured: false,
-  },
-  {
-    id: "service-sprint",
-    name: "Security Readiness Sprint",
-    price: "Fixed price, 2 weeks",
-    problem: "A security questionnaire is waiting, and there is no security page or policy to point to.",
-    points: [
-      "Fix the external issues we find",
-      "Write your public security page",
-      "A short, plain-English policy pack",
-      "Pre-fill a standard security questionnaire with you",
-    ],
-    outcome: "Walk into the review with answers ready.",
-    cta: { label: "Book a 30-minute call", href: BOOKING_URL, external: true },
-    featured: true,
-  },
-  {
-    id: "service-support",
-    name: "Ongoing support",
-    price: "Monthly",
-    problem: "New deals bring new questionnaires, and your setup keeps changing.",
-    points: ["Monthly external check", "Help with each new questionnaire", "A short quarterly report you can share with buyers"],
-    outcome: "Stay ready between deals.",
-    cta: { label: "Ask about support", href: BOOKING_URL, external: true },
-    featured: false,
+    title: "Written evidence",
+    body: "A public security page and a concise policy set show a buyer that security is managed. Most early-stage teams have neither yet.",
   },
 ];
 
 const auditChecks = [
-  { title: "HTTPS and HSTS", body: "Every page loads securely and browsers are told to keep it that way." },
-  { title: "Security headers", body: "The headers a scanner checks first, like Content-Security-Policy and X-Frame-Options." },
-  { title: "SPF, DKIM and DMARC", body: "Email authentication, so nobody can easily send email as your domain." },
-  { title: "Forgotten subdomains", body: "Old staging and test hosts that show up in public certificate logs." },
-  { title: "Outdated libraries", body: "JavaScript libraries on your site with known, published issues." },
-  { title: "security.txt and a security page", body: "Trust signals, so researchers and buyers know where to go." },
+  { title: "HTTPS and HSTS", body: "Every page loads securely and browsers are instructed to keep it that way." },
+  { title: "Security headers", body: "The headers scanners check first, such as Content-Security-Policy and X-Frame-Options." },
+  { title: "SPF, DKIM and DMARC", body: "Email authentication that stops others sending mail as your domain." },
+  { title: "Exposed subdomains", body: "Staging and test hosts that appear in public certificate logs." },
+  { title: "Outdated libraries", body: "Client-side libraries on your site with known, published vulnerabilities." },
+  { title: "security.txt and trust page", body: "Signals that tell researchers and buyers where to report and where to look." },
 ];
 
-const steps = [
-  { title: "Send us your domain", body: "Email it to us. That's all we need for the mini-audit." },
-  { title: "Get 3 findings in writing", body: "Plain English, what a buyer would flag, and how long each fix takes." },
-  { title: "Decide what to do next", body: "Fix them yourself, or have us fix them in a 2-week sprint. Either is fine." },
+const sampleFindings = [
+  { title: "DMARC policy not enforced", priority: "Fix now", effort: "1 to 2 hours, then 2 to 4 weeks of monitoring" },
+  { title: "Staging subdomain publicly reachable", priority: "Fix now", effort: "Under 1 hour" },
+  { title: "HSTS header missing", priority: "Fix in the Sprint", effort: "About 30 minutes" },
+];
+
+const priorityFactors = [
+  { title: "Visibility to buyers", body: "Will an outside-in scan or a standard questionnaire surface it?" },
+  { title: "Potential impact", body: "What could realistically go wrong for you or your customers?" },
+  { title: "Effort to fix", body: "Quick fixes with high visibility move to the top of the list." },
+];
+
+const process = [
+  {
+    title: "Consultation",
+    when: "30 minutes",
+    body: "We discuss the deal, the deadline and what the buyer has asked for, and recommend the right engagement.",
+  },
+  {
+    title: "Scope agreement",
+    when: "Before work starts",
+    body: "A written scope lists deliverables, any access required, the start date and the fixed fee. A mutual NDA can be signed first.",
+  },
+  {
+    title: "Delivery",
+    when: "Two weeks for the Sprint",
+    body: "We work through the agreed items with your team and share progress as we go.",
+  },
+  {
+    title: "Handover",
+    when: "End of engagement",
+    body: "We walk you through every deliverable, any access is removed, and you keep all documents for future reviews.",
+  },
 ];
 
 const fitList = [
-  "B2B SaaS with 5 to 50 people, seed to Series A",
-  'Starting to sell to bigger companies, with an enterprise tier or a "Book a demo" button',
-  "No security page or SOC 2 report yet",
+  "B2B SaaS with 5 to 50 people, typically seed to Series A",
+  "Selling to larger companies, with an enterprise tier or a demo-led sales process",
+  "No public security page or SOC 2 report yet",
   "A founder, CTO or head of engineering who wants this handled without hiring a full-time security lead",
 ];
 
 const notDone = [
-  { lead: "We don't issue SOC 2 reports.", body: "Only licensed auditors can. We get you ready for the questions, and for an audit if you choose one." },
-  { lead: "We don't test without permission.", body: "Anything beyond public, passive checks needs a signed scope first." },
-  { lead: "We don't sell fear.", body: "You get a short list of what matters, how long it takes, and what can wait." },
+  { lead: "We don't issue SOC 2 reports.", body: "Only licensed CPA firms can. We prepare you for the questions, and for an audit if you choose one." },
+  { lead: "We don't test without permission.", body: "Anything beyond passive checks of public information requires a signed scope." },
+  { lead: "We don't overstate risk.", body: "You get a prioritised list of what matters, the effort involved and what can wait." },
 ];
 
 const focusAreas = [
@@ -102,12 +95,78 @@ const focusAreas = [
 
 function SectionHead({ id, title, lede }: { id: string; title: string; lede?: string }) {
   return (
-    <div className="mb-8 max-w-2xl md:mb-10">
+    <div className="mb-8 max-w-2xl md:mb-12">
       <h2 id={id} className="type-h2">
         {title}
       </h2>
-      {lede && <p className="type-lede mt-3 text-slate">{lede}</p>}
+      {lede && <p className="type-lede mt-4 text-slate">{lede}</p>}
     </div>
+  );
+}
+
+function ServiceFacts({ s, dark = false }: { s: Service; dark?: boolean }) {
+  const muted = dark ? "text-mist" : "text-slate";
+  const label = `text-sm font-semibold ${dark ? "text-gold-light" : "text-gold-ink"}`;
+  return (
+    <dl className="grid gap-5">
+      <div>
+        <dt className={label}>Designed for</dt>
+        <dd className={`mt-1 ${muted}`}>{s.forWhom}</dd>
+      </div>
+      <div>
+        <dt className={label}>The problem</dt>
+        <dd className={`mt-1 ${muted}`}>{s.problem}</dd>
+      </div>
+      <div>
+        <dt className={label}>What you receive</dt>
+        <dd className="mt-2">
+          <ul className="ticks" style={dark ? ({ "--tick": "var(--color-gold)" } as React.CSSProperties) : undefined}>
+            {s.deliverables.map((d) => (
+              <li key={d}>{d}</li>
+            ))}
+          </ul>
+        </dd>
+      </div>
+      <div>
+        <dt className={label}>What to expect</dt>
+        <dd className={`mt-1 ${muted}`}>{s.benefits.join(". ")}.</dd>
+      </div>
+    </dl>
+  );
+}
+
+function SideService({ s }: { s: Service }) {
+  return (
+    <article id={s.id} aria-labelledby={`${s.id}-title`} className="card card-lg flex flex-col gap-6 p-6 md:p-9">
+      <header className="grid gap-3">
+        <p className="text-sm font-semibold text-gold-ink">{s.stage}</p>
+        <h3 id={`${s.id}-title`} className="font-display text-[clamp(1.625rem,1.35rem+1vw,2.125rem)] font-semibold leading-tight">
+          {s.name}
+        </h3>
+        <p className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+          <span className="font-display text-[2rem] font-semibold leading-none">{displayPrice(s)}</span>
+          <span className="text-sm text-slate">{s.priceModel}</span>
+        </p>
+        <p className="text-sm text-slate">{s.duration}</p>
+      </header>
+      <ServiceFacts s={s} />
+      <div className="mt-auto grid gap-4 border-t border-line pt-5">
+        <p className="text-sm text-slate">
+          <span className="font-semibold text-ink">What happens next: </span>
+          {s.next}
+        </p>
+        <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
+          <a href={s.cta.href} {...(s.cta.external ? { target: "_blank", rel: "noreferrer" } : {})} className="btn btn-outline">
+            {s.cta.label}
+          </a>
+          {s.secondary && (
+            <a href={s.secondary.href} className="inline-flex min-h-11 items-center text-sm font-semibold text-gold-ink underline decoration-1 underline-offset-4 hover:text-gold-deep">
+              {s.secondary.label}
+            </a>
+          )}
+        </div>
+      </div>
+    </article>
   );
 }
 
@@ -119,35 +178,14 @@ export default function Home() {
       <SiteHeader />
 
       <main id="main-content" className="flex-grow">
-        {/* Hero */}
-        <section id="hero" aria-labelledby="hero-title" className="on-dark bg-obsidian text-ivory">
-          <div className="container-site grid items-center gap-10 pb-12 pt-6 md:grid-cols-[minmax(0,1fr)_11rem] md:gap-10 md:py-16 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-12 lg:py-20">
-            <div>
-              <h1 id="hero-title" className="type-display">
-                We fix what your buyer&apos;s security review will find, before it stalls the deal.
-              </h1>
-              <p className="type-lede mt-4 text-mist">
-                For SaaS teams of 5 to 50 who are starting to sell to bigger companies. We check what their security team will check, fix it with you, and help you answer the questionnaire.
-              </p>
-              <div className="mt-6 flex flex-wrap gap-3">
-                <a href={MINI_AUDIT_MAILTO} className="btn btn-gold" data-primary-cta>
-                  Get a free mini-audit
-                </a>
-                <a href={BOOKING_URL} target="_blank" rel="noreferrer" className="btn btn-outline-dark">
-                  Book a 30-minute call
-                </a>
-              </div>
-              <p className="mt-4 max-w-md text-sm text-mist">Send us your domain. You get 3 findings in writing. No call, no access needed.</p>
-            </div>
-            <Orbit className="ml-3 w-44 md:mx-3 md:w-[calc(100%-1.5rem)] lg:mx-3 lg:w-[min(calc(100%-1.5rem),26rem)] lg:justify-self-end" />
-          </div>
-        </section>
+        <span id="hero" />
+        <Hero />
 
         {/* Registration */}
         <section aria-labelledby="registration-title" className="border-b border-line bg-paper py-10">
           <div className="container-site grid gap-6 lg:grid-cols-[minmax(0,3fr)_minmax(0,9fr)] lg:items-center">
             <h2 id="registration-title" className="max-w-xs font-display text-[1.375rem] font-semibold leading-tight">
-              A registered company, not a freelancer profile
+              A registered security services company
             </h2>
             <dl className="grid grid-cols-2 gap-x-4 gap-y-5 lg:grid-cols-4">
               {credentials.map((c) => (
@@ -165,10 +203,10 @@ export default function Home() {
           <div className="container-site grid gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
             <div>
               <h2 id="problem-title" className="type-h2">
-                Bigger customer, longer review
+                Larger customers bring security reviews
               </h2>
               <p className="type-lede mt-4 text-slate">
-                When a larger company gets serious about buying, their security team gets involved. None of what they find is hard to fix. Finding it in the middle of the review is what costs you weeks.
+                Once a larger company is serious about buying, its security team becomes part of the decision. Most of what they find is straightforward to fix. Discovering it in the middle of the review is what costs weeks.
               </p>
             </div>
             <ol className="grid gap-0">
@@ -185,62 +223,99 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Services */}
+        {/* Services and pricing */}
         <section id="services" aria-labelledby="services-title" className="border-t border-line bg-sand/60 py-section">
           <div className="container-site">
-            <SectionHead id="services-title" title="Three ways to work with us" lede="Start with the free check. Most teams know after reading it whether they need more." />
-            <div className="grid gap-5 lg:grid-cols-3">
-              {services.map((s) => (
-                <article
-                  key={s.id}
-                  aria-labelledby={s.id}
-                  className={`flex flex-col gap-4 p-6 md:p-8 ${s.featured ? "card card-dark on-dark [--tick:var(--color-gold)]" : "card card-interactive"}`}
-                >
-                  <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
-                    <h3 id={s.id} className="type-h3">
-                      {s.name}
-                    </h3>
-                    <span className={`tag ${s.featured ? "tag-dark" : ""}`}>{s.price}</span>
-                  </div>
-                  <p className={s.featured ? "text-mist" : "text-slate"}>{s.problem}</p>
-                  <p className={`text-sm font-semibold ${s.featured ? "text-gold-light" : "text-gold-ink"}`}>You get</p>
-                  <ul className="ticks -mt-2">
-                    {s.points.map((p) => (
-                      <li key={p}>{p}</li>
-                    ))}
-                  </ul>
-                  <p className={`mt-auto border-t pt-4 font-medium ${s.featured ? "border-line-dark" : "border-line"}`}>{s.outcome}</p>
-                  <a
-                    href={s.cta.href}
-                    {...(s.cta.external ? { target: "_blank", rel: "noreferrer" } : {})}
-                    className={`btn w-full ${s.featured ? "btn-gold" : "btn-outline"}`}
-                  >
-                    {s.cta.label}
-                  </a>
-                </article>
-              ))}
+            <div className="mb-8 grid gap-6 md:mb-12 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-end lg:gap-16">
+              <div>
+                <h2 id="services-title" className="type-h2">
+                  Engagements and pricing
+                </h2>
+                <p className="type-lede mt-4 text-slate">
+                  One core engagement, with an optional review before it and ongoing advisory after it. Every engagement has a written scope before work begins.
+                </p>
+              </div>
+              <div className="card grid gap-3 p-6">
+                <p className="font-semibold">Already know what you need?</p>
+                <p className="text-sm text-slate">Go straight to a consultation about the Sprint or ongoing advisory. The complimentary review is optional.</p>
+                <a href={BOOKING_URL} target="_blank" rel="noreferrer" className="btn btn-dark justify-self-start">
+                  Book a consultation
+                </a>
+              </div>
             </div>
-            <p className="mt-6 text-sm text-slate">Prices are fixed and shared on a short call once we know your setup.</p>
+
+            {IS_PREVIEW && (
+              <p className="mb-5 rounded-ui-sm border border-line-strong bg-tag px-4 py-3 text-sm text-gold-deep">
+                Pricing preview for approval. These prices appear on preview links only; the live site shows &ldquo;Fixed fee&rdquo; and &ldquo;Monthly fee&rdquo; until they are approved.
+              </p>
+            )}
+
+            {/* Core engagement */}
+            <article id={sprint.id} aria-labelledby={`${sprint.id}-title`} className="panel on-dark grid gap-10 p-6 md:p-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-16">
+              <div className="grid content-start gap-5">
+                <p className="text-sm font-semibold text-gold-light">{sprint.stage}</p>
+                <h3 id={`${sprint.id}-title`} className="font-display text-[clamp(2rem,1.5rem+2vw,3rem)] font-medium leading-[1.05]">
+                  {sprint.name}
+                </h3>
+                <p className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                  <span className="font-display text-[clamp(2.5rem,2rem+2vw,3.5rem)] font-semibold leading-none text-gold-pale">{displayPrice(sprint)}</span>
+                </p>
+                <dl className="grid gap-1 text-mist">
+                  <div className="flex flex-wrap gap-x-2">
+                    <dt className="font-semibold text-ivory">Pricing:</dt>
+                    <dd>{sprint.priceModel}</dd>
+                  </div>
+                  <div className="flex flex-wrap gap-x-2">
+                    <dt className="font-semibold text-ivory">Duration:</dt>
+                    <dd>{sprint.duration}</dd>
+                  </div>
+                </dl>
+                <p className="border-t border-line-dark pt-5 text-mist">
+                  <span className="font-semibold text-ivory">What happens next: </span>
+                  {sprint.next}
+                </p>
+                <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
+                  <a href={sprint.cta.href} target="_blank" rel="noreferrer" className="btn btn-gold btn-lg">
+                    {sprint.cta.label}
+                  </a>
+                  {sprint.secondary && (
+                    <a href={sprint.secondary.href} className="inline-flex min-h-11 items-center text-sm font-semibold text-gold-pale underline decoration-1 underline-offset-4 hover:text-ivory">
+                      {sprint.secondary.label}
+                    </a>
+                  )}
+                </div>
+              </div>
+              <ServiceFacts s={sprint} dark />
+            </article>
+
+            <div className="mt-5 grid gap-5 lg:grid-cols-2">
+              <SideService s={review} />
+              <SideService s={advisory} />
+            </div>
           </div>
         </section>
 
-        {/* Mini-audit */}
-        <section id="mini-audit" aria-labelledby="mini-audit-title" className="border-t border-line py-section">
+        {/* What the complimentary review checks */}
+        <section id="external-review" aria-labelledby="external-review-title" className="relative border-t border-line py-section">
+          <span id="mini-audit" className="absolute top-0" aria-hidden="true" />
           <div className="container-site grid items-start gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
             <div>
-              <h2 id="mini-audit-title" className="type-h2">
-                What the free mini-audit checks
+              <h2 id="external-review-title" className="type-h2">
+                What the complimentary review covers
               </h2>
               <p className="type-lede mt-4 text-slate">
-                We only look at what anyone on the internet can already see. We don&apos;t log in, scan aggressively or test anything without a signed scope. You get the 3 findings that matter most, not a 40-page PDF.
+                We examine only what is already publicly visible. We do not log in, run intrusive scans or test anything without a signed scope. You receive the three findings that matter most, not a 40-page report.
               </p>
-              <a href={MINI_AUDIT_MAILTO} className="btn btn-dark mt-6">
-                Send us your domain
+              <p className="mt-4 text-sm text-slate">
+                It is not a penetration test, a compliance audit or a certification.
+              </p>
+              <a href={REVIEW_MAILTO} className="btn btn-dark mt-6">
+                Request a free review
               </a>
             </div>
             <ol className="card grid gap-0 p-6 sm:grid-cols-2 sm:gap-x-8 md:p-8">
               {auditChecks.map((check, i) => (
-                <li key={check.title} className={`grid gap-1 border-line py-4 ${i === 0 ? "pt-0" : "border-t"} ${i === 1 ? "sm:border-t-0 sm:pt-0" : ""}`}>
+                <li key={check.title} className={`grid content-start gap-1 border-line py-4 ${i === 0 ? "pt-0" : "border-t"} ${i === 1 ? "sm:border-t-0 sm:pt-0" : ""}`}>
                   <code className="font-mono text-sm font-medium text-gold-ink">{check.title}</code>
                   <span className="text-sm leading-relaxed text-slate">{check.body}</span>
                 </li>
@@ -249,33 +324,143 @@ export default function Home() {
           </div>
         </section>
 
-        {/* How it works */}
-        <section id="how-it-works" aria-labelledby="how-title" className="border-t border-line bg-paper py-section">
+        {/* Sample findings */}
+        <section id="sample" aria-labelledby="sample-title" className="border-t border-line bg-paper py-section">
           <div className="container-site">
-            <SectionHead id="how-title" title="Three steps, no pressure" />
-            <ol className="grid gap-8 md:grid-cols-3 md:gap-6">
-              {steps.map((step, i) => (
+            <SectionHead
+              id="sample-title"
+              title="What a finding looks like"
+              lede="An illustrative example of how we report and prioritise findings, so you know what you will receive."
+            />
+            <div className="grid gap-5 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
+              <article aria-labelledby="sample-finding-title" className="card card-lg overflow-hidden">
+                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line bg-sand/70 px-6 py-4 md:px-9">
+                  <p className="text-sm font-semibold text-gold-deep">Illustrative example, not from a client engagement</p>
+                  <span className="tag">Priority: fix now</span>
+                </div>
+                <div className="grid gap-6 p-6 md:p-9">
+                  <div>
+                    <p className="font-mono text-sm text-slate">Finding 1 of 3, example-saas.com</p>
+                    <h3 id="sample-finding-title" className="mt-2 font-display text-[clamp(1.625rem,1.35rem+1vw,2.125rem)] font-semibold leading-tight">
+                      DMARC policy is not enforced
+                    </h3>
+                  </div>
+                  <dl className="grid gap-5 sm:grid-cols-2 sm:gap-x-8">
+                    <div className="sm:col-span-2">
+                      <dt className="text-sm font-semibold text-gold-ink">What we found</dt>
+                      <dd className="mt-1 text-slate">
+                        The domain publishes a DMARC record with <code className="rounded-[6px] bg-sand px-1.5 py-0.5 font-mono text-[0.875em] text-ink">p=none</code>, so mail that fails authentication is still delivered.
+                      </dd>
+                    </div>
+                    <div className="sm:col-span-2">
+                      <dt className="text-sm font-semibold text-gold-ink">Why it matters to a buyer</dt>
+                      <dd className="mt-1 text-slate">
+                        Questionnaires commonly ask about email authentication, and outside-in scanners flag an unenforced policy. It also makes it easier for someone to send convincing invoices or login emails in your name.
+                      </dd>
+                    </div>
+                    <div className="sm:col-span-2">
+                      <dt className="text-sm font-semibold text-gold-ink">Recommended remediation</dt>
+                      <dd className="mt-1 text-slate">
+                        Confirm every service that sends mail as your domain passes SPF and DKIM, review DMARC reports, then move to <code className="rounded-[6px] bg-sand px-1.5 py-0.5 font-mono text-[0.875em] text-ink">p=quarantine</code> and later <code className="rounded-[6px] bg-sand px-1.5 py-0.5 font-mono text-[0.875em] text-ink">p=reject</code>.
+                      </dd>
+                    </div>
+                    <div>
+                      <dt className="text-sm font-semibold text-gold-ink">Estimated effort</dt>
+                      <dd className="mt-1 text-slate">1 to 2 hours of setup, then 2 to 4 weeks of monitoring before enforcing.</dd>
+                    </div>
+                    <div>
+                      <dt className="text-sm font-semibold text-gold-ink">Priority</dt>
+                      <dd className="mt-1 text-slate">Fix now: visible to buyers, meaningful impact, low effort.</dd>
+                    </div>
+                  </dl>
+                </div>
+              </article>
+
+              <div className="grid content-start gap-5">
+                <div className="card p-6 md:p-8">
+                  <h3 className="type-h3">How we prioritise</h3>
+                  <ol className="mt-4 grid gap-4">
+                    {priorityFactors.map((f, i) => (
+                      <li key={f.title} className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-3">
+                        <span className="mt-0.5 grid size-7 place-items-center rounded-ui-sm bg-tag font-mono text-sm text-gold-deep" aria-hidden="true">
+                          {i + 1}
+                        </span>
+                        <div>
+                          <p className="font-semibold">{f.title}</p>
+                          <p className="text-sm text-slate">{f.body}</p>
+                        </div>
+                      </li>
+                    ))}
+                  </ol>
+                </div>
+                <div className="card p-6 md:p-8">
+                  <h3 className="type-h3">The example register</h3>
+                  <table className="mt-4 w-full text-left text-sm">
+                    <caption className="sr-only">Illustrative findings with priority and estimated effort</caption>
+                    <thead>
+                      <tr className="text-slate">
+                        <th scope="col" className="pb-2 pr-3 font-medium">Finding</th>
+                        <th scope="col" className="pb-2 font-medium">Priority</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {sampleFindings.map((f) => (
+                        <tr key={f.title} className="border-t border-line align-top">
+                          <td className="py-3 pr-3">
+                            <span className="font-semibold">{f.title}</span>
+                            <span className="block text-slate">{f.effort}</span>
+                          </td>
+                          <td className="whitespace-nowrap py-3 text-gold-deep">{f.priority}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Process */}
+        <section id="how-it-works" aria-labelledby="how-title" className="border-t border-line py-section">
+          <div className="container-site">
+            <SectionHead
+              id="how-title"
+              title="How an engagement runs"
+              lede="From the first conversation to handover, you know what is included, what we need from you and when it ends."
+            />
+            <ol className="grid gap-8 md:grid-cols-2 md:gap-x-10 lg:grid-cols-4 lg:gap-6">
+              {process.map((step, i) => (
                 <li key={step.title} className="relative">
                   <div className="mb-4 flex items-center gap-3" aria-hidden="true">
                     <span className="diamond" />
-                    {i < steps.length - 1 && <span className="hidden h-px flex-1 bg-line-strong md:block" />}
+                    {i < process.length - 1 && <span className="hidden h-px flex-1 bg-line-strong lg:block" />}
                   </div>
                   <h3 className="type-h3">
                     <span className="sr-only">Step {i + 1}: </span>
                     {step.title}
                   </h3>
-                  <p className="mt-2 max-w-xs text-slate">{step.body}</p>
+                  <p className="mt-1 text-sm font-semibold text-gold-ink">{step.when}</p>
+                  <p className="mt-2 text-slate">{step.body}</p>
                 </li>
               ))}
             </ol>
+            <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3">
+              <a href={BOOKING_URL} target="_blank" rel="noreferrer" className="btn btn-dark">
+                Book a consultation
+              </a>
+              <Link href="/contact" className="inline-flex min-h-11 items-center font-semibold text-gold-ink underline decoration-1 underline-offset-4 hover:text-gold-deep">
+                See all contact options
+              </Link>
+            </div>
           </div>
         </section>
 
         {/* Fit and limits */}
-        <section id="fit" aria-label="Who it's for and what we don't do" className="border-t border-line py-section">
+        <section id="fit" aria-label="Who it's for and what we don't do" className="border-t border-line bg-paper py-section">
           <div className="container-site grid gap-5 lg:grid-cols-2">
             <div className="card p-6 md:p-10">
-              <h2 className="type-h2 mb-6 text-[clamp(1.625rem,1.3rem+1.2vw,2.25rem)]!">A good fit if you are</h2>
+              <h2 className="type-h2 mb-6 text-[clamp(1.625rem,1.3rem+1.2vw,2.25rem)]!">A strong fit if you are</h2>
               <ul className="ticks">
                 {fitList.map((item) => (
                   <li key={item}>{item}</li>
@@ -296,19 +481,19 @@ export default function Home() {
         </section>
 
         {/* About */}
-        <section id="about" aria-labelledby="about-title" className="border-t border-line bg-paper py-section">
+        <section id="about" aria-labelledby="about-title" className="border-t border-line py-section">
           <div className="container-site grid items-center gap-10 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-16">
             <div>
               <h2 id="about-title" className="type-h2">
-                You work with the engineer, not a sales team
+                You work directly with the engineer
               </h2>
               <p className="type-lede mt-4 text-slate">
-                Cygnus Ventures SMC Pvt Ltd is a registered security services company led by Muhammad Zain, a security engineer with hands-on SOC and OSINT experience. We are based in Pakistan and work US and EU hours, so your questions get answered the same day.
+                Cygnus Ventures SMC Pvt Ltd is a registered security services company led by Muhammad Zain, a security engineer with hands-on SOC and OSINT experience. We are based in Pakistan and work US and EU business hours.
               </p>
             </div>
             <div className="card p-6 md:p-8">
               <div className="flex items-center gap-4">
-                <img
+                <Image
                   src="/founder-image.png"
                   alt="Muhammad Zain, CEO & Director of Cygnus Ventures"
                   width={72}
@@ -335,7 +520,7 @@ export default function Home() {
 
         {/* Insights */}
         {latestPost && (
-          <section id="insights" aria-labelledby="insights-title" className="border-t border-line py-section">
+          <section id="insights" aria-labelledby="insights-title" className="border-t border-line bg-paper py-section">
             <div className="container-site">
               <div className="mb-8 flex flex-wrap items-end justify-between gap-4 md:mb-10">
                 <h2 id="insights-title" className="type-h2">
@@ -353,18 +538,21 @@ export default function Home() {
                 </span>
                 <span className="font-display text-[clamp(1.625rem,1.3rem+1.4vw,2.25rem)] font-semibold leading-tight">{latestPost.title}</span>
                 <span className="max-w-2xl text-slate">{latestPost.description}</span>
-                <span className="font-semibold text-gold-ink underline decoration-1 underline-offset-4">Read the post</span>
+                <span className="font-semibold text-gold-ink underline decoration-1 underline-offset-4">Read the article</span>
               </Link>
             </div>
           </section>
         )}
 
         {/* FAQ */}
-        <section id="faq" aria-labelledby="faq-title" className="border-t border-line bg-paper py-section">
+        <section id="faq" aria-labelledby="faq-title" className="border-t border-line py-section">
           <div className="container-site grid gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
-            <h2 id="faq-title" className="type-h2">
-              Common questions
-            </h2>
+            <div>
+              <h2 id="faq-title" className="type-h2">
+                Before you engage us
+              </h2>
+              <p className="type-lede mt-4 text-slate">Access, timing, deliverables, confidentiality and limits.</p>
+            </div>
             <div className="card divide-y divide-line overflow-hidden">
               {faqs.map((faq) => (
                 <details key={faq.q} className="group">
@@ -383,34 +571,34 @@ export default function Home() {
         </section>
 
         {/* Contact */}
-        <section id="contact" aria-labelledby="contact-title" className="py-section">
+        <section id="contact" aria-labelledby="contact-title" className="pb-section">
           <div className="container-site">
             <div className="panel on-dark grid gap-8 p-6 md:p-12 lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] lg:items-start">
               <div>
                 <h2 id="contact-title" className="type-h2">
-                  Have a bigger customer on the way?
+                  Preparing for a larger customer?
                 </h2>
-                <p className="type-lede mt-3 text-mist">
-                  Send us your domain and we&apos;ll send back 3 things their security team would likely flag, plus how long each takes to fix. It&apos;s free and you don&apos;t need to get on a call.
+                <p className="type-lede mt-4 text-mist">
+                  Start with a complimentary review, or go straight to a consultation about a paid engagement.
                 </p>
                 <div className="mt-6 flex max-w-md items-center gap-4 text-sm text-mist">
-                  <img src="/founder-image.png" alt="" width={56} height={56} className="size-14 shrink-0 rounded-full object-cover" />
-                  <p>You work with Muhammad Zain, the security engineer who does the work.</p>
+                  <Image src="/founder-image.png" alt="" width={56} height={56} className="size-14 shrink-0 rounded-full object-cover" />
+                  <p>You work with Muhammad Zain, the security engineer who delivers the work.</p>
                 </div>
               </div>
               <ul className="grid gap-6">
                 <li className="grid justify-items-start gap-2">
-                  <h3 className="type-h3">Send us your domain</h3>
-                  <p className="mb-2 text-mist">Free mini-audit. 3 findings in writing, back within a few working days.</p>
-                  <a href={MINI_AUDIT_MAILTO} className="btn btn-gold">
-                    Get a free mini-audit
+                  <h3 className="type-h3">Complimentary External Security Review</h3>
+                  <p className="mb-2 text-mist">Three written findings from passive public checks, within a few working days.</p>
+                  <a href={REVIEW_MAILTO} className="btn btn-gold">
+                    Request a free review
                   </a>
                 </li>
                 <li className="grid justify-items-start gap-2 border-t border-line-dark pt-6">
-                  <h3 className="type-h3">Talk it through</h3>
-                  <p className="mb-2 text-mist">A 30-minute call about your setup, the deal and the questionnaire.</p>
+                  <h3 className="type-h3">Sprint or ongoing advisory</h3>
+                  <p className="mb-2 text-mist">A 30-minute consultation about your deal, timeline and scope.</p>
                   <a href={BOOKING_URL} target="_blank" rel="noreferrer" className="btn btn-outline-dark">
-                    Book a 30-minute call
+                    Book a consultation
                   </a>
                 </li>
               </ul>
@@ -419,6 +607,11 @@ export default function Home() {
                 <a href={`mailto:${CONTACT_EMAIL}`} className="font-semibold text-ivory underline decoration-1 underline-offset-4 hover:text-gold-pale">
                   {CONTACT_EMAIL}
                 </a>
+                {" "}or use the{" "}
+                <Link href="/contact" className="font-semibold text-ivory underline decoration-1 underline-offset-4 hover:text-gold-pale">
+                  enquiry form
+                </Link>
+                .
               </p>
             </div>
           </div>

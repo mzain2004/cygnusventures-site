@@ -25,61 +25,55 @@ export default function BlogIndex() {
 
   return (
     <>
-      <section className="relative isolate overflow-hidden bg-brand-bg-warm border-b border-brand-border/60">
-        <div className="pointer-events-none absolute left-1/2 top-0 h-[360px] w-[360px] -translate-x-1/2 rounded-full bg-[radial-gradient(circle,rgba(243,232,255,0.7),rgba(255,255,255,0)_70%)] blur-3xl" />
-        <div className="mx-auto w-full max-w-3xl px-4 pb-14 pt-20 sm:px-6 text-center relative z-10">
-          <p className="text-xs font-extrabold uppercase tracking-[0.26em] text-brand-purple">Blog</p>
-          <h1 className="mt-5 font-display text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl">
-            Security, explained plainly
-          </h1>
-          <p className="mx-auto mt-5 max-w-xl text-base leading-relaxed text-brand-muted">{BLOG_DESCRIPTION}</p>
+      <section aria-labelledby="blog-title" className="on-dark bg-obsidian text-ivory">
+        <div className="container-site pb-14 pt-10 md:pb-20 md:pt-16">
+          <h1 id="blog-title" className="type-display max-w-3xl">Security reviews, explained plainly</h1>
+          <p className="type-lede mt-5 text-mist">{BLOG_DESCRIPTION}</p>
         </div>
       </section>
 
-      <section className="mx-auto w-full max-w-3xl px-4 py-16 sm:px-6">
-        {posts.length === 0 ? (
-          <p className="text-center text-brand-muted">New posts are on the way. Check back soon.</p>
-        ) : (
-          <ul className="space-y-6">
-            {posts.map((post) => (
-              <li key={post.slug}>
-                <Link
-                  href={`/blog/${post.slug}`}
-                  className="group block bg-white border border-brand-border rounded-2xl p-7 hover:border-brand-purple/40 hover:shadow-[0_10px_30px_0_rgba(124,58,237,0.04)] transition duration-300"
-                >
-                  <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-brand-muted">
-                    <time dateTime={post.date}>{formatDate(post.date)}</time>
-                    <span aria-hidden="true">·</span>
-                    <span>{post.readingMinutes} min read</span>
-                    {post.draft && (
-                      <span className="rounded-full bg-amber-100 text-amber-800 px-2 py-0.5 font-semibold">Draft, not on the live site</span>
+      <section aria-label="Articles" className="py-section">
+        <div className="container-site">
+          {posts.length === 0 ? (
+            <p className="text-slate">New articles are on the way.</p>
+          ) : (
+            <ul className="grid gap-5 md:grid-cols-2">
+              {posts.map((post, i) => (
+                <li key={post.slug} className={i === 0 ? "md:col-span-2" : undefined}>
+                  <Link href={`/blog/${post.slug}`} className="card card-interactive grid h-full content-start gap-3 p-6 md:p-10">
+                    <span className="flex flex-wrap gap-x-4 gap-y-1 text-sm text-slate">
+                      <time dateTime={post.date}>{formatDate(post.date)}</time>
+                      <span>{post.readingMinutes} min read</span>
+                      {post.draft && <span className="tag">Draft, not on the live site</span>}
+                    </span>
+                    <span className={`font-display font-semibold leading-tight ${i === 0 ? "text-[clamp(1.75rem,1.4rem+1.6vw,2.625rem)]" : "text-[1.75rem]"}`}>
+                      {post.title}
+                    </span>
+                    <span className="max-w-2xl text-slate">{post.description}</span>
+                    {post.tags.length > 0 && (
+                      <span className="mt-1 flex flex-wrap gap-2">
+                        {post.tags.map((tag) => (
+                          <span key={tag} className="tag">
+                            {tag}
+                          </span>
+                        ))}
+                      </span>
                     )}
-                  </div>
-                  <h2 className="mt-3 text-xl font-bold tracking-tight group-hover:text-brand-purple transition-colors">
-                    {post.title}
-                  </h2>
-                  <p className="mt-2 text-sm leading-relaxed text-brand-muted">{post.description}</p>
-                  {post.tags.length > 0 && (
-                    <div className="mt-4 flex flex-wrap gap-2">
-                      {post.tags.map((tag) => (
-                        <span key={tag} className="rounded-full bg-brand-purple-surface text-brand-purple px-3 py-1 text-[11px] font-semibold">
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
-                  )}
-                  <span className="mt-5 inline-flex items-center gap-1 text-sm font-semibold text-brand-purple">
-                    Read post <span aria-hidden="true" className="transition-transform group-hover:translate-x-0.5">→</span>
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        )}
+                    <span className="mt-2 font-semibold text-gold-ink underline decoration-1 underline-offset-4">Read the article</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          )}
 
-        <p className="mt-12 text-center text-xs text-brand-muted">
-          Follow along with the <a href="/blog/rss.xml" className="text-brand-purple hover:underline">RSS feed</a>.
-        </p>
+          <p className="mt-10 text-sm text-slate">
+            Subscribe with the{" "}
+            <a href="/blog/rss.xml" className="inline-flex min-h-11 items-center font-semibold text-gold-ink underline decoration-1 underline-offset-4 hover:text-gold-deep">
+              RSS feed
+            </a>
+            .
+          </p>
+        </div>
       </section>
     </>
   );

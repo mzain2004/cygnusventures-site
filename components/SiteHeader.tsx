@@ -1,22 +1,24 @@
 "use client";
 
 import Link from "next/link";
+import { LogoMark } from "@/components/Brand";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 
 const NAV_LINKS = [
   { href: "/#services", label: "Services" },
-  { href: "/#mini-audit", label: "Mini-audit" },
-  { href: "/#how-it-works", label: "How it works" },
+  { href: "/#sample", label: "Sample findings" },
+  { href: "/#how-it-works", label: "Process" },
   { href: "/#about", label: "About" },
   { href: "/blog", label: "Blog" },
-  { href: "/#contact", label: "Contact" },
+  { href: "/contact", label: "Contact" },
 ];
 
 export default function SiteHeader() {
   const [scrolled, setScrolled] = useState(false);
   const pathname = usePathname();
-  const onBlog = pathname?.startsWith("/blog") ?? false;
+  const isCurrent = (href: string) =>
+    (href === "/blog" && (pathname?.startsWith("/blog") ?? false)) || (href === "/contact" && pathname === "/contact");
   // The mobile menu is a native <details> disclosure, so it opens without JavaScript.
   // Scripts only add closing on Escape, on outside click and after following a link.
   const menuRef = useRef<HTMLDetailsElement>(null);
@@ -66,7 +68,7 @@ export default function SiteHeader() {
     >
       <nav aria-label="Main" className="container-site flex min-h-header items-center justify-between gap-3 py-2">
         <Link href="/" className="flex min-h-11 shrink-0 items-center gap-3 rounded-ui-sm" aria-label="Cygnus Ventures home">
-          <img src="/brand/cygnus-mark-white.png" alt="" width={30} height={25} className="h-[1.6rem] w-auto" />
+          <LogoMark className="h-[1.6rem] w-auto text-ivory" />
           <span className="wordmark hidden min-[30rem]:inline">CYGNUS VENTURES</span>
         </Link>
 
@@ -75,7 +77,7 @@ export default function SiteHeader() {
             <li key={link.href}>
               <Link
                 href={link.href}
-                aria-current={link.href === "/blog" && onBlog ? "page" : undefined}
+                aria-current={isCurrent(link.href) ? "page" : undefined}
                 className="inline-flex min-h-11 items-center rounded-ui-sm px-3 text-mist transition-colors duration-150 hover:text-ivory aria-[current=page]:text-gold-pale"
               >
                 {link.label}
@@ -85,8 +87,8 @@ export default function SiteHeader() {
         </ul>
 
         <div className="flex items-center gap-2">
-          <Link href="/#contact" className="btn btn-gold btn-compact">
-            Free mini-audit
+          <Link href="/contact" className="btn btn-gold btn-compact btn-round">
+            Get Started
           </Link>
 
           <details ref={menuRef} className="group relative lg:hidden">
@@ -107,7 +109,7 @@ export default function SiteHeader() {
                   <Link
                     href={link.href}
                     onClick={closeMenu}
-                    aria-current={link.href === "/blog" && onBlog ? "page" : undefined}
+                    aria-current={isCurrent(link.href) ? "page" : undefined}
                     className="flex min-h-11 items-center rounded-control px-3 text-base transition-colors hover:bg-tag hover:text-gold-deep aria-[current=page]:text-gold-ink"
                   >
                     {link.label}

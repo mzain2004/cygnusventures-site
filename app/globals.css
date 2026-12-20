@@ -26,26 +26,14 @@
   --color-line-dark-strong: #5A4E36;
   --color-dimline: #383223;
 
-  /* Legacy names, still used by the blog pages until Stage 4 restyles them */
-  --color-brand-bg: #F7F3EA;
-  --color-brand-bg-warm: #FFFDF8;
-  --color-brand-cream: #EFE9DC;
-  --color-brand-card: #FFFDF8;
-  --color-brand-text: #0B0B0B;
-  --color-brand-muted: #3F434E;
-  --color-brand-purple: #7A5F32;
-  --color-brand-purple-hover: #5E4824;
-  --color-brand-purple-surface: #EFE6D3;
-  --color-brand-border: #E4DCCB;
-  --color-brand-dark-cta: #0B0B0B;
-  --color-brand-focus: #7A5F32;
-
-  /* Radius scale (approved 19 Dec 2026) */
-  --radius-ui-sm: 8px;    /* tags, small interface elements */
-  --radius-control: 12px; /* buttons, inputs */
-  --radius-menu: 16px;    /* icon containers, menus */
-  --radius-card: 24px;    /* service, blog and info cards */
-  --radius-panel: 32px;   /* featured content and CTA panels */
+  /* Radius scale (revised 20 Dec 2026: softer, about 45% of control height) */
+  --radius-ui-sm: 10px;   /* tags, chips, small interface elements (about 40% of 28px) */
+  --radius-control: 20px; /* buttons, 44px tall (45%) */
+  --radius-input: 20px;   /* inputs and selects, 48px tall (42%) */
+  --radius-menu: 20px;    /* icon containers, dropdown menus */
+  --radius-card: 28px;    /* blog, info and FAQ cards */
+  --radius-card-lg: 32px; /* service and pricing cards */
+  --radius-panel: 38px;   /* featured content and CTA panels */
 
   /* Header height in rem so it grows with the visitor's text size */
   --spacing-header: 4rem;
@@ -97,6 +85,9 @@ body {
 :focus-visible {
   outline: 2px solid var(--focus);
   outline-offset: 3px;
+}
+/* Plain links get a small rounded ring; buttons, cards and fields keep their own curve */
+:where(a, summary, button):not(.btn, .card, .field):focus-visible {
   border-radius: var(--radius-ui-sm);
 }
 .on-dark {
@@ -157,7 +148,7 @@ body {
     color: var(--color-gold);
   }
 
-  /* Buttons: 44px tall, 12px radius, colour change only on hover */
+  /* Buttons: 44px tall, 20px radius (about 45% of height), colour change only on hover */
   .btn {
     display: inline-flex;
     align-items: center;
@@ -185,7 +176,10 @@ body {
   .btn-outline:hover { border-color: var(--color-gold); color: var(--color-gold-ink); }
   .btn-outline-dark { background: transparent; color: var(--color-ivory); border-color: var(--color-line-dark-strong); }
   .btn-outline-dark:hover { border-color: var(--color-gold-light); color: var(--color-gold-pale); }
-  .btn-compact { padding-inline: 1rem; font-size: 0.875rem; }
+  .btn-compact { padding-inline: 1.125rem; font-size: 0.875rem; }
+  /* Header CTA: corner radius is 50% of its height, as specified */
+  .btn-round { border-radius: 9999px; }
+  .btn-lg { min-height: 3rem; padding-inline: 1.5rem; border-radius: 22px; }
   .btn[aria-disabled="true"] { background: #E7E0D2; color: #7D776C; border-color: transparent; cursor: not-allowed; }
 
   .tag {
@@ -210,6 +204,7 @@ body {
     transition: border-color 160ms var(--ease-out-soft), box-shadow 160ms var(--ease-out-soft);
   }
   .card-interactive:hover { border-color: var(--color-gold); box-shadow: var(--shadow-card-hover); }
+  .card-lg { border-radius: var(--radius-card-lg); }
   .card-dark { background: var(--color-obsidian); color: var(--color-ivory); border-color: var(--color-line-dark); }
   .panel {
     border-radius: var(--radius-panel);
@@ -243,16 +238,32 @@ body {
     flex-shrink: 0;
   }
 
-  /* The letterhead motif: an obsidian disc ringed in gold, holding the Cygnus constellation */
-  .orbit { position: relative; aspect-ratio: 1; }
-  .orbit-rings, .orbit-rings::before { position: absolute; inset: 0; border-radius: 9999px; border: 1px solid var(--color-gold); }
-  .orbit-rings::before { content: ""; inset: -0.75rem; border-color: rgb(178 146 85 / 0.45); }
-  .orbit-disc { position: absolute; inset: 0.6rem; border-radius: 9999px; background: var(--color-obsidian-raised); display: grid; place-items: center; overflow: hidden; }
-  .orbit-disc::before { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(-60deg, transparent 0 38px, var(--color-dimline) 38px 39px); opacity: 0.55; }
-  .constellation { position: relative; width: 66%; height: auto; }
-  .constellation line { stroke: var(--color-gold); stroke-width: 2.5; opacity: 0.8; }
+  /* The Cygnus constellation from the letterhead: fine gold lines and star points, no rings */
+  .constellation { display: block; width: 100%; height: auto; overflow: visible; }
+  .constellation line { stroke: var(--color-gold); stroke-width: 1.25; vector-effect: non-scaling-stroke; opacity: 0.75; }
   .constellation path { fill: var(--color-gold); }
   .constellation circle { fill: #8C7445; }
+
+  /* Forms: 48px fields, 20px radius */
+  .field {
+    display: block;
+    width: 100%;
+    min-height: 3rem;
+    padding: 0.75rem 1.125rem;
+    border-radius: var(--radius-input);
+    border: 1px solid var(--color-line-strong);
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font: inherit;
+    transition: border-color 160ms var(--ease-out-soft), box-shadow 160ms var(--ease-out-soft);
+  }
+  .field::placeholder { color: #6E6A62; }
+  .field:hover { border-color: var(--color-gold); }
+  .field:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-color: var(--color-gold-ink); }
+  textarea.field { min-height: 8.5rem; resize: vertical; }
+  select.field { appearance: none; padding-right: 2.75rem; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%237A5F32' stroke-width='1.75' stroke-linecap='round'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 1.125rem center; }
+  .field-label { display: block; margin-bottom: 0.5rem; font-weight: 600; font-size: 0.9375rem; }
+  .field-hint { margin-top: 0.375rem; font-size: 0.875rem; color: var(--color-slate); }
 }
 
 /* Motion: nothing moves when the visitor asks for less */
@@ -307,7 +318,7 @@ body {
   border-left: 3px solid var(--color-gold-ink);
   background: var(--color-tag);
   padding: 0.9em 1.2em;
-  border-radius: 0 12px 12px 0;
+  border-radius: 0 16px 16px 0;
   color: var(--color-ink);
 }
 .post-content code {
@@ -322,13 +333,13 @@ body {
   background: var(--color-ink);
   color: var(--color-sand);
   padding: 1.1em 1.3em;
-  border-radius: 14px;
+  border-radius: 20px;
   overflow-x: auto;
   font-size: 0.9rem;
   line-height: 1.6;
 }
 .post-content pre code { background: transparent; border: 0; padding: 0; color: inherit; }
-.post-content img { border-radius: 14px; border: 1px solid var(--color-line); }
+.post-content img { border-radius: 20px; border: 1px solid var(--color-line); }
 .post-content hr { border: 0; border-top: 1px solid var(--color-line); margin: 2.5em 0; }
 .post-content table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
 .post-content th, .post-content td { border: 1px solid var(--color-line); padding: 0.6em 0.8em; text-align: left; }

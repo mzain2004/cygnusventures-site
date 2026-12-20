@@ -9,9 +9,21 @@ Tokens live in `app/globals.css` (`@theme static`). Use the utilities and compon
 
 | Stage | Scope | State |
 | --- | --- | --- |
-| 3 | Tokens, header, footer, homepage | Built on `claude/project-thread-4xbe9m`, waiting for approval |
-| 4 | Blog index, blog posts, contact, legal pages | Not started. Blog still uses the legacy `brand-*` aliases, which now map to B colours |
+| 3 | Tokens, header, footer, homepage | Built on `claude/project-thread-4xbe9m` |
+| 3b | Commercial refinement (20 Dec brief): service names, pricing presentation, sample findings, process, softer radii, hero art without rings | Built, waiting for visual and commercial approval |
+| 4 | Blog index, blog post, contact page, draft legal pages | Built, waiting for approval. Legacy `brand-*` aliases removed |
 | 5 | Independent review | Not started |
+
+## Preview-only content
+
+`IS_PREVIEW` in `lib/site.ts` is true everywhere except `VERCEL_ENV=production`. It gates everything that is waiting for approval, so a merge cannot publish it by accident:
+
+- Prices ($2,500 Sprint, $600/month Advisory). The live site shows "Fixed fee" and "Monthly fee".
+- Draft blog posts (`draft: true`).
+- `/privacy`, `/terms` (draft legal pages, noindex) and their footer links.
+- `/preview/hero-art` (the three hero artwork alternatives).
+
+Registration numbers (SECP Inc. No. 0333221, NTN I879902) are not on the site at all.
 
 ## Colour
 
@@ -41,21 +53,25 @@ Contrast rule: text must meet WCAG AA. Gold #B29255 is never body text on ivory;
 | Display and headings | Cormorant Garamond 500/600 | `.type-display` (clamp 2.375 to 4.5rem), `.type-h2`, `.type-h3` |
 | Body and UI | Inter | default `font-sans`, `.type-lede` |
 | Wordmark | Montserrat 600, tracked | `.wordmark` (letterhead wordmark) |
-| Technical lists | Geist Mono | `font-mono`, mini-audit check list only |
+| Technical lists | Geist Mono | `font-mono`, review check list and sample finding only |
 
 All four load through `next/font/google` in `lib/fonts.ts`. Never use `font-[var(--x)]`: Tailwind v4 compiles that to `font-weight`, which is why Syne never rendered on the old site. Use `font-display`, `font-sans`, `font-mono`.
 
-## Radius (Zain's spec)
+## Radius (Zain's spec, revised 20 Dec 2026)
 
-| Token | Size | Use |
+| Token / class | Size | Use |
 | --- | --- | --- |
-| `rounded-ui-sm` | 8px | Tags, small elements |
-| `rounded-control` | 12px | Buttons, inputs |
-| `rounded-menu` | 16px | Icon containers, menus |
-| `rounded-card` | 24px | Service and blog cards |
-| `rounded-panel` | 32px | Featured and CTA panels |
+| `.btn-round` | 50% of height (9999px) | Header "Get Started" CTA only |
+| `rounded-control` / `.btn` | 20px (45% of 44px) | Buttons |
+| `.btn-lg` | 22px (46% of 48px) | Large buttons |
+| `rounded-input` / `.field` | 20px (42% of 48px) | Inputs, selects, textarea |
+| `rounded-menu` | 20px | Icon containers, dropdown menu |
+| `rounded-ui-sm` | 10px | Tags, notices, small chips (about 40% of 28px) |
+| `rounded-card` / `.card` | 28px | Blog, info, FAQ cards |
+| `rounded-card-lg` / `.card-lg` | 32px | Service and pricing cards |
+| `rounded-panel` / `.panel` | 38px | Featured Sprint panel, CTA panels |
 
-Rounded cards are a deliberate brand choice. No pill buttons.
+Rounded cards are a deliberate brand choice. Only the header CTA is fully round; other buttons stay at about 45% of their height. Focus rings follow each element's own radius.
 
 ## Spacing and layout
 
@@ -71,7 +87,10 @@ Rounded cards are a deliberate brand choice. No pill buttons.
 - `.tag`, `.tag-dark`, `.label-gold`, `.ticks`, `.diamond` (letterhead diamond bullet).
 - `SiteHeader`: obsidian sticky bar, one-line CTA, native `<details>` mobile menu below `lg` (works without JS; JS adds Escape, outside click and link-click closing).
 - `SiteFooter`: obsidian, five columns at `lg`, two below. Legal links return only once approved legal pages exist.
-- `Constellation` / `Orbit` (`components/Constellation.tsx`): traced from the letterhead's Cygnus constellation (Deneb, Sadr, Albireo and the two wing stars). Do not replace it with a generic globe or a made-up star pattern.
+- `.field`, `.field-label`, `.field-hint`: 48px form fields. `EnquiryForm` opens the visitor's email app (no backend, no new dependency); without JavaScript the browser's mailto form post is used.
+- `LogoMark` (`components/Brand.tsx`): the genuine mark, vectorised from `public/logo.png` with potrace (99.8% pixel match). Used in the header, footer and hero. Static copy at `public/brand/cygnus-mark.svg`.
+- `Constellation` (`components/Brand.tsx`): traced from the letterhead's Cygnus constellation (Deneb, Sadr, Albireo and the two wing stars). Fine gold lines, no rings, disc or hatching. Do not replace it with a generic globe or a made-up star pattern.
+- `HeroArt`: three reviewed treatments (a constellation, b logo, c logo with constellation). The homepage uses **b**, the gold mark over the letterhead diamond rule, chosen for clearest brand identity and the calmest composition. It is hidden below 768px so the hero stays short and the CTA stays in the first screen; the header already carries the mark on phones.
 
 ## Logo
 
@@ -94,7 +113,11 @@ Impeccable was not available in the cloud session; Hallmark was used as guidance
 ## Content rules
 
 - Never invent clients, testimonials, certifications, statistics or results.
-- Registration numbers (SECP Inc. No., NTN) are on the letterhead but not on the site. Ask Zain before publishing them.
+- Service names: Complimentary External Security Review, Security Readiness Sprint, Continuous Security Advisory. Never "mini-audit" in customer-facing copy (`#mini-audit` survives only as an anchor alias).
+- The complimentary review is passive public checks only. Never call it a penetration test, compliance audit or certification.
+- Sample findings are illustrative and labelled so. Use `example-saas.com`, never a real company.
+- No "most popular" labels, discounts, urgency, client counts or guaranteed outcomes.
+- Registration numbers (SECP Inc. No. 0333221, NTN I879902, letter I) are on the letterhead but not on the site. Ask Zain before publishing them.
 - Off-niche blog content is flagged for editorial review, not silently rewritten.
 
 ## Verification checklist (run before any merge)
