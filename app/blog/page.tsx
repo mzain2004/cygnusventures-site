@@ -37,7 +37,7 @@ export default function BlogIndex() {
           {posts.length === 0 ? (
             <p className="text-slate">New articles are on the way.</p>
           ) : (
-            <ul className="grid gap-5 md:grid-cols-2">
+            <ul className="grid grid-cols-[minmax(0,1fr)] gap-5 md:grid-cols-2">
               {posts.map((post, i) => (
                 <li key={post.slug} className={i === 0 ? "md:col-span-2" : undefined}>
                   <Link href={`/blog/${post.slug}`} className="card card-interactive grid h-full content-start gap-3 p-6 md:p-10">

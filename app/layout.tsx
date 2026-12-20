@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
-import { BLOG_TITLE, BOOKING_URL, CONTACT_EMAIL, IS_PREVIEW, LINKEDIN_URL, SITE_DESCRIPTION, SITE_TAGLINE, SITE_URL } from "@/lib/site";
+import { BLOG_TITLE, BOOKING_URL, CONTACT_EMAIL, LINKEDIN_URL, SHOW_PRICES, SITE_DESCRIPTION, SITE_TAGLINE, SITE_URL } from "@/lib/site";
 import { faqs } from "@/lib/faqs";
 import { cormorant, geistMono, inter, montserrat } from "@/lib/fonts";
 
@@ -73,9 +73,9 @@ const structuredData = {
         "@type": "OfferCatalog",
         name: "Security readiness services",
         itemListElement: [
-          { "@type": "Offer", price: "0", priceCurrency: "USD", itemOffered: { "@type": "Service", name: "Complimentary External Security Review", description: "Passive, outside-in review of public information about your domain, with three prioritised findings in writing." } },
-          { "@type": "Offer", ...(IS_PREVIEW ? { price: "2500", priceCurrency: "USD" } : {}), itemOffered: { "@type": "Service", name: "Security Readiness Sprint", description: "Fixed-fee two-week engagement: remediate external issues, write a public security page and policy pack, and complete a standard security questionnaire." } },
-          { "@type": "Offer", ...(IS_PREVIEW ? { price: "600", priceCurrency: "USD", unitText: "MONTH" } : {}), itemOffered: { "@type": "Service", name: "Continuous Security Advisory", description: "Monthly external check, help with each new security questionnaire and a quarterly report." } },
+          { "@type": "Offer", price: "0", priceCurrency: "USD", itemOffered: { "@type": "Service", name: "Complimentary External Security Review", description: "Passive, outside-in review of public information about your domain, with up to three prioritised, verified findings in writing." } },
+          { "@type": "Offer", ...(SHOW_PRICES ? { price: "2500", priceCurrency: "USD" } : {}), itemOffered: { "@type": "Service", name: "Security Readiness Sprint", description: "Fixed-fee two-week engagement: remediate external issues, write a public security page and policy pack, and complete a standard security questionnaire." } },
+          { "@type": "Offer", ...(SHOW_PRICES ? { price: "600", priceCurrency: "USD", unitText: "MONTH" } : {}), itemOffered: { "@type": "Service", name: "Continuous Security Advisory", description: "Monthly external check, help with each new security questionnaire and a quarterly report." } },
         ],
       },
     },

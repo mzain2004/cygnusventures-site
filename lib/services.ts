@@ -1,10 +1,10 @@
-import { ADVISORY_MAILTO, BOOKING_URL, IS_PREVIEW, REVIEW_MAILTO, SPRINT_MAILTO } from "./site";
+import { ADVISORY_MAILTO, BOOKING_URL, REVIEW_MAILTO, SHOW_PRICES, SPRINT_MAILTO } from "./site";
 
 export type Service = {
   id: string;
   name: string;
   stage: string;
-  /** Shown on preview links only, until Zain approves publishing prices. */
+  /** Shown when SHOW_PRICES is on (preview links, or production with PUBLISH_PRICES=1). */
   price: string;
   /** Shown on the live site in place of the price. */
   pricePublic: string;
@@ -27,16 +27,16 @@ export const review: Service = {
   price: "Free",
   pricePublic: "Free",
   priceModel: "No charge, no obligation",
-  duration: "Written findings within a few working days",
+  duration: "Written findings, typically within a few working days",
   forWhom: "SaaS teams who want an outside view before an enterprise buyer's security team looks.",
   problem: "You don't know what a buyer's security team will see when they check your domain.",
   deliverables: [
-    "The three most important findings from passive checks of public information",
+    "Up to three prioritised, verified findings from passive checks of public information",
     "Why each one matters to an enterprise buyer, in plain English",
     "An estimate of the effort to fix each finding",
   ],
   benefits: ["A clear, prioritised starting point", "No access to your systems and no call required"],
-  next: "Send your domain. We confirm the scope by email, run the passive checks and send the findings in writing.",
+  next: "Send your domain. We confirm the scope by email, run the passive checks and send the findings in writing. If we find nothing worth reporting, we tell you.",
   cta: { label: "Request a free review", href: REVIEW_MAILTO, external: false },
 };
 
@@ -46,7 +46,7 @@ export const sprint: Service = {
   stage: "Core engagement",
   price: "$2,500 USD",
   pricePublic: "Fixed fee",
-  priceModel: "Fixed fee, agreed in writing before work starts",
+  priceModel: "Fixed fee; scope, fee and deliverables confirmed in writing before work begins",
   duration: "Two weeks from kickoff",
   forWhom: "Teams with an enterprise deal in progress, a security questionnaire to answer or a vendor review coming up.",
   problem: "The buyer is asking for evidence, and there is no security page, policy set or clean external posture to point to.",
@@ -61,7 +61,7 @@ export const sprint: Service = {
     "The common external issues buyers flag addressed",
     "Documents your team can reuse for the next questionnaire",
   ],
-  next: "A 30-minute consultation, then a written scope and fixed fee. Work starts on the agreed date and ends with a handover.",
+  next: "A 30-minute consultation, then a written scope and fixed fee. Work starts on the agreed date and ends with a scheduled handover walkthrough.",
   cta: { label: "Discuss your engagement", href: BOOKING_URL, external: true },
   secondary: { label: "Request an assessment by email", href: SPRINT_MAILTO, external: false },
 };
@@ -72,7 +72,7 @@ export const advisory: Service = {
   stage: "After the Sprint",
   price: "$600 USD / month",
   pricePublic: "Monthly fee",
-  priceModel: "Monthly fee, terms agreed in writing",
+  priceModel: "Monthly fee; scope and terms confirmed in writing before work begins",
   duration: "Ongoing, month to month",
   forWhom: "Teams that have the basics in place and keep receiving security questionnaires as they win larger customers.",
   problem: "Every new deal brings a new questionnaire, and your setup keeps changing.",
@@ -90,5 +90,5 @@ export const advisory: Service = {
 export const services = [review, sprint, advisory];
 
 export function displayPrice(s: Service) {
-  return IS_PREVIEW ? s.price : s.pricePublic;
+  return SHOW_PRICES ? s.price : s.pricePublic;
 }

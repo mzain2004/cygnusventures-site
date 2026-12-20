@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 const paths = [
   {
     title: "Request a free review",
-    body: "Send your domain. We run passive checks of public information and reply with three prioritised findings in writing, within a few working days. No access and no call required.",
+    body: "Send your domain. We run passive checks of public information and reply in writing with up to three prioritised, verified findings, typically within a few working days. No access and no call required.",
     cta: { label: "Request a free review", href: REVIEW_MAILTO, external: false },
     style: "btn-outline",
   },
@@ -27,9 +27,9 @@ const paths = [
 ];
 
 const expectations = [
-  { title: "Reply", body: "Enquiries are answered the same business day, during US and EU hours." },
-  { title: "Scope", body: "Paid work starts only after a written scope and fee are agreed." },
-  { title: "Confidentiality", body: "What you share stays with us. A mutual NDA can be signed before any work." },
+  { title: "Availability", body: "Available during US and EU business hours." },
+  { title: "Scope", body: "Scope, fees and deliverables are confirmed in writing before any work begins." },
+  { title: "Confidentiality", body: "Client information is handled confidentially, subject to contractual and legal obligations. A mutual NDA is available on request." },
 ];
 
 export default function ContactPage() {
@@ -43,9 +43,9 @@ export default function ContactPage() {
             <p className="type-lede mt-5 text-mist">
               Choose the route that fits where you are. If you already know you need the Sprint or ongoing advisory, go straight to a consultation.
             </p>
-            <div className="mt-10 grid gap-5 md:grid-cols-2">
+            <div className="mt-10 grid grid-cols-[minmax(0,1fr)] gap-5 md:grid-cols-2">
               {paths.map((p) => (
-                <div key={p.title} className="card card-lg card-dark grid content-start justify-items-start gap-3 p-6 md:p-8">
+                <div key={p.title} className="card card-lg card-dark grid grid-cols-[minmax(0,1fr)] content-start justify-items-start gap-3 p-6 md:p-8">
                   <h2 className="font-display text-[1.875rem] font-semibold leading-tight">{p.title}</h2>
                   <p className="mb-3 text-mist">{p.body}</p>
                   <a

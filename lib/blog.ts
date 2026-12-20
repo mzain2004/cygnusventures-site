@@ -2,7 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
 import { marked } from "marked";
-import { DEFAULT_AUTHOR } from "./site";
+import { DEFAULT_AUTHOR, IS_PREVIEW } from "./site";
 
 const POSTS_DIR = path.join(process.cwd(), "content", "blog");
 
@@ -20,8 +20,8 @@ export type PostMeta = {
 
 export type Post = PostMeta & { html: string };
 
-// Drafts show up locally and on preview links, never on the live site.
-export const showDrafts = process.env.VERCEL_ENV !== "production";
+// Drafts show on Vercel preview links only (or locally with SHOW_UNPUBLISHED=1). Fails closed.
+export const showDrafts = IS_PREVIEW;
 
 function toDateString(value: unknown): string {
   if (value instanceof Date) return value.toISOString().slice(0, 10);

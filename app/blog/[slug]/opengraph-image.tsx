@@ -1,8 +1,11 @@
 import { ImageResponse } from "next/og";
+import { notFound } from "next/navigation";
 import { getAllPosts, getPost } from "@/lib/blog";
 
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
+// Only posts that are visible in this environment get an image; drafts 404 on production.
+export const dynamicParams = false;
 export const alt = "Cygnus Ventures blog post";
 
 export function generateStaticParams() {
@@ -12,7 +15,8 @@ export function generateStaticParams() {
 export default async function Image({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const post = getPost(slug);
-  const title = post?.title ?? "Cygnus Ventures Blog";
+  if (!post) notFound();
+  const title = post.title;
 
   return new ImageResponse(
     (

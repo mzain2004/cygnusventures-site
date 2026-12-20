@@ -5,7 +5,7 @@ export const faqs = [
   },
   {
     q: "What access do you need?",
-    a: "None for the complimentary review: it uses passive checks of information that is already public. For paid work, we only use the access listed in the written scope, you grant it, and it is removed at handover.",
+    a: "None for the complimentary review: it uses passive checks of information that is already public. For paid work, we only use the temporary access listed in the written scope. You grant it, and we revoke it at handover and confirm the revocation in writing.",
   },
   {
     q: "Is the complimentary review a penetration test or an audit?",
@@ -13,15 +13,15 @@ export const faqs = [
   },
   {
     q: "How long does each engagement take?",
-    a: "Complimentary review findings arrive within a few working days. The Security Readiness Sprint runs for two weeks from the agreed start date. Continuous Security Advisory runs month to month.",
+    a: "Complimentary review findings typically arrive within a few working days. The Security Readiness Sprint runs for two weeks from the agreed start date. Continuous Security Advisory runs month to month.",
   },
   {
     q: "What do we receive at the end of the Sprint?",
-    a: "The external issues we found, remediated with your team; a public security page; a concise security policy pack; and one standard security questionnaire completed with you. We walk you through each item at handover.",
+    a: "The external issues we found, remediated with your team; a public security page; a concise security policy pack; and one standard security questionnaire completed with you. A scheduled handover walkthrough covers each agreed deliverable.",
   },
   {
     q: "How do you handle confidentiality?",
-    a: "Findings and documents are shared only with your team. We never name clients or publish findings about a specific company. We are happy to sign a mutual NDA before any work begins.",
+    a: "Client information is handled confidentially, subject to contractual and legal obligations. We never name clients or publish findings about a specific company. A mutual NDA is available on request, on mutually agreed terms.",
   },
   {
     q: "Do you issue SOC 2 reports?",

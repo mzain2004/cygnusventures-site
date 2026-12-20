@@ -13,10 +13,19 @@ export const BOOKING_URL = "https://calendly.com/m-zain04/30min";
 export const LINKEDIN_URL = "https://www.linkedin.com/company/cygnus-ventures-smc-pvt-ltd";
 
 /**
- * Preview links (and local builds) show work that is waiting for approval: published prices,
- * draft blog posts and draft legal pages. The live site (VERCEL_ENV=production) hides them.
+ * Unpublished work (prices awaiting approval, draft posts, draft legal pages, design review pages)
+ * is hidden by default. It is shown only on Vercel preview deployments (VERCEL_ENV=preview), or
+ * locally when SHOW_UNPUBLISHED=1 is set. Production, local builds and anything without these
+ * variables fail closed.
  */
-export const IS_PREVIEW = process.env.VERCEL_ENV !== "production";
+export const IS_PREVIEW = process.env.VERCEL_ENV === "preview" || process.env.SHOW_UNPUBLISHED === "1";
+
+/**
+ * Prices are prepared for approval. They show on preview links, and on production only once
+ * PUBLISH_PRICES=1 is set in Vercel (Production) and the site is rebuilt.
+ */
+export const PRICES_PUBLISHED = process.env.PUBLISH_PRICES === "1";
+export const SHOW_PRICES = IS_PREVIEW || PRICES_PUBLISHED;
 
 function mailto(subject: string, body: string) {
   return `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;

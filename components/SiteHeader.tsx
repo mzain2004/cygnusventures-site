@@ -66,13 +66,15 @@ export default function SiteHeader() {
         scrolled ? "border-line-dark" : "border-transparent"
       }`}
     >
-      <nav aria-label="Main" className="container-site flex min-h-header items-center justify-between gap-3 py-2">
+      {/* Container queries (rem-based) switch to the menu button when enlarged text no longer fits the full nav. */}
+      <div className="@container">
+      <nav aria-label="Main" className="container-site flex min-h-header flex-wrap items-center justify-between gap-x-3 gap-y-2 py-2">
         <Link href="/" className="flex min-h-11 shrink-0 items-center gap-3 rounded-ui-sm" aria-label="Cygnus Ventures home">
           <LogoMark className="h-[1.6rem] w-auto text-ivory" />
-          <span className="wordmark hidden min-[30rem]:inline">CYGNUS VENTURES</span>
+          <span className="wordmark hidden @min-[30rem]:inline">CYGNUS VENTURES</span>
         </Link>
 
-        <ul className="hidden items-center gap-1 text-[0.9375rem] lg:flex">
+        <ul className="hidden items-center gap-1 text-[0.9375rem] @min-[64rem]:flex">
           {NAV_LINKS.map((link) => (
             <li key={link.href}>
               <Link
@@ -87,19 +89,20 @@ export default function SiteHeader() {
         </ul>
 
         <div className="flex items-center gap-2">
-          <Link href="/contact" className="btn btn-gold btn-compact btn-round">
+          {/* Hidden only when very large text leaves no room (the menu's Contact link goes to the same page). */}
+          <Link href="/contact" className="btn btn-gold btn-compact btn-round hidden @min-[15rem]:inline-flex">
             Get Started
           </Link>
 
-          <details ref={menuRef} className="group relative lg:hidden">
+          <details ref={menuRef} className="group relative @min-[64rem]:hidden">
             <summary
               className="flex size-11 cursor-pointer list-none items-center justify-center rounded-menu border border-line-dark-strong text-ivory [&::-webkit-details-marker]:hidden"
               aria-label="Menu"
             >
-              <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" aria-hidden="true" className="group-open:hidden">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" aria-hidden="true" className="size-5 group-open:hidden">
                 <path d="M3 6h14M3 10h14M3 14h14" />
               </svg>
-              <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" aria-hidden="true" className="hidden group-open:block">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" aria-hidden="true" className="hidden size-5 group-open:block">
                 <path d="M5 5l10 10M15 5L5 15" />
               </svg>
             </summary>
@@ -120,6 +123,7 @@ export default function SiteHeader() {
           </details>
         </div>
       </nav>
+      </div>
     </header>
   );
 }

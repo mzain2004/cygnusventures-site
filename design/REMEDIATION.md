@@ -34,10 +34,30 @@ Status of every finding raised since the Stage 1 audit. "Verified" means checked
 | C11 | Legal pages missing | Drafted, unpublished | `/privacy`, `/terms` on preview links only, noindex, placeholders for unconfirmed terms |
 | C12 | Founder photo shipped as a 2.2 MB PNG | Fixed | Served through `next/image`; header and footer logo now inline SVG |
 
+## 20 December review (release-candidate fixes)
+
+| # | Finding | Status | Evidence |
+| --- | --- | --- | --- |
+| R1 | `IS_PREVIEW` failed open when `VERCEL_ENV` was absent | Fixed | Now true only for `VERCEL_ENV=preview` or `SHOW_UNPUBLISHED=1`. Plain production build: 14 of 14 exclusion checks pass |
+| R2 | Blog drafts used the same fail-open logic | Fixed | `showDrafts = IS_PREVIEW` |
+| R3 | Draft post's Open Graph image served on production (found by the new test) | Fixed | `opengraph-image` returns 404 for hidden posts |
+| R4 | Same-day response promises | Removed | "Available during US and EU business hours" on home and contact; no "same day" left in app, components or lib |
+| R5 | Guaranteed three findings | Fixed | "Up to three prioritised, verified findings" in hero, services, contact, JSON-LD, article |
+| R6 | Contact form had no real backend | Fixed | `/api/enquiry` via Brevo; tested against a local mock of the Brevo API (see below). Real delivery not yet tested |
+| R7 | Header overflowed at 200% text | Fixed | rem container queries; no overflow at 640 and 1280 px with 200% text |
+| R8 | Error summary links under 24 px (axe target-size) | Fixed | axe 0 in error, success, menu-open, not-sent, terms states |
+| R9 | Article claims (CT, DMARC p=none, "most fixes under a day", three findings) | Corrected | Qualified wording and 8 references; still `draft: true` |
+
+### Enquiry API tests (local, production build, mock Brevo server)
+
+Valid JSON 200 and one Brevo request with sender, reply-to and subject correct; invalid fields 400 with per-field messages; name over 100 chars 400; honeypot and under-3-second submissions 200 with nothing sent; CR/LF in name neutralised; malformed JSON 400; 20 KB body 413; text/plain 415; foreign Origin 403; GET 405; 7 posts from one IP gave 200 x5 then 429 x2; no-JS post 303 to /contact/sent, invalid no-JS post 303 to /contact/not-sent?reason=invalid; Brevo 500 or unreachable 502 "send-failed"; no API key 503 "not-configured". Browser: error summary focused with aria-invalid fields, "Sending…" while in flight, success focused only after a 200.
+
 ## Open items needing Zain
 
-- Approve or edit the prices before they are shown on the live site.
-- Confirm new wording that is not in the original offer scope: mutual NDA on request, access removed at handover, "walk you through every deliverable" at handover, the process timings.
-- Legal pages: retention period, payment terms, liability and governing law need a qualified lawyer.
+- Add `BREVO_API_KEY` in Vercel (Preview first) and send a real test enquiry; confirm it arrives in the inbox and that Reply-To works. Until then real delivery is untested.
+- Confirm contact@cygnusventures.dev is a verified sender / authenticated domain in Brevo.
+- Add a Vercel Firewall rate-limit rule for `/api/enquiry` (the in-code limit is per instance).
+- Final price approval, then set `PUBLISH_PRICES=1` in Production.
+- Legal pages need qualified legal review (governing law, liability, final retention and payment wording). Service-provider list not verified against live DNS/config from this session.
+- Editorial approval of the article; external reference links were not fetched from this session.
 - Whether to publish the registration numbers.
-- Approve the rewritten blog post before it goes live.

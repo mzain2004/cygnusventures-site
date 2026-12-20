@@ -161,7 +161,9 @@ body {
     font-size: 0.9375rem;
     line-height: 1.2;
     text-align: center;
-    white-space: nowrap;
+    white-space: normal;
+    text-wrap: balance;
+    padding-block: 0.5rem;
     text-decoration: none;
     cursor: pointer;
     transition: background-color 160ms var(--ease-out-soft), border-color 160ms var(--ease-out-soft), color 160ms var(--ease-out-soft);
@@ -179,7 +181,8 @@ body {
   .btn-compact { padding-inline: 1.125rem; font-size: 0.875rem; }
   /* Header CTA: corner radius is 50% of its height, as specified */
   .btn-round { border-radius: 9999px; }
-  .btn-lg { min-height: 3rem; padding-inline: 1.5rem; border-radius: 22px; }
+  .btn-lg { min-height: 3rem; padding-inline: clamp(1.125rem, 0.8rem + 1vw, 1.5rem); border-radius: 22px; }
+  .btn:disabled { opacity: 0.7; cursor: progress; }
   .btn[aria-disabled="true"] { background: #E7E0D2; color: #7D776C; border-color: transparent; cursor: not-allowed; }
 
   .tag {
@@ -303,6 +306,7 @@ body {
   margin-top: 1.8em;
 }
 .post-content a {
+  overflow-wrap: anywhere;
   color: var(--color-gold-ink);
   text-decoration: underline;
   text-underline-offset: 3px;
@@ -322,6 +326,7 @@ body {
   color: var(--color-ink);
 }
 .post-content code {
+  overflow-wrap: anywhere;
   font-family: var(--font-geist-mono), ui-monospace, monospace;
   font-size: 0.9em;
   background: var(--color-sand);

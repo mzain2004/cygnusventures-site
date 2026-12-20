@@ -3,7 +3,7 @@ import Link from "next/link";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import Hero from "@/components/Hero";
-import { BOOKING_URL, CONTACT_EMAIL, IS_PREVIEW, REVIEW_MAILTO } from "@/lib/site";
+import { BOOKING_URL, CONTACT_EMAIL, IS_PREVIEW, PRICES_PUBLISHED, REVIEW_MAILTO } from "@/lib/site";
 import { advisory, displayPrice, review, sprint, type Service } from "@/lib/services";
 import { faqs } from "@/lib/faqs";
 import { formatDate, getAllPosts } from "@/lib/blog";
@@ -12,7 +12,7 @@ const credentials = [
   { term: "SECP incorporated", detail: "Cygnus Ventures SMC Pvt Ltd" },
   { term: "FBR registered", detail: "Registered taxpayer" },
   { term: "PSEB registered", detail: "Pakistan Software Export Board" },
-  { term: "US and EU hours", detail: "Questions answered the same business day" },
+  { term: "US and EU hours", detail: "Available during US and EU business hours" },
 ];
 
 const reviewChecks = [
@@ -60,7 +60,7 @@ const process = [
   {
     title: "Scope agreement",
     when: "Before work starts",
-    body: "A written scope lists deliverables, any access required, the start date and the fixed fee. A mutual NDA can be signed first.",
+    body: "A written scope confirms deliverables, any access required, the start date and the fee. A mutual NDA is available on request, on mutually agreed terms.",
   },
   {
     title: "Delivery",
@@ -70,7 +70,7 @@ const process = [
   {
     title: "Handover",
     when: "End of engagement",
-    body: "We walk you through every deliverable, any access is removed, and you keep all documents for future reviews.",
+    body: "A scheduled walkthrough covers each agreed deliverable. Any temporary access is revoked and we confirm the revocation in writing. You keep the documents for future reviews.",
   },
 ];
 
@@ -232,7 +232,7 @@ export default function Home() {
                   Engagements and pricing
                 </h2>
                 <p className="type-lede mt-4 text-slate">
-                  One core engagement, with an optional review before it and ongoing advisory after it. Every engagement has a written scope before work begins.
+                  One core engagement, with an optional review before it and ongoing advisory after it. Scope, fees and deliverables are confirmed in writing before any work begins.
                 </p>
               </div>
               <div className="card grid gap-3 p-6">
@@ -244,9 +244,9 @@ export default function Home() {
               </div>
             </div>
 
-            {IS_PREVIEW && (
+            {IS_PREVIEW && !PRICES_PUBLISHED && (
               <p className="mb-5 rounded-ui-sm border border-line-strong bg-tag px-4 py-3 text-sm text-gold-deep">
-                Pricing preview for approval. These prices appear on preview links only; the live site shows &ldquo;Fixed fee&rdquo; and &ldquo;Monthly fee&rdquo; until they are approved.
+                Preview only: prices prepared for approval. The live site shows &ldquo;Fixed fee&rdquo; and &ldquo;Monthly fee&rdquo; until PUBLISH_PRICES is turned on.
               </p>
             )}
 
@@ -304,7 +304,7 @@ export default function Home() {
                 What the complimentary review covers
               </h2>
               <p className="type-lede mt-4 text-slate">
-                We examine only what is already publicly visible. We do not log in, run intrusive scans or test anything without a signed scope. You receive the three findings that matter most, not a 40-page report.
+                We examine only what is already publicly visible. We do not log in, run intrusive scans or test anything without a signed scope. You receive up to three prioritised, verified findings, not a 40-page report. If we find nothing worth reporting, we say so.
               </p>
               <p className="mt-4 text-sm text-slate">
                 It is not a penetration test, a compliance audit or a certification.
@@ -589,7 +589,7 @@ export default function Home() {
               <ul className="grid gap-6">
                 <li className="grid justify-items-start gap-2">
                   <h3 className="type-h3">Complimentary External Security Review</h3>
-                  <p className="mb-2 text-mist">Three written findings from passive public checks, within a few working days.</p>
+                  <p className="mb-2 text-mist">Up to three prioritised, verified findings from passive public checks, typically within a few working days.</p>
                   <a href={REVIEW_MAILTO} className="btn btn-gold">
                     Request a free review
                   </a>

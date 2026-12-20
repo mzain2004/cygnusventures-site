@@ -96,7 +96,7 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
         )}
         <div className="post-content" dangerouslySetInnerHTML={{ __html: post.html }} />
 
-        <aside aria-labelledby="post-cta-title" className="panel on-dark mt-16 grid gap-4 p-6 md:p-10">
+        <aside aria-labelledby="post-cta-title" className="panel on-dark mt-16 grid grid-cols-[minmax(0,1fr)] gap-4 p-6 md:p-10">
           <h2 id="post-cta-title" className="type-h2 text-[clamp(1.75rem,1.4rem+1.4vw,2.375rem)]!">
             Preparing for a buyer&apos;s security review?
           </h2>
