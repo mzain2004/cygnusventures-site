@@ -3,7 +3,17 @@ import Link from "next/link";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import Hero from "@/components/Hero";
-import { BOOKING_URL, CONTACT_EMAIL, IS_PREVIEW, PRICES_PUBLISHED, REVIEW_MAILTO } from "@/lib/site";
+import { LogoMark } from "@/components/Brand";
+import {
+  BOOKING_URL,
+  CONTACT_EMAIL,
+  FOUNDER_STATEMENT,
+  FOUNDER_STATEMENT_PUBLISHED,
+  IS_PREVIEW,
+  PRICES_PUBLISHED,
+  REVIEW_MAILTO,
+  SHOW_FOUNDER_STATEMENT,
+} from "@/lib/site";
 import { advisory, displayPrice, review, sprint, type Service } from "@/lib/services";
 import { faqs } from "@/lib/faqs";
 import { formatDate, getAllPosts } from "@/lib/blog";
@@ -160,7 +170,7 @@ function SideService({ s }: { s: Service }) {
             {s.cta.label}
           </a>
           {s.secondary && (
-            <a href={s.secondary.href} className="inline-flex min-h-11 items-center text-sm font-semibold text-gold-ink underline decoration-1 underline-offset-4 hover:text-gold-deep">
+            <a href={s.secondary.href} className="link-wash text-sm">
               {s.secondary.label}
             </a>
           )}
@@ -279,7 +289,7 @@ export default function Home() {
                     {sprint.cta.label}
                   </a>
                   {sprint.secondary && (
-                    <a href={sprint.secondary.href} className="inline-flex min-h-11 items-center text-sm font-semibold text-gold-pale underline decoration-1 underline-offset-4 hover:text-ivory">
+                    <a href={sprint.secondary.href} className="link-wash text-sm">
                       {sprint.secondary.label}
                     </a>
                   )}
@@ -324,7 +334,7 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Sample findings */}
+        {/* Sample findings: one finding printed on the letterhead, with the prioritisation beside it */}
         <section id="sample" aria-labelledby="sample-title" className="border-t border-line bg-paper py-section">
           <div className="container-site">
             <SectionHead
@@ -332,49 +342,68 @@ export default function Home() {
               title="What a finding looks like"
               lede="An illustrative example of how we report and prioritise findings, so you know what you will receive."
             />
-            <div className="grid gap-5 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
-              <article aria-labelledby="sample-finding-title" className="card card-lg overflow-hidden">
-                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line bg-sand/70 px-6 py-4 md:px-9">
-                  <p className="text-sm font-semibold text-gold-deep">Illustrative example, not from a client engagement</p>
-                  <span className="tag">Priority: fix now</span>
-                </div>
-                <div className="grid gap-6 p-6 md:p-9">
-                  <div>
-                    <p className="font-mono text-sm text-slate">Finding 1 of 3, example-saas.com</p>
-                    <h3 id="sample-finding-title" className="mt-2 font-display text-[clamp(1.625rem,1.35rem+1vw,2.125rem)] font-semibold leading-tight">
-                      DMARC policy is not enforced
-                    </h3>
+            <div className="grid gap-5 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-8">
+              <div className="report-stack">
+                <article aria-labelledby="sample-finding-title" className="report-sheet">
+                  <header className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 px-6 pt-6 md:px-9 md:pt-8">
+                    <span className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                      <LogoMark className="h-[1.375rem] w-auto text-ink" />
+                      <span className="wordmark whitespace-normal! text-[0.75rem]">CYGNUS VENTURES</span>
+                    </span>
+                    <span className="grid text-sm text-slate sm:justify-items-end">
+                      <span className="font-semibold text-ink">Complimentary External Security Review</span>
+                      <span className="font-mono">example-saas.com</span>
+                    </span>
+                  </header>
+                  <div className="gold-rule mx-6 mt-5 md:mx-9" aria-hidden="true">
+                    <span className="diamond" />
                   </div>
-                  <dl className="grid gap-5 sm:grid-cols-2 sm:gap-x-8">
-                    <div className="sm:col-span-2">
-                      <dt className="text-sm font-semibold text-gold-ink">What we found</dt>
-                      <dd className="mt-1 text-slate">
-                        The domain publishes a DMARC record with <code className="rounded-[6px] bg-sand px-1.5 py-0.5 font-mono text-[0.875em] text-ink">p=none</code>, so mail that fails authentication is still delivered.
-                      </dd>
-                    </div>
-                    <div className="sm:col-span-2">
-                      <dt className="text-sm font-semibold text-gold-ink">Why it matters to a buyer</dt>
-                      <dd className="mt-1 text-slate">
-                        Questionnaires commonly ask about email authentication, and outside-in scanners flag an unenforced policy. It also makes it easier for someone to send convincing invoices or login emails in your name.
-                      </dd>
-                    </div>
-                    <div className="sm:col-span-2">
-                      <dt className="text-sm font-semibold text-gold-ink">Recommended remediation</dt>
-                      <dd className="mt-1 text-slate">
-                        Confirm every service that sends mail as your domain passes SPF and DKIM, review DMARC reports, then move to <code className="rounded-[6px] bg-sand px-1.5 py-0.5 font-mono text-[0.875em] text-ink">p=quarantine</code> and later <code className="rounded-[6px] bg-sand px-1.5 py-0.5 font-mono text-[0.875em] text-ink">p=reject</code>.
-                      </dd>
-                    </div>
+                  <div className="grid gap-6 px-6 pb-7 pt-6 md:px-9 md:pb-9">
+                    <p className="flex flex-wrap gap-2">
+                      <span className="tag">Illustrative example, not from a client engagement</span>
+                      <span className="tag">Priority: fix now</span>
+                    </p>
                     <div>
-                      <dt className="text-sm font-semibold text-gold-ink">Estimated effort</dt>
-                      <dd className="mt-1 text-slate">1 to 2 hours of setup, then 2 to 4 weeks of monitoring before enforcing.</dd>
+                      <p className="font-mono text-sm text-slate">Finding 1 of 3 in this example</p>
+                      <h3 id="sample-finding-title" className="mt-2 font-display text-[clamp(1.75rem,1.4rem+1.2vw,2.375rem)] font-semibold leading-tight">
+                        DMARC policy is not enforced
+                      </h3>
                     </div>
-                    <div>
-                      <dt className="text-sm font-semibold text-gold-ink">Priority</dt>
-                      <dd className="mt-1 text-slate">Fix now: visible to buyers, meaningful impact, low effort.</dd>
-                    </div>
-                  </dl>
-                </div>
-              </article>
+                    <dl className="grid gap-5 sm:grid-cols-2 sm:gap-x-8">
+                      <div className="sm:col-span-2">
+                        <dt className="text-sm font-semibold text-gold-ink">What we found</dt>
+                        <dd className="mt-1 text-slate">
+                          The domain publishes a DMARC record with <code className="rounded-[6px] bg-sand px-1.5 py-0.5 font-mono text-[0.875em] text-ink">p=none</code>, so mail that fails authentication is still delivered.
+                        </dd>
+                      </div>
+                      <div className="sm:col-span-2">
+                        <dt className="text-sm font-semibold text-gold-ink">Why it matters to a buyer</dt>
+                        <dd className="mt-1 text-slate">
+                          Questionnaires commonly ask about email authentication, and outside-in scanners flag an unenforced policy. It also makes it easier for someone to send convincing invoices or login emails in your name.
+                        </dd>
+                      </div>
+                      <div className="sm:col-span-2">
+                        <dt className="text-sm font-semibold text-gold-ink">Recommended remediation</dt>
+                        <dd className="mt-1 text-slate">
+                          Confirm every service that sends mail as your domain passes SPF and DKIM, review DMARC reports, then move to <code className="rounded-[6px] bg-sand px-1.5 py-0.5 font-mono text-[0.875em] text-ink">p=quarantine</code> and later <code className="rounded-[6px] bg-sand px-1.5 py-0.5 font-mono text-[0.875em] text-ink">p=reject</code>.
+                        </dd>
+                      </div>
+                      <div>
+                        <dt className="text-sm font-semibold text-gold-ink">Estimated effort</dt>
+                        <dd className="mt-1 text-slate">1 to 2 hours of setup, then 2 to 4 weeks of monitoring before enforcing.</dd>
+                      </div>
+                      <div>
+                        <dt className="text-sm font-semibold text-gold-ink">Priority</dt>
+                        <dd className="mt-1 text-slate">Fix now: visible to buyers, meaningful impact, low effort.</dd>
+                      </div>
+                    </dl>
+                  </div>
+                  <footer className="flex flex-wrap justify-between gap-x-6 gap-y-1 border-t border-line px-6 py-4 text-sm text-slate md:px-9">
+                    <span>Prepared by Cygnus Ventures</span>
+                    <span>Up to three prioritised, verified findings per review</span>
+                  </footer>
+                </article>
+              </div>
 
               <div className="grid content-start gap-5">
                 <div className="card p-6 md:p-8">
@@ -382,7 +411,7 @@ export default function Home() {
                   <ol className="mt-4 grid gap-4">
                     {priorityFactors.map((f, i) => (
                       <li key={f.title} className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-3">
-                        <span className="mt-0.5 grid size-7 place-items-center rounded-ui-sm bg-tag font-mono text-sm text-gold-deep" aria-hidden="true">
+                        <span className="mt-0.5 grid size-7 place-items-center rounded-full bg-tag font-mono text-sm text-gold-deep" aria-hidden="true">
                           {i + 1}
                         </span>
                         <div>
@@ -394,9 +423,8 @@ export default function Home() {
                   </ol>
                 </div>
                 <div className="card p-6 md:p-8">
-                  <h3 className="type-h3">The example register</h3>
-                  <table className="mt-4 w-full text-left text-sm">
-                    <caption className="sr-only">Illustrative findings with priority and estimated effort</caption>
+                  <h3 id="register-title" className="type-h3">The example register</h3>
+                  <table aria-labelledby="register-title" className="mt-4 w-full text-left text-sm [overflow-wrap:anywhere]">
                     <thead>
                       <tr className="text-slate">
                         <th scope="col" className="pb-2 pr-3 font-medium">Finding</th>
@@ -410,7 +438,7 @@ export default function Home() {
                             <span className="font-semibold">{f.title}</span>
                             <span className="block text-slate">{f.effort}</span>
                           </td>
-                          <td className="whitespace-nowrap py-3 text-gold-deep">{f.priority}</td>
+                          <td className="py-3 text-gold-deep">{f.priority}</td>
                         </tr>
                       ))}
                     </tbody>
@@ -449,7 +477,7 @@ export default function Home() {
               <a href={BOOKING_URL} target="_blank" rel="noreferrer" className="btn btn-dark">
                 Book a consultation
               </a>
-              <Link href="/contact" className="inline-flex min-h-11 items-center font-semibold text-gold-ink underline decoration-1 underline-offset-4 hover:text-gold-deep">
+              <Link href="/contact" className="link-wash">
                 See all contact options
               </Link>
             </div>
@@ -480,9 +508,9 @@ export default function Home() {
           </div>
         </section>
 
-        {/* About */}
+        {/* About, with the founder statement (preview only until Zain approves it) */}
         <section id="about" aria-labelledby="about-title" className="border-t border-line py-section">
-          <div className="container-site grid items-center gap-10 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-16">
+          <div className="container-site grid items-center gap-10 lg:grid-cols-[minmax(0,6fr)_minmax(0,6fr)] lg:gap-16">
             <div>
               <h2 id="about-title" className="type-h2">
                 You work directly with the engineer
@@ -490,30 +518,65 @@ export default function Home() {
               <p className="type-lede mt-4 text-slate">
                 Cygnus Ventures SMC Pvt Ltd is a registered security services company led by Muhammad Zain, a security engineer with hands-on SOC and OSINT experience. We are based in Pakistan and work US and EU business hours.
               </p>
-            </div>
-            <div className="card p-6 md:p-8">
-              <div className="flex items-center gap-4">
-                <Image
-                  src="/founder-image.png"
-                  alt="Muhammad Zain, CEO & Director of Cygnus Ventures"
-                  width={72}
-                  height={72}
-                  className="size-18 shrink-0 rounded-full border border-line object-cover object-center"
-                />
-                <div>
-                  <h3 className="type-h3">Muhammad Zain</h3>
-                  <p className="text-sm text-gold-ink">CEO & Director, Cygnus Ventures</p>
-                  <p className="text-sm text-slate">Security engineer</p>
-                </div>
-              </div>
-              <div className="mt-6 border-t border-line pt-5">
-                <h4 className="text-sm font-semibold">Focus areas</h4>
-                <ul className="ticks mt-3 text-sm text-slate">
+              <div className="mt-8 border-t border-line pt-6">
+                <h3 className="text-sm font-semibold">Focus areas</h3>
+                <ul className="ticks mt-3 text-slate">
                   {focusAreas.map((item) => (
                     <li key={item}>{item}</li>
                   ))}
                 </ul>
               </div>
+            </div>
+
+            <div className="card card-lg card-dark on-dark p-6 md:p-9">
+              {SHOW_FOUNDER_STATEMENT ? (
+                <figure>
+                  <div className="gold-rule gold-rule-start w-28" aria-hidden="true">
+                    <span className="diamond" />
+                  </div>
+                  <blockquote className="pull-quote mt-5 text-ivory">
+                    <p>&ldquo;{FOUNDER_STATEMENT.quote}&rdquo;</p>
+                  </blockquote>
+                  <figcaption className="mt-7 flex items-center gap-4">
+                    <Image
+                      src="/founder-image.png"
+                      alt="Muhammad Zain"
+                      width={144}
+                      height={144}
+                      sizes="72px"
+                      className="size-18 shrink-0 rounded-full border border-line-dark-strong object-cover object-[50%_20%]"
+                    />
+                    <span className="grid">
+                      <span className="font-semibold">{FOUNDER_STATEMENT.name}</span>
+                      <span className="text-sm text-mist">{FOUNDER_STATEMENT.role}</span>
+                    </span>
+                  </figcaption>
+                </figure>
+              ) : (
+                <div className="flex flex-wrap items-center gap-x-7 gap-y-5">
+                  <Image
+                    src="/founder-image.png"
+                    alt="Muhammad Zain, CEO & Director of Cygnus Ventures"
+                    width={288}
+                    height={360}
+                    sizes="144px"
+                    className="aspect-[4/5] w-24 shrink-0 rounded-[18px] border border-line-dark object-cover object-top sm:w-36 sm:rounded-[22px]"
+                  />
+                  <div className="min-w-0 flex-1 basis-40">
+                    <div className="gold-rule gold-rule-start w-24" aria-hidden="true">
+                      <span className="diamond" />
+                    </div>
+                    <h3 className="mt-4 font-display text-[clamp(1.625rem,1.3rem+1vw,1.875rem)] font-medium leading-tight">Muhammad Zain</h3>
+                    <p className="mt-1 text-sm text-gold-pale">CEO & Director, Cygnus Ventures</p>
+                    <p className="text-sm text-mist">Security engineer</p>
+                  </div>
+                </div>
+              )}
+              {SHOW_FOUNDER_STATEMENT && !FOUNDER_STATEMENT_PUBLISHED && (
+                <p className="mt-6 rounded-ui-sm border border-line-dark-strong bg-obsidian-raised px-4 py-3 text-sm text-gold-pale">
+                  Preview only: the founder statement is waiting for Zain&apos;s approval. The live site leaves it out until PUBLISH_FOUNDER_STATEMENT is turned on.
+                </p>
+              )}
             </div>
           </div>
         </section>
@@ -524,13 +587,13 @@ export default function Home() {
             <div className="container-site">
               <div className="mb-8 flex flex-wrap items-end justify-between gap-4 md:mb-10">
                 <h2 id="insights-title" className="type-h2">
-                  From the blog
+                  Insights
                 </h2>
-                <Link href="/blog" className="inline-flex min-h-11 items-center font-semibold text-gold-ink underline decoration-1 underline-offset-4 hover:text-gold-deep">
-                  All posts
+                <Link href="/blog" className="link-wash">
+                  All insights
                 </Link>
               </div>
-              <Link href={`/blog/${latestPost.slug}`} className="card card-interactive grid max-w-3xl gap-3 p-6 md:p-10">
+              <Link href={`/blog/${latestPost.slug}`} className="card card-interactive group grid max-w-3xl gap-3 p-6 md:p-10">
                 <span className="flex flex-wrap gap-x-4 gap-y-1 text-sm text-slate">
                   <time dateTime={latestPost.date}>{formatDate(latestPost.date)}</time>
                   <span>{latestPost.readingMinutes} min read</span>
@@ -538,7 +601,7 @@ export default function Home() {
                 </span>
                 <span className="font-display text-[clamp(1.625rem,1.3rem+1.4vw,2.25rem)] font-semibold leading-tight">{latestPost.title}</span>
                 <span className="max-w-2xl text-slate">{latestPost.description}</span>
-                <span className="font-semibold text-gold-ink underline decoration-1 underline-offset-4">Read the article</span>
+                <span className="-mx-3 justify-self-start rounded-control px-3 py-2 font-semibold text-gold-ink transition-colors group-hover:bg-gold-wash group-hover:text-gold-deep">Read the article</span>
               </Link>
             </div>
           </section>
@@ -557,7 +620,7 @@ export default function Home() {
               {faqs.map((faq) => (
                 <details key={faq.q} className="group">
                   <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 px-6 py-5 font-semibold transition-colors hover:text-gold-ink [&::-webkit-details-marker]:hidden">
-                    {faq.q}
+                    <span className="min-w-0 [overflow-wrap:anywhere]">{faq.q}</span>
                     <span className="relative size-4 shrink-0" aria-hidden="true">
                       <span className="absolute left-0 top-1/2 h-0.5 w-4 -translate-y-1/2 bg-gold-ink" />
                       <span className="absolute left-1/2 top-0 h-4 w-0.5 -translate-x-1/2 bg-gold-ink transition-transform group-open:scale-y-0" />
@@ -583,7 +646,7 @@ export default function Home() {
                 </p>
                 <div className="mt-6 flex max-w-md items-center gap-4 text-sm text-mist">
                   <Image src="/founder-image.png" alt="" width={56} height={56} className="size-14 shrink-0 rounded-full object-cover" />
-                  <p>You work with Muhammad Zain, the security engineer who delivers the work.</p>
+                  <p className="min-w-0">You work with Muhammad Zain, the security engineer who delivers the work.</p>
                 </div>
               </div>
               <ul className="grid gap-6">
@@ -602,17 +665,15 @@ export default function Home() {
                   </a>
                 </li>
               </ul>
-              <p className="text-sm text-mist lg:col-span-2">
-                Or email{" "}
-                <a href={`mailto:${CONTACT_EMAIL}`} className="font-semibold text-ivory underline decoration-1 underline-offset-4 hover:text-gold-pale">
+              <div className="flex flex-wrap items-center gap-x-8 gap-y-1 border-t border-line-dark pt-5 text-sm lg:col-span-2">
+                <span className="text-mist">Prefer to write?</span>
+                <a href={`mailto:${CONTACT_EMAIL}`} className="link-wash">
                   {CONTACT_EMAIL}
                 </a>
-                {" "}or use the{" "}
-                <Link href="/contact" className="font-semibold text-ivory underline decoration-1 underline-offset-4 hover:text-gold-pale">
-                  enquiry form
+                <Link href="/contact" className="link-wash">
+                  Use the enquiry form
                 </Link>
-                .
-              </p>
+              </div>
             </div>
           </div>
         </section>

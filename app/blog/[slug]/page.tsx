@@ -66,8 +66,8 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
 
       <header className="on-dark bg-obsidian text-ivory">
         <div className="container-site max-w-4xl! pb-12 pt-8 md:pb-16 md:pt-12">
-          <Link href="/blog" className="inline-flex min-h-11 items-center text-sm font-semibold text-gold-pale underline-offset-4 hover:text-ivory hover:underline">
-            All articles
+          <Link href="/blog" className="link-wash text-sm">
+            All insights
           </Link>
           {post.draft && (
             <p className="mt-4 rounded-ui-sm border border-line-dark-strong bg-obsidian-raised px-4 py-3 text-sm text-gold-pale">

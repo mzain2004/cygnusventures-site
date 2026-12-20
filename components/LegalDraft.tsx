@@ -12,7 +12,7 @@ export default function LegalDraft({ title, updated, children }: { title: string
       <main id="main-content" className="flex-grow">
         <article className="container-site max-w-3xl! py-section">
           <p className="mb-8 rounded-ui-sm border border-line-strong bg-tag px-4 py-3 text-sm text-gold-deep">
-            Draft for legal review. This page appears on preview links only, returns 404 on the live site and is not legal advice. Sections marked "Proposed" are commercial proposals for discussion, not approved terms.
+            Draft for legal review. This page appears on preview links only, returns 404 on the live site and is not legal advice. Sections marked &ldquo;Proposed&rdquo; are commercial proposals for discussion, not approved terms.
           </p>
           <h1 className="type-display">{title}</h1>
           <p className="mt-4 text-sm text-slate">Last updated: {updated}</p>

@@ -3,6 +3,9 @@
    waive 54/67: tracked uppercase gold labels in the footer only, a letterhead brand element approved with direction B
    waive 58: the hero headline is the owner's one-liner, kept verbatim */
 @import "tailwindcss";
+/* Design notes and prototypes are not part of the site: keep Tailwind from generating classes from their prose */
+@source not "../design";
+@source not "../DESIGN.md";
 
 @theme static {
   /* Palette, sampled from the letterhead (agency/uploads/Cygnus-Ventures-Letterhead.pdf) */
@@ -25,10 +28,15 @@
   --color-line-dark: #2E2A22;
   --color-line-dark-strong: #5A4E36;
   --color-dimline: #383223;
+  --color-error: #9A2E1F;          /* form errors, 7.4:1 on paper */
+  /* Link hover washes (Stage 5): a light gold pill behind the link instead of an underline */
+  --color-gold-wash: #F0E3C6;      /* on ivory, paper and sand; gold-deep text on it is 6.8:1 */
+  --color-gold-wash-dark: #2C261A; /* on obsidian; gold-pale text on it is 8.7:1 */
+  --color-chip-line: #9A7B45;      /* outline of an in-sentence link pill, 3.9:1 on paper and 3.6:1 on ivory */
 
-  /* Radius scale (revised 20 Dec 2026: softer, about 45% of control height) */
+  /* Radius scale (revised 20 Dec 2026, Stage 5: buttons are full pills) */
   --radius-ui-sm: 10px;   /* tags, chips, small interface elements (about 40% of 28px) */
-  --radius-control: 20px; /* buttons, 44px tall (45%) */
+  --radius-control: 9999px; /* buttons and link pills: 50% of their height */
   --radius-input: 20px;   /* inputs and selects, 48px tall (42%) */
   --radius-menu: 20px;    /* icon containers, dropdown menus */
   --radius-card: 28px;    /* blog, info and FAQ cards */
@@ -46,6 +54,8 @@
   --shadow-card: 0 1px 2px rgb(11 11 11 / 0.04);
   --shadow-card-hover: 0 14px 30px -18px rgb(11 11 11 / 0.25);
   --shadow-menu: 0 18px 40px -16px rgb(0 0 0 / 0.45);
+  /* The sample report: a sheet of letterhead paper resting on the page */
+  --shadow-sheet: 0 1px 2px rgb(11 11 11 / 0.05), 0 24px 48px -28px rgb(11 11 11 / 0.32);
 
   --ease-out-soft: cubic-bezier(0.2, 0, 0, 1);
 }
@@ -79,15 +89,19 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  /* Long tokens (email addresses, environment variable names) wrap instead of widening the page */
+  overflow-wrap: break-word;
 }
+/* Headings break a word only when it cannot fit its line, as with 200% text on a phone */
+h1, h2, h3, h4 { overflow-wrap: anywhere; }
 
 /* One visible focus ring for every interactive element; lighter on obsidian */
 :focus-visible {
   outline: 2px solid var(--focus);
   outline-offset: 3px;
 }
-/* Plain links get a small rounded ring; buttons, cards and fields keep their own curve */
-:where(a, summary, button):not(.btn, .card, .field):focus-visible {
+/* Plain links get a small rounded ring; buttons, link pills, cards and fields keep their own curve */
+:where(a, summary, button):not(.btn, .card, .field, .link-wash, .link-chip):focus-visible {
   border-radius: var(--radius-ui-sm);
 }
 .on-dark {
@@ -95,6 +109,10 @@ body {
 }
 
 @layer components {
+  /* A grid with no column utility gets one column that may shrink below its widest word, so a long
+     token wraps instead of stretching the track past the screen. Any grid-cols-* utility overrides this. */
+  .grid { grid-template-columns: minmax(0, 1fr); }
+
   .container-site {
     width: 100%;
     max-width: var(--container-site);
@@ -110,7 +128,7 @@ body {
     line-height: 1.04;
     letter-spacing: -0.01em;
     text-wrap: balance;
-    overflow-wrap: break-word;
+    overflow-wrap: anywhere;
     min-width: 0;
   }
   .type-h2 {
@@ -120,7 +138,7 @@ body {
     line-height: 1.1;
     letter-spacing: -0.01em;
     text-wrap: balance;
-    overflow-wrap: break-word;
+    overflow-wrap: anywhere;
   }
   .type-h3 {
     font-weight: 600;
@@ -148,13 +166,13 @@ body {
     color: var(--color-gold);
   }
 
-  /* Buttons: 44px tall, 20px radius (about 45% of height), colour change only on hover */
+  /* Buttons: 44px tall, full pill (radius 50% of height, also when a long label wraps), colour change only on hover */
   .btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     min-height: 2.75rem;
-    padding-inline: 1.25rem;
+    padding-inline: 1.375rem;
     border-radius: var(--radius-control);
     border: 1px solid transparent;
     font-weight: 600;
@@ -164,6 +182,9 @@ body {
     white-space: normal;
     text-wrap: balance;
     padding-block: 0.5rem;
+    /* With very large text on a narrow screen a long word wraps inside the pill instead of overflowing */
+    max-width: 100%;
+    overflow-wrap: anywhere;
     text-decoration: none;
     cursor: pointer;
     transition: background-color 160ms var(--ease-out-soft), border-color 160ms var(--ease-out-soft), color 160ms var(--ease-out-soft);
@@ -179,9 +200,9 @@ body {
   .btn-outline-dark { background: transparent; color: var(--color-ivory); border-color: var(--color-line-dark-strong); }
   .btn-outline-dark:hover { border-color: var(--color-gold-light); color: var(--color-gold-pale); }
   .btn-compact { padding-inline: 1.125rem; font-size: 0.875rem; }
-  /* Header CTA: corner radius is 50% of its height, as specified */
-  .btn-round { border-radius: 9999px; }
-  .btn-lg { min-height: 3rem; padding-inline: clamp(1.125rem, 0.8rem + 1vw, 1.5rem); border-radius: 22px; }
+  /* Kept for the header CTA; every button is now a pill */
+  .btn-round { border-radius: var(--radius-control); }
+  .btn-lg { min-height: 3rem; padding-inline: clamp(1.25rem, 0.9rem + 1vw, 1.75rem); }
   .btn:disabled { opacity: 0.7; cursor: progress; }
   .btn[aria-disabled="true"] { background: #E7E0D2; color: #7D776C; border-color: transparent; cursor: not-allowed; }
 
@@ -195,9 +216,48 @@ body {
     color: var(--color-gold-deep);
     font-size: 0.8125rem;
     font-weight: 500;
-    white-space: nowrap;
+    padding-block: 0.25rem;
+    /* Wraps only when enlarged text leaves no room on the line */
+    overflow-wrap: anywhere;
   }
   .tag-dark { background: #2A251B; color: var(--color-gold-pale); }
+
+  /* Links: no underline. A light gold pill appears behind the link on hover (Stage 5).
+     The negative margin keeps the text aligned with its column while the pill extends past it. */
+  .link-wash {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    margin-inline: -0.75rem;
+    padding-inline: 0.75rem;
+    border-radius: var(--radius-control);
+    font-weight: 600;
+    color: var(--color-gold-ink);
+    text-decoration: none;
+    overflow-wrap: anywhere;
+    transition: background-color 160ms var(--ease-out-soft), color 160ms var(--ease-out-soft);
+  }
+  .link-wash:hover { background: var(--color-gold-wash); color: var(--color-gold-deep); }
+  .on-dark .link-wash { color: var(--color-ivory); }
+  .on-dark .link-wash:hover { background: var(--color-gold-wash-dark); color: var(--color-gold-pale); }
+  .link-wash-quiet { font-weight: 400; }
+
+  /* A link that sits inside a sentence. Without an underline it needs a cue that does not rely on
+     colour alone (WCAG 1.4.1), so it is drawn as a small outlined pill that fills with gold on hover. */
+  .link-chip {
+    display: inline-block;
+    padding: 0.0625rem 0.625rem;
+    border: 1px solid var(--color-chip-line);
+    border-radius: var(--radius-control);
+    font-weight: 600;
+    color: var(--color-gold-ink);
+    text-decoration: none;
+    overflow-wrap: anywhere;
+    transition: background-color 160ms var(--ease-out-soft), border-color 160ms var(--ease-out-soft), color 160ms var(--ease-out-soft);
+  }
+  .link-chip:hover { background: var(--color-gold-wash); border-color: var(--color-gold-deep); color: var(--color-gold-deep); }
+  .on-dark .link-chip { color: var(--color-ivory); border-color: var(--color-gold); }
+  .on-dark .link-chip:hover { background: var(--color-gold-wash-dark); border-color: var(--color-gold); color: var(--color-gold-pale); }
 
   .card {
     border-radius: var(--radius-card);
@@ -217,7 +277,7 @@ body {
   }
 
   /* Tick list */
-  .ticks { display: grid; gap: 0.5rem; }
+  .ticks { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.5rem; }
   .ticks li { position: relative; padding-left: 1.5rem; }
   .ticks li::before {
     content: "";
@@ -239,6 +299,46 @@ body {
     background: var(--color-gold);
     transform: rotate(45deg);
     flex-shrink: 0;
+  }
+
+  /* The letterhead rule: hairline, gold diamond, hairline. Markup: <div class="gold-rule"><span class="diamond"></span></div> */
+  .gold-rule { display: flex; align-items: center; gap: 0.75rem; }
+  .gold-rule::before,
+  .gold-rule::after { content: ""; height: 1px; flex: 1; background: var(--color-line-strong); }
+  .gold-rule-start::before { display: none; }
+  .on-dark .gold-rule::before,
+  .on-dark .gold-rule::after { background: var(--color-line-dark-strong); }
+
+  /* Editorial pull quote: the display face in italic, 24px and up only */
+  .pull-quote {
+    font-family: var(--font-cormorant), Georgia, serif;
+    font-style: italic;
+    font-weight: 500;
+    font-size: clamp(1.5rem, 1.25rem + 1vw, 2rem);
+    line-height: 1.3;
+    letter-spacing: -0.005em;
+    text-wrap: pretty;
+    overflow-wrap: anywhere;
+  }
+
+  /* The sample report: a sheet of letterhead paper with a second sheet peeking out beneath it.
+     The second sheet sits inside the first one's width, so nothing extends past the column. */
+  .report-stack { position: relative; isolation: isolate; margin-bottom: 0.875rem; }
+  .report-stack::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 1rem 1.25rem -0.875rem;
+    border-radius: var(--radius-card-lg);
+    background: var(--color-paper);
+    border: 1px solid var(--color-line);
+  }
+  .report-sheet {
+    position: relative;
+    border-radius: var(--radius-card-lg);
+    background: var(--color-paper);
+    border: 1px solid var(--color-line);
+    box-shadow: var(--shadow-sheet);
   }
 
   /* The Cygnus constellation from the letterhead: fine gold lines and star points, no rings */
@@ -263,6 +363,8 @@ body {
   .field::placeholder { color: #6E6A62; }
   .field:hover { border-color: var(--color-gold); }
   .field:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-color: var(--color-gold-ink); }
+  /* A field with an error shows it in the outline as well as in the message below it */
+  .field[aria-invalid="true"] { border-color: var(--color-error); box-shadow: inset 0 0 0 1px var(--color-error); }
   textarea.field { min-height: 8.5rem; resize: vertical; }
   select.field { appearance: none; padding-right: 2.75rem; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%237A5F32' stroke-width='1.75' stroke-linecap='round'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 1.125rem center; }
   .field-label { display: block; margin-bottom: 0.5rem; font-weight: 600; font-size: 0.9375rem; }

@@ -5,12 +5,11 @@ import { LogoMark } from "@/components/Brand";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 
+// Services and About are homepage sections; Insights (the blog) and Contact are pages. All four exist in production.
 const NAV_LINKS = [
   { href: "/#services", label: "Services" },
-  { href: "/#sample", label: "Sample findings" },
-  { href: "/#how-it-works", label: "Process" },
+  { href: "/blog", label: "Insights" },
   { href: "/#about", label: "About" },
-  { href: "/blog", label: "Blog" },
   { href: "/contact", label: "Contact" },
 ];
 
@@ -74,13 +73,13 @@ export default function SiteHeader() {
           <span className="wordmark hidden @min-[30rem]:inline">CYGNUS VENTURES</span>
         </Link>
 
-        <ul className="hidden items-center gap-1 text-[0.9375rem] @min-[64rem]:flex">
+        <ul className="hidden items-center gap-0.5 text-[0.9375rem] @min-[52rem]:flex">
           {NAV_LINKS.map((link) => (
             <li key={link.href}>
               <Link
                 href={link.href}
                 aria-current={isCurrent(link.href) ? "page" : undefined}
-                className="inline-flex min-h-11 items-center rounded-ui-sm px-3 text-mist transition-colors duration-150 hover:text-ivory aria-[current=page]:text-gold-pale"
+                className="inline-flex min-h-11 items-center rounded-control px-4 text-mist transition-colors duration-150 hover:bg-gold-wash-dark hover:text-gold-pale aria-[current=page]:text-gold-pale"
               >
                 {link.label}
               </Link>
@@ -89,12 +88,12 @@ export default function SiteHeader() {
         </ul>
 
         <div className="flex items-center gap-2">
-          {/* Hidden only when very large text leaves no room (the menu's Contact link goes to the same page). */}
-          <Link href="/contact" className="btn btn-gold btn-compact btn-round hidden @min-[15rem]:inline-flex">
+          {/* Visible at every width at normal text sizes. Moves into the menu (its Contact link goes to the same page) only when enlarged text would otherwise wrap the sticky header onto two lines. */}
+          <Link href="/contact" className="btn btn-gold btn-compact btn-round hidden @min-[16.5rem]:inline-flex">
             Get Started
           </Link>
 
-          <details ref={menuRef} className="group relative @min-[64rem]:hidden">
+          <details ref={menuRef} className="group relative @min-[52rem]:hidden">
             <summary
               className="flex size-11 cursor-pointer list-none items-center justify-center rounded-menu border border-line-dark-strong text-ivory [&::-webkit-details-marker]:hidden"
               aria-label="Menu"
@@ -113,7 +112,7 @@ export default function SiteHeader() {
                     href={link.href}
                     onClick={closeMenu}
                     aria-current={isCurrent(link.href) ? "page" : undefined}
-                    className="flex min-h-11 items-center rounded-control px-3 text-base transition-colors hover:bg-tag hover:text-gold-deep aria-[current=page]:text-gold-ink"
+                    className="flex min-h-11 items-center rounded-control px-4 text-base transition-colors hover:bg-gold-wash hover:text-gold-deep aria-[current=page]:text-gold-ink"
                   >
                     {link.label}
                   </Link>

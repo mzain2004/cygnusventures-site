@@ -4,7 +4,7 @@ import { formatDate, getAllPosts } from "@/lib/blog";
 import { BLOG_DESCRIPTION, BLOG_TITLE } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Blog",
+  title: "Insights",
   description: BLOG_DESCRIPTION,
   alternates: {
     canonical: "/blog",
@@ -40,7 +40,7 @@ export default function BlogIndex() {
             <ul className="grid grid-cols-[minmax(0,1fr)] gap-5 md:grid-cols-2">
               {posts.map((post, i) => (
                 <li key={post.slug} className={i === 0 ? "md:col-span-2" : undefined}>
-                  <Link href={`/blog/${post.slug}`} className="card card-interactive grid h-full content-start gap-3 p-6 md:p-10">
+                  <Link href={`/blog/${post.slug}`} className="card card-interactive group grid h-full content-start gap-3 p-6 md:p-10">
                     <span className="flex flex-wrap gap-x-4 gap-y-1 text-sm text-slate">
                       <time dateTime={post.date}>{formatDate(post.date)}</time>
                       <span>{post.readingMinutes} min read</span>
@@ -59,19 +59,18 @@ export default function BlogIndex() {
                         ))}
                       </span>
                     )}
-                    <span className="mt-2 font-semibold text-gold-ink underline decoration-1 underline-offset-4">Read the article</span>
+                    <span className="-mx-3 mt-1 justify-self-start rounded-control px-3 py-2 font-semibold text-gold-ink transition-colors group-hover:bg-gold-wash group-hover:text-gold-deep">Read the article</span>
                   </Link>
                 </li>
               ))}
             </ul>
           )}
 
-          <p className="mt-10 text-sm text-slate">
-            Subscribe with the{" "}
-            <a href="/blog/rss.xml" className="inline-flex min-h-11 items-center font-semibold text-gold-ink underline decoration-1 underline-offset-4 hover:text-gold-deep">
+          <p className="mt-10 flex flex-wrap items-center gap-x-4 text-sm text-slate">
+            <span>Follow new articles:</span>
+            <a href="/blog/rss.xml" className="link-wash">
               RSS feed
             </a>
-            .
           </p>
         </div>
       </section>

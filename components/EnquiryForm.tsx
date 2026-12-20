@@ -80,7 +80,7 @@ export default function EnquiryForm() {
         </p>
         <p className="text-slate">
           Want to talk sooner?{" "}
-          <a href={BOOKING_URL} target="_blank" rel="noreferrer" className="font-semibold text-gold-ink underline decoration-1 underline-offset-4 hover:text-gold-deep">
+          <a href={BOOKING_URL} target="_blank" rel="noreferrer" className="link-chip">
             Book a consultation
           </a>
           .
@@ -96,7 +96,7 @@ export default function EnquiryForm() {
   });
   const err = (name: keyof FieldErrors) =>
     errors[name] ? (
-      <p id={`f-${name}-error`} className="mt-1.5 text-sm font-medium text-[#9A2E1F]">
+      <p id={`f-${name}-error`} className="mt-1.5 text-sm font-medium text-error">
         {errors[name]}
       </p>
     ) : null;
@@ -189,7 +189,7 @@ export default function EnquiryForm() {
         </button>
         <p className="text-sm text-slate">
           We use your details only to reply. Prefer email? Write to{" "}
-          <a href={`mailto:${CONTACT_EMAIL}`} className="font-semibold text-gold-ink underline decoration-1 underline-offset-4 hover:text-gold-deep">
+          <a href={`mailto:${CONTACT_EMAIL}`} className="link-chip">
             {CONTACT_EMAIL}
           </a>
           .
