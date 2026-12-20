@@ -27,6 +27,20 @@ export const IS_PREVIEW = process.env.VERCEL_ENV === "preview" || process.env.SH
 export const PRICES_PUBLISHED = process.env.PUBLISH_PRICES === "1";
 export const SHOW_PRICES = IS_PREVIEW || PRICES_PUBLISHED;
 
+/**
+ * The founder statement awaits Zain's personal approval. Like the prices, it shows on preview links,
+ * and on production only once PUBLISH_FOUNDER_STATEMENT=1 is set in Vercel (Production) and the site is rebuilt.
+ * It is the founder's own statement, never presented as a client testimonial.
+ */
+export const FOUNDER_STATEMENT_PUBLISHED = process.env.PUBLISH_FOUNDER_STATEMENT === "1";
+export const SHOW_FOUNDER_STATEMENT = IS_PREVIEW || FOUNDER_STATEMENT_PUBLISHED;
+export const FOUNDER_STATEMENT = {
+  quote:
+    "Security should support business growth, not stand in its way. Our approach is simple: identify what matters, fix it, and prove it.",
+  name: "Muhammad Zain",
+  role: "Founder & CEO, Cygnus Ventures",
+};
+
 function mailto(subject: string, body: string) {
   return `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }

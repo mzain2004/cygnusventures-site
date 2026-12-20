@@ -5,6 +5,8 @@ import { Cormorant_Garamond, Geist_Mono, Inter, Montserrat } from "next/font/goo
 export const cormorant = Cormorant_Garamond({
   subsets: ["latin"],
   weight: ["500", "600"],
+  // Italic is used only for the founder statement pull quote (Stage 5).
+  style: ["normal", "italic"],
   variable: "--font-cormorant",
   display: "swap",
 });

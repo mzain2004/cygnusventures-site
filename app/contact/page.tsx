@@ -74,9 +74,9 @@ export default function ContactPage() {
                   </div>
                 ))}
               </dl>
-              <p className="mt-8 text-sm text-slate">
-                Or email{" "}
-                <a href={`mailto:${CONTACT_EMAIL}`} className="font-semibold text-gold-ink underline decoration-1 underline-offset-4 hover:text-gold-deep">
+              <p className="mt-8 flex flex-wrap items-center gap-x-4 text-sm text-slate">
+                <span>Prefer email?</span>
+                <a href={`mailto:${CONTACT_EMAIL}`} className="link-wash">
                   {CONTACT_EMAIL}
                 </a>
               </p>

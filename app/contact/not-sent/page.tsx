@@ -19,7 +19,7 @@ export default async function NotSent({ searchParams }: { searchParams: Promise<
     <ContactResult title="Your enquiry was not sent">
       <p>{REASONS[reason] ?? "Something went wrong."} Nothing was delivered.</p>
       <p>
-        You can <Link href="/contact" className="font-semibold text-gold-ink underline underline-offset-4">try the form again</Link>, email us, or book a consultation directly.
+        You can <Link href="/contact" className="link-chip">try the form again</Link>, email us, or book a consultation directly.
       </p>
     </ContactResult>
   );
