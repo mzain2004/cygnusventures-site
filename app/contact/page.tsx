@@ -76,7 +76,7 @@ export default function ContactPage() {
               </dl>
               <p className="mt-8 text-sm text-slate">
                 Or email{" "}
-                <a href={`mailto:${CONTACT_EMAIL}`} className="font-semibold text-gold-ink underline decoration-1 underline-offset-4 hover:text-gold-deep">
+                <a href={`mailto:${CONTACT_EMAIL}`} className="font-semibold text-gold-ink underline-offset-4 hover:underline hover:text-gold-deep">
                   {CONTACT_EMAIL}
                 </a>
               </p>

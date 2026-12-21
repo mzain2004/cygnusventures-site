@@ -80,7 +80,7 @@ export default function EnquiryForm() {
         </p>
         <p className="text-slate">
           Want to talk sooner?{" "}
-          <a href={BOOKING_URL} target="_blank" rel="noreferrer" className="font-semibold text-gold-ink underline decoration-1 underline-offset-4 hover:text-gold-deep">
+          <a href={BOOKING_URL} target="_blank" rel="noreferrer" className="font-semibold text-gold-ink underline-offset-4 hover:underline hover:text-gold-deep">
             Book a consultation
           </a>
           .
@@ -113,7 +113,7 @@ export default function EnquiryForm() {
               <ul className="mt-1 list-disc pl-5">
                 {errorList.map(([name, msg]) => (
                   <li key={name}>
-                    <a href={`#f-${name}`} className="inline-flex min-h-6 items-center underline underline-offset-2">
+                    <a href={`#f-${name}`} className="inline-flex min-h-6 items-center underline-offset-2 hover:underline">
                       {msg}
                     </a>
                   </li>
@@ -189,7 +189,7 @@ export default function EnquiryForm() {
         </button>
         <p className="text-sm text-slate">
           We use your details only to reply. Prefer email? Write to{" "}
-          <a href={`mailto:${CONTACT_EMAIL}`} className="font-semibold text-gold-ink underline decoration-1 underline-offset-4 hover:text-gold-deep">
+          <a href={`mailto:${CONTACT_EMAIL}`} className="font-semibold text-gold-ink underline-offset-4 hover:underline hover:text-gold-deep">
             {CONTACT_EMAIL}
           </a>
           .

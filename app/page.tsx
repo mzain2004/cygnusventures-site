@@ -160,7 +160,7 @@ function SideService({ s }: { s: Service }) {
             {s.cta.label}
           </a>
           {s.secondary && (
-            <a href={s.secondary.href} className="inline-flex min-h-11 items-center text-sm font-semibold text-gold-ink underline decoration-1 underline-offset-4 hover:text-gold-deep">
+            <a href={s.secondary.href} className="inline-flex min-h-11 items-center text-sm font-semibold text-gold-ink underline-offset-4 hover:underline hover:text-gold-deep">
               {s.secondary.label}
             </a>
           )}
@@ -279,7 +279,7 @@ export default function Home() {
                     {sprint.cta.label}
                   </a>
                   {sprint.secondary && (
-                    <a href={sprint.secondary.href} className="inline-flex min-h-11 items-center text-sm font-semibold text-gold-pale underline decoration-1 underline-offset-4 hover:text-ivory">
+                    <a href={sprint.secondary.href} className="inline-flex min-h-11 items-center text-sm font-semibold text-gold-pale underline-offset-4 hover:underline hover:text-ivory">
                       {sprint.secondary.label}
                     </a>
                   )}
@@ -449,7 +449,7 @@ export default function Home() {
               <a href={BOOKING_URL} target="_blank" rel="noreferrer" className="btn btn-dark">
                 Book a consultation
               </a>
-              <Link href="/contact" className="inline-flex min-h-11 items-center font-semibold text-gold-ink underline decoration-1 underline-offset-4 hover:text-gold-deep">
+              <Link href="/contact" className="inline-flex min-h-11 items-center font-semibold text-gold-ink underline-offset-4 hover:underline hover:text-gold-deep">
                 See all contact options
               </Link>
             </div>
@@ -526,7 +526,7 @@ export default function Home() {
                 <h2 id="insights-title" className="type-h2">
                   From the blog
                 </h2>
-                <Link href="/blog" className="inline-flex min-h-11 items-center font-semibold text-gold-ink underline decoration-1 underline-offset-4 hover:text-gold-deep">
+                <Link href="/blog" className="inline-flex min-h-11 items-center font-semibold text-gold-ink underline-offset-4 hover:underline hover:text-gold-deep">
                   All posts
                 </Link>
               </div>
@@ -538,7 +538,7 @@ export default function Home() {
                 </span>
                 <span className="font-display text-[clamp(1.625rem,1.3rem+1.4vw,2.25rem)] font-semibold leading-tight">{latestPost.title}</span>
                 <span className="max-w-2xl text-slate">{latestPost.description}</span>
-                <span className="font-semibold text-gold-ink underline decoration-1 underline-offset-4">Read the article</span>
+                <span className="font-semibold text-gold-ink">Read the article</span>
               </Link>
             </div>
           </section>
@@ -604,11 +604,11 @@ export default function Home() {
               </ul>
               <p className="text-sm text-mist lg:col-span-2">
                 Or email{" "}
-                <a href={`mailto:${CONTACT_EMAIL}`} className="font-semibold text-ivory underline decoration-1 underline-offset-4 hover:text-gold-pale">
+                <a href={`mailto:${CONTACT_EMAIL}`} className="font-semibold text-ivory underline-offset-4 hover:underline hover:text-gold-pale">
                   {CONTACT_EMAIL}
                 </a>
                 {" "}or use the{" "}
-                <Link href="/contact" className="font-semibold text-ivory underline decoration-1 underline-offset-4 hover:text-gold-pale">
+                <Link href="/contact" className="font-semibold text-ivory underline-offset-4 hover:underline hover:text-gold-pale">
                   enquiry form
                 </Link>
                 .

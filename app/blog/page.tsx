@@ -59,7 +59,7 @@ export default function BlogIndex() {
                         ))}
                       </span>
                     )}
-                    <span className="mt-2 font-semibold text-gold-ink underline decoration-1 underline-offset-4">Read the article</span>
+                    <span className="mt-2 font-semibold text-gold-ink">Read the article</span>
                   </Link>
                 </li>
               ))}
@@ -68,7 +68,7 @@ export default function BlogIndex() {
 
           <p className="mt-10 text-sm text-slate">
             Subscribe with the{" "}
-            <a href="/blog/rss.xml" className="inline-flex min-h-11 items-center font-semibold text-gold-ink underline decoration-1 underline-offset-4 hover:text-gold-deep">
+            <a href="/blog/rss.xml" className="inline-flex min-h-11 items-center font-semibold text-gold-ink underline-offset-4 hover:underline hover:text-gold-deep">
               RSS feed
             </a>
             .

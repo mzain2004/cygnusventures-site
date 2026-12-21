@@ -308,10 +308,11 @@ body {
 .post-content a {
   overflow-wrap: anywhere;
   color: var(--color-gold-ink);
-  text-decoration: underline;
+  font-weight: 600;
+  text-decoration: none;
   text-underline-offset: 3px;
 }
-.post-content a:hover { color: var(--color-gold-deep); }
+.post-content a:hover { color: var(--color-gold-deep); text-decoration: underline; }
 .post-content strong { color: var(--color-ink); font-weight: 700; }
 .post-content ul, .post-content ol { padding-left: 1.4em; }
 .post-content ul { list-style: disc; }
