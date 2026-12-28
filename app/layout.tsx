@@ -1,19 +1,10 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
-import { BLOG_TITLE, BOOKING_URL, CONTACT_EMAIL, LINKEDIN_URL, SITE_DESCRIPTION, SITE_TAGLINE, SITE_URL } from "@/lib/site";
+import { BLOG_TITLE, BOOKING_URL, CONTACT_EMAIL, LINKEDIN_URL, SHOW_PRICES, SITE_DESCRIPTION, SITE_TAGLINE, SITE_URL } from "@/lib/site";
 import { faqs } from "@/lib/faqs";
+import { cormorant, geistMono, inter, montserrat } from "@/lib/fonts";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -77,14 +68,14 @@ const structuredData = {
         "Email authentication (SPF, DKIM, DMARC)",
         "External attack surface",
       ],
-      potentialAction: { "@type": "ReserveAction", target: BOOKING_URL, name: "Book a 30-minute call" },
+      potentialAction: { "@type": "ReserveAction", target: BOOKING_URL, name: "Book a consultation" },
       hasOfferCatalog: {
         "@type": "OfferCatalog",
         name: "Security readiness services",
         itemListElement: [
-          { "@type": "Offer", price: "0", priceCurrency: "USD", itemOffered: { "@type": "Service", name: "Free mini-audit", description: "Passive, outside-in check of your domain with 3 findings in writing." } },
-          { "@type": "Offer", itemOffered: { "@type": "Service", name: "Security Readiness Sprint", description: "Fixed-price 2-week engagement: fix external issues, write a security page and short policy pack, pre-fill a standard security questionnaire." } },
-          { "@type": "Offer", itemOffered: { "@type": "Service", name: "Ongoing security support", description: "Monthly external check, questionnaire help and a quarterly report." } },
+          { "@type": "Offer", price: "0", priceCurrency: "USD", itemOffered: { "@type": "Service", name: "Complimentary External Security Review", description: "Passive, outside-in review of public information about your domain, with up to three prioritised, verified findings in writing." } },
+          { "@type": "Offer", ...(SHOW_PRICES ? { price: "2500", priceCurrency: "USD" } : {}), itemOffered: { "@type": "Service", name: "Security Readiness Sprint", description: "Fixed-fee two-week engagement: remediate external issues, write a public security page and policy pack, and complete a standard security questionnaire." } },
+          { "@type": "Offer", ...(SHOW_PRICES ? { price: "600", priceCurrency: "USD", unitText: "MONTH" } : {}), itemOffered: { "@type": "Service", name: "Continuous Security Advisory", description: "Monthly external check, help with each new security questionnaire and a quarterly report." } },
         ],
       },
     },
@@ -103,9 +94,20 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${cormorant.variable} ${inter.variable} ${montserrat.variable} ${geistMono.variable} h-full antialiased`}
+      suppressHydrationWarning
     >
-      <body className="min-h-full bg-[#FBFAF7] text-[#201827] flex flex-col">
+      <head>
+        {/* Marks the page as script-capable so scroll reveals only hide content when JS can show it again. */}
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
+      </head>
+      <body className="min-h-full bg-ivory text-ink font-sans flex flex-col">
+        <a
+          href="#main-content"
+          className="sr-only rounded-control focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:bg-paper focus:px-4 focus:py-3 focus:font-semibold focus:text-ink"
+        >
+          Skip to main content
+        </a>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }}
