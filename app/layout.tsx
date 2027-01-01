@@ -34,11 +34,6 @@ export const metadata: Metadata = {
   alternates: {
     types: { "application/rss+xml": [{ url: "/blog/rss.xml", title: BLOG_TITLE }] },
   },
-  icons: {
-    icon: "/favicon.ico",
-    shortcut: "/favicon.ico",
-    apple: "/apple-icon.png",
-  },
   verification: {
     other: { "business-profile-verification": "aN8Vh6ExnzR1njQuOLzCQCI08oaVP6LZ40-Q9h9ehuY" },
   },

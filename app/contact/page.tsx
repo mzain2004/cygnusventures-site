@@ -5,31 +5,31 @@ import EnquiryForm from "@/components/EnquiryForm";
 import { BOOKING_URL, CONTACT_EMAIL, REVIEW_MAILTO } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Get started",
+  title: "Contact",
   description:
-    "Request a Complimentary External Security Review, book a consultation about the Security Readiness Sprint or Continuous Security Advisory, or send an enquiry.",
+    "Contact Cygnus Ventures: request a free external security review, book a 30-minute consultation or send us an enquiry.",
   alternates: { canonical: "/contact" },
 };
 
 const paths = [
   {
     title: "Request a free review",
-    body: "Send your domain. We run passive checks of public information and reply in writing with up to three prioritised, verified findings, typically within a few working days. No access and no call required.",
+    body: "Send us your domain. We check public information only and reply in writing with up to three verified findings. No access or call needed.",
     cta: { label: "Request a free review", href: REVIEW_MAILTO, external: false },
     style: "btn-outline",
   },
   {
     title: "Book a consultation",
-    body: "Thirty minutes about your deal, deadline and what the buyer has asked for. We recommend an engagement and follow up with a written scope and fixed fee.",
+    body: "A 30-minute call about your deal and deadline. Afterwards you get a written scope and a fixed fee.",
     cta: { label: "Book a consultation", href: BOOKING_URL, external: true },
     style: "btn-gold",
   },
 ];
 
 const expectations = [
-  { title: "Availability", body: "Available during US and EU business hours." },
-  { title: "Scope", body: "Scope, fees and deliverables are confirmed in writing before any work begins." },
-  { title: "Confidentiality", body: "Client information is handled confidentially, subject to contractual and legal obligations. A mutual NDA is available on request." },
+  { title: "Availability", body: "US and EU business hours." },
+  { title: "Scope", body: "Scope and fees agreed in writing before work starts." },
+  { title: "Confidentiality", body: "Your information stays confidential. Mutual NDA on request." },
 ];
 
 export default function ContactPage() {
@@ -39,9 +39,9 @@ export default function ContactPage() {
       <main id="main-content" className="flex-grow">
         <section aria-labelledby="contact-page-title" className="on-dark bg-obsidian text-ivory">
           <div className="container-site pb-14 pt-10 md:pb-20 md:pt-16">
-            <h1 id="contact-page-title" className="type-display max-w-3xl">Get started</h1>
+            <h1 id="contact-page-title" className="type-display max-w-3xl">Contact us</h1>
             <p className="type-lede mt-5 text-mist">
-              Choose the route that fits where you are. If you already know you need the Sprint or ongoing advisory, go straight to a consultation.
+              Pick the route that suits you: a free review, a short call, or a message.
             </p>
             <div className="mt-10 grid grid-cols-[minmax(0,1fr)] gap-5 md:grid-cols-2">
               {paths.map((p) => (
@@ -65,7 +65,7 @@ export default function ContactPage() {
           <div className="container-site grid gap-10 lg:grid-cols-[minmax(0,4fr)_minmax(0,7fr)] lg:gap-16">
             <div>
               <h2 id="enquiry-title" className="type-h2">Send an enquiry</h2>
-              <p className="type-lede mt-4 text-slate">Prefer to write? Tell us a little about your situation and we will suggest the right next step.</p>
+              <p className="type-lede mt-4 text-slate">Tell us about your situation and we will suggest the next step.</p>
               <dl className="mt-8 grid gap-5">
                 {expectations.map((e) => (
                   <div key={e.title} className="border-l-2 border-gold pl-4">

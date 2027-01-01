@@ -6,10 +6,26 @@ import { BOOKING_URL, CONTACT_EMAIL } from "@/lib/site";
 
 type Status = "idle" | "submitting" | "sent" | "error";
 
+/** Builds a mailto link carrying the visitor's answers, used when the form cannot send. */
+function fallbackMailto(raw: Record<string, string>) {
+  const lines = [
+    `Name: ${raw.name ?? ""}`,
+    `Work email: ${raw.email ?? ""}`,
+    `Company: ${raw.company ?? ""}`,
+    `Primary domain: ${raw.domain ?? ""}`,
+    `Engagement: ${raw.engagement ?? ""}`,
+    `Timeline: ${raw.timeline ?? ""}`,
+    "",
+    raw.message ?? "",
+  ];
+  const subject = `Website enquiry: ${raw.engagement ?? ""}`;
+  return `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join("\n"))}`;
+}
+
 const SERVER_MESSAGES: Record<string, string> = {
   "rate-limited": "Too many enquiries from this connection in a short time. Please wait a few minutes, or email us directly.",
-  "not-configured": "The form is not available right now. Please email us directly.",
-  "send-failed": "Your enquiry could not be sent. Nothing was delivered. Please try again, or email us directly.",
+  "not-configured": "Our form could not send this just now. Use the button below to send the same details from your own email.",
+  "send-failed": "Your enquiry could not be sent. Nothing was delivered. Use the button below to send the same details from your own email.",
   "too-large": "The message is too long. Please shorten it and try again.",
 };
 
@@ -21,6 +37,7 @@ export default function EnquiryForm() {
   const [status, setStatus] = useState<Status>("idle");
   const [errors, setErrors] = useState<FieldErrors>({});
   const [serverError, setServerError] = useState("");
+  const [mailtoHref, setMailtoHref] = useState("");
   const startedAt = useRef(0);
   // Browser validation stays on until scripts run, so the no-JavaScript form still checks required fields.
   const formRef = useRef<HTMLFormElement>(null);
@@ -50,6 +67,7 @@ export default function EnquiryForm() {
     }
     setErrors({});
     setServerError("");
+    setMailtoHref("");
     setStatus("submitting");
     try {
       const res = await fetch("/api/enquiry", {
@@ -63,10 +81,13 @@ export default function EnquiryForm() {
         return;
       }
       setErrors(body.errors ?? {});
-      setServerError(body.errors && Object.keys(body.errors).length ? "" : SERVER_MESSAGES[body.error ?? ""] ?? SERVER_MESSAGES["send-failed"]);
+      const hasFieldErrors = !!body.errors && Object.keys(body.errors).length > 0;
+      setServerError(hasFieldErrors ? "" : SERVER_MESSAGES[body.error ?? ""] ?? SERVER_MESSAGES["send-failed"]);
+      if (!hasFieldErrors && body.error !== "too-large") setMailtoHref(fallbackMailto(raw));
       setStatus("error");
     } catch {
-      setServerError("We could not reach the server. Check your connection and try again, or email us directly.");
+      setServerError("We could not reach the server. Use the button below to send the same details from your own email.");
+      setMailtoHref(fallbackMailto(raw));
       setStatus("error");
     }
   }
@@ -106,7 +127,14 @@ export default function EnquiryForm() {
       {status === "error" && (errorList.length > 0 || serverError) && (
         <div ref={summaryRef} tabIndex={-1} role="alert" className="rounded-ui-sm border border-[#E3B9AF] bg-[#FBEDEA] px-4 py-3 text-sm text-[#7A2418] outline-none">
           {serverError ? (
-            <p>{serverError}</p>
+            <>
+              <p>{serverError}</p>
+              {mailtoHref && (
+                <a href={mailtoHref} className="btn btn-dark btn-compact mt-3 inline-flex">
+                  Email this enquiry
+                </a>
+              )}
+            </>
           ) : (
             <>
               <p className="font-semibold">Please correct {errorList.length === 1 ? "this field" : "these fields"}:</p>
